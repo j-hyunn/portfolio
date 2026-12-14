@@ -32,11 +32,8 @@ const wikiTargetToSlug: Record<string, Record<string, string>> = {
   replai: {
     prd: 'prd',
     trd: 'trd',
-    'multi agent architecture': 'multi-agent-architecture',
-    'multi-agent architecture': 'multi-agent-architecture',
-    'agents prompt': 'agents-prompt',
-    '경쟁사 분석': 'competitor-analysis',
-    '기술 선택 근거 요약': 'tech-decisions',
+    'ai 기능 명세': 'ai-features',
+    '데이터 모델': 'data-model',
   },
   resumate: {
     prd: 'prd',

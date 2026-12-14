@@ -5,6 +5,7 @@ import { MarkdownDoc } from '@/components/projects/markdown-doc'
 import { PlayballOverview } from '@/components/projects/playball-overview'
 import { ReplaiDevHarness } from '@/components/projects/replai-dev-harness'
 import { ReplaiOverview } from '@/components/projects/replai-overview'
+import { ResumateDevHarness } from '@/components/projects/resumate-dev-harness'
 import { ResumateOverview } from '@/components/projects/resumate-overview'
 import { markdownDocs } from '@/data/project-docs'
 import {
@@ -17,6 +18,7 @@ import {
 /** 직접 만든 산출물 본문. 키는 `${projectSlug}/${docSlug}`. */
 const customDocs: Record<string, () => React.JSX.Element> = {
   'replai/dev-harness': ReplaiDevHarness,
+  'resumate/dev-harness': ResumateDevHarness,
 }
 
 function navItemClass(isActive: boolean, nested = false) {

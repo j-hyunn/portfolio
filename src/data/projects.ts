@@ -43,6 +43,7 @@ export const projects: ProjectEntry[] = [
       { slug: 'trd', title: 'TRD' },
       { slug: 'ai-features', title: 'AI 기능 명세' },
       { slug: 'data-model', title: '데이터 모델' },
+      { slug: 'dev-harness', title: '개발 하네스 에이전트 팀' },
     ],
   },
   {
@@ -57,10 +58,8 @@ export const projects: ProjectEntry[] = [
     docs: [
       { slug: 'prd', title: 'PRD' },
       { slug: 'trd', title: 'TRD' },
-      { slug: 'multi-agent-architecture', title: 'Multi Agent Architecture' },
-      { slug: 'agents-prompt', title: 'Agents Prompt' },
-      { slug: 'competitor-analysis', title: '경쟁사 분석' },
-      { slug: 'tech-decisions', title: '기술 선택 근거 요약' },
+      { slug: 'ai-features', title: 'AI 기능 명세' },
+      { slug: 'data-model', title: '데이터 모델' },
       { slug: 'dev-harness', title: '개발 하네스 에이전트 팀' },
     ],
   },

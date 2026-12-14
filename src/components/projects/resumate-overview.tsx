@@ -8,6 +8,7 @@ import {
   type MvpMetric,
   type MvpValidation,
 } from '@/components/projects/case-study'
+import { resumateHarnessStats, resumateHarnesses } from '@/components/projects/resumate-dev-harness'
 
 function FlowBox({
   tone = 'muted',
@@ -139,23 +140,6 @@ const decisions = [
   },
 ]
 
-const harnesses = [
-  {
-    name: '기획 하네스',
-    team: 'product-planner · ux-planner · ai-feature-designer · data-architect · spec-reviewer',
-    body: '사용자 결정 → 기획 문서(PRD · AI 기능 명세 · 데이터 모델 등) 개정 → 사이클별 리뷰 → 백엔드·UI 후속 목록.',
-  },
-  {
-    name: 'UI 하네스',
-    team: 'ui-designer · frontend-engineer · ui-qa',
-    body: '기획 문서를 디자인 시스템과 실제 화면으로 옮기고, 화면별 진행 현황을 추적한다. 기획 공백은 "기획 확인 필요"로 넘긴다.',
-  },
-  {
-    name: '백엔드 하네스',
-    team: 'db-engineer · api-engineer · ai-pipeline-engineer · backend-qa',
-    body: '기획을 명세로 삼아 마이그레이션·RLS·RPC, Server Action·SSE, BYOK AI 파이프라인을 슬라이스 단위로 구현한다.',
-  },
-]
 
 
 const mvpUsage: MvpMetric[] = [
@@ -358,22 +342,17 @@ export function ResumateOverview() {
         lead="기획·UI·백엔드를 각각의 Claude Code 에이전트 팀으로 나누고, 소유 범위를 겹치지 않게 했다."
       >
         <div className="mt-6 space-y-2.5">
-          {harnesses.map((h) => (
+          {resumateHarnesses.map((h) => (
             <div key={h.name} className="border-border rounded-xl border p-5">
               <p className="font-medium">{h.name}</p>
-              <p className="text-muted-foreground mt-1 font-mono text-xs">{h.team}</p>
+              <p className="text-muted-foreground mt-1 font-mono text-xs">{h.agents.join(' · ')}</p>
               <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed">{h.body}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
-          {[
-            { label: '에이전트', value: '12' },
-            { label: 'Supabase 마이그레이션', value: '168' },
-            { label: 'pgTAP 테스트 파일', value: '65' },
-            { label: 'Vitest 테스트 파일', value: '159' },
-          ].map((m) => (
+          {resumateHarnessStats.map((m) => (
             <div key={m.label} className="bg-secondary rounded-xl p-4">
               <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
               <p className="mt-2 text-2xl font-medium">{m.value}</p>

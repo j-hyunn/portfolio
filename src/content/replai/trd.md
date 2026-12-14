@@ -3,9 +3,9 @@
 ---
 
 ## 관련 문서
-- [[Micro Projects/Replai/PRD]] — 제품 요구사항 및 기능 명세
-- [[Multi Agent Architecture]] — 멀티 에이전트 구조 상세 (PM용)
-- [[Agents Prompt]] — 에이전트 프롬프트 설계 및 입출력 구조
+- [[PRD]] — 제품 요구사항과 기능 범위
+- [[AI 기능 명세]] — AI 기능별 입력·처리·출력
+- [[데이터 모델]] — 테이블·저장 형식·권한
 
 ---
 
@@ -99,7 +99,7 @@ export const env = {
 
 ## 3. 멀티 에이전트 구조
 
-> 📎 PM용 에이전트 구조 전체 흐름은 [[Multi Agent Architecture]] 참고.
+> 📎 기능별 프롬프트와 입출력은 [[AI 기능 명세]] 참고.
 
 ### 3.1 에이전트 개요
 
@@ -483,7 +483,7 @@ pending --(성공)--> done
 
 ## 10. 메시지 kind 시스템
 
-`[모범 답안]` / `[질문 건너뛰기]` 텍스트 마커는 폐기되었고 `interview_messages.kind` 컬럼으로 대체되었다.
+답변의 성격은 텍스트 마커가 아니라 `interview_messages.kind` 컬럼으로 표시한다.
 
 |kind|저장 주체|의미|평가 영향|
 |---|---|---|---|
@@ -494,8 +494,6 @@ pending --(성공)--> done
 
 - `QaGroup.used_hint` = `kind === 'hint_shown'`, `QaGroup.skipped` = `kind === 'skipped'`
 - 텍스트 파싱이나 LLM 호출 없이 DB 값에서 직접 결정
-- `InterviewMessage.kind`는 `MessageKind | null` — null은 컬럼 도입 이전 레거시 행
-- 마이그레이션 `20260519080147_add_message_kind.sql`이 컬럼 추가 + 기존 마커 백필·제거
 
 ---
 
@@ -652,153 +650,23 @@ reportJson 조립 → interview_reports.upsert({ onConflict: "session_id" })
 |힌트 cap|`HINT_SCORE_CAP = 30`, 각 축 `Math.min(score, 30)` 후 average 재계산. LLM이 초과하면 `console.warn`으로 prompt drift 경보|
 |`AnswerStatus`|`answered` / `hint_shown` / `skipped` / `failed` — 서버가 결정해 `report_json`에 저장|
 
-> **리포트 UI는 `status`를 사용하지 않는다.** 클라이언트 타입 `AnswerReport`(`src/lib/supabase/queries/reports.ts`)에 `status` 필드가 없고 `ReportView`도 읽지 않는다. 힌트 사용·건너뜀·평가 실패 답변이 화면에서 정상 답변과 구분되지 않는다. **단건 재평가 엔드포인트도 없다.** 두 항목은 한 세트로 남은 작업이다.
+> 리포트 화면은 `status`를 아직 표시하지 않는다. 상태별 표시와 단건 재평가는 향후 과제다.
 
 ### 12.5 테스트
 
 Vitest. `npm run test`. 5개 파일 62 케이스 — `evaluation/{parse,postprocess,concurrency}.test.ts`, `utils/{withDeadline,serializeMasterResume}.test.ts`.
 
-> `scripts/eval-consistency.ts`, `CHANGELOG.md`, `TODOS.md`는 존재하지 않는다. `package.json` 버전은 `0.1.0`이다.
+---
+
+## 13. 데이터베이스
+
+Supabase Postgres에 9개 테이블을 두고 전부 RLS를 건다. 테이블 구조·저장 형식·권한은 [[데이터 모델]] 참고.
 
 ---
 
-## 13. Supabase DB 스키마
-
-### 13.1 테이블
-
-```sql
--- 유저 문서 (resume / portfolio)
-user_documents
-├─ id uuid PK
-├─ user_id uuid → auth.users
-├─ type text CHECK ('resume' | 'portfolio')
-├─ file_url text          ← Storage 경로
-├─ file_name text         ← 원본 파일명
-├─ parsed_text text       ← unpdf 추출 텍스트 (최대 200,000자)
-├─ normalized_text text   ← Gemini로 정제된 텍스트
-├─ normalize_status text NOT NULL DEFAULT 'pending' CHECK ('pending'|'done'|'failed')
-├─ created_at / updated_at timestamptz
-└─ INDEX user_documents_normalize_status_idx (user_id, normalize_status)
-
--- 면접 세션
-interview_sessions
-├─ id uuid PK
-├─ user_id uuid → auth.users
-├─ title text
-├─ jd_text text
-├─ persona text CHECK ('explorer' | 'pressure' | 'technical')
-├─ duration_minutes integer
-├─ remaining_seconds integer
-├─ resume_ids uuid[]
-├─ analysis_json jsonb
-├─ adk_session_id uuid
-├─ submitted_resume_id uuid → submitted_resumes(id) ON DELETE SET NULL
-├─ started_at / ended_at timestamptz
-├─ status text CHECK ('in_progress' | 'completed' | 'abandoned')
-└─ created_at timestamptz
-
--- 대화 이력
-interview_messages
-├─ id uuid PK
-├─ session_id uuid → interview_sessions
-├─ role text CHECK ('interviewer' | 'user')
-├─ content text                ← 답변 원문만. 마커 금지
-├─ kind text NOT NULL DEFAULT 'answer'
-│     CHECK ('answer' | 'hint_shown' | 'skipped' | 'interviewer')
-├─ depth integer DEFAULT 0
-├─ question_id text            ← 꼬리질문은 부모 question_id 상속
-└─ created_at timestamptz
-
--- 리포트
-interview_reports
-├─ id uuid PK
-├─ session_id uuid → interview_sessions
-├─ total_score integer
-├─ summary text
-├─ report_json jsonb
-├─ created_at timestamptz
-└─ UNIQUE INDEX (session_id)
-
--- 유저 프로필
-user_profiles
-├─ id uuid PK / user_id uuid → auth.users (UNIQUE)
-├─ job_category text / years_of_experience integer
-├─ tech_stack text[] / skills text[]
-├─ email text / name text                      ← 20260401000002
-└─ created_at / updated_at timestamptz
-
--- 페르소나 커스텀 지침
-user_persona_settings
-├─ id uuid PK / user_id uuid → auth.users
-├─ persona text CHECK ('explorer' | 'pressure' | 'technical')
-├─ custom_instructions text NOT NULL DEFAULT ''
-├─ updated_at timestamptz
-└─ UNIQUE(user_id, persona)
-
--- 사용자 API 설정 (BYOK)
-user_api_settings
-├─ id uuid PK / user_id uuid → auth.users NOT NULL (UNIQUE)
-├─ model text NOT NULL DEFAULT 'gemini-2.5-flash'
-├─ api_key_enc text            ← AES-256-GCM. null이면 서버 기본 키
-└─ updated_at timestamptz
-
--- 마스터 이력서
-master_resumes
-├─ id uuid PK
-├─ user_id uuid → auth.users (UNIQUE)
-├─ basics jsonb NOT NULL DEFAULT '{}'
-├─ experiences / projects / skills / educations / activities jsonb NOT NULL DEFAULT '[]'
-├─ self_intro_memo text NOT NULL DEFAULT ''    ← 이력서 출력물에 미포함
-└─ created_at / updated_at timestamptz
-
--- 제출용 이력서
-submitted_resumes
-├─ id uuid PK
-├─ user_id uuid → auth.users
-├─ company_name / position / jd_text text NOT NULL DEFAULT ''
-├─ content_md text NOT NULL DEFAULT ''         ← 레거시. 신규 생성은 빈 문자열
-├─ content_json jsonb NULL                     ← canonical (20260616000001)
-├─ analysis_json jsonb NOT NULL DEFAULT '{}'
-└─ created_at timestamptz
-```
-
-### 13.2 RLS
-
-모든 테이블에 적용. `master_resumes` / `submitted_resumes`는 `auth.uid() = user_id`, 메시지·리포트는 세션 소유권 서브쿼리.
-
-|테이블|정책명|
-|---|---|
-|user_documents|own documents only|
-|interview_sessions|own sessions only|
-|interview_messages|own messages only|
-|interview_reports|own reports only|
-|user_profiles|own profile only|
-|user_persona_settings|own persona settings only|
-|user_api_settings|own api settings only|
-|master_resumes|own master_resumes only|
-|submitted_resumes|own submitted_resumes only|
-
-### 13.3 마이그레이션 (13개, 시간순)
-
-```
-20260327000001_initial_schema.sql
-20260331000001_add_title_to_sessions.sql
-20260331000002_add_persona_settings.sql
-20260401000001_add_user_api_settings.sql
-20260401000002_add_email_name_to_profiles.sql
-20260403000001_add_normalized_text.sql
-20260403000002_add_technical_persona.sql
-20260517000001_add_normalize_status.sql
-20260519080147_add_message_kind.sql
-20260520114921_add_interview_reports_session_unique.sql
-20260611000001_add_resume_tables.sql
-20260615000001_add_submitted_resume_id_to_sessions.sql
-20260616000001_add_content_json_to_submitted_resumes.sql
-```
-
 ## 14. 프롬프트 구조
 
-> 📎 상세 설계는 [[Agents Prompt]] 참고.
+> 📎 상세 설계는 [[AI 기능 명세]] 참고.
 
 |프롬프트|빌더 함수|파일|출력 형식|
 |---|---|---|---|
@@ -828,11 +696,10 @@ submitted_resumes
 |Gemini API 레이턴시|프록시 경유 추가 지연|TTS 생성과 메시지 저장 `Promise.all` 병렬|
 |Vercel 콜드 스타트|InMemorySessionService 초기화|`ensureAdkSession()` 최근 30개 메시지 재구성|
 |평가 총 소요|질문 수만큼 LLM 호출|동시성 4 + 호출별 45초 + 전체 예산 240초|
-|이력서 생성 소요|4단계 **순차** LLM 호출|현재 대응 없음. 단계 병합·모델 경량화 검토 필요|
+|이력서 생성 소요|4단계 **순차** LLM 호출|단계마다 재시도 3회, 단계 병합은 향후 과제|
 |Server Action 파일 크기|Next.js 기본 4MB 제한|`serverActions.bodySizeLimit: "21mb"` + `proxyClientMaxBodySize`|
 |Vercel 요청 바디 4.5MB|대용량 PDF 업로드 413|Presigned URL로 Vercel 미경유 직접 업로드|
 |Supabase DB 쓰기|무료 티어 API 제한|답변 완료 단위로만 저장|
-|Storage 용량|무료 티어 1GB|Cloudflare R2 마이그레이션 검토|
 |업로드 응답 지연|큰 PDF normalize 동기 호출 30~60s|`after()` 분리 → 응답 ~5s|
 
 > **일괄 응답.** 모든 API Route는 스트리밍 없이 `Response.json()`으로 응답한다.
@@ -855,4 +722,3 @@ submitted_resumes
 |파일 업로드|PDF 전용, 이력서 10MB·포트폴리오 20MB, Server Action 검증|
 |Empty text PDF|업로드 단계 명시적 거부 + Storage cleanup|
 |OAuth|Supabase Auth 위임, Middleware에서 세션 갱신|
-|Privacy Policy|사용자 API 키·이력서 원문 서버 저장 사실을 약관·Privacy Policy에 명시 필요|
