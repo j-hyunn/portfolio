@@ -11,7 +11,7 @@ const playballModules = import.meta.glob('../content/playball/*.md', {
 }) as Record<string, string>
 
 /**
- * Resumate 기획 문서는 합쳐서 1.7MB라 메인 번들에 싣지 않고, 문서를 열 때 따로 불러온다.
+ * Resumate 기획 문서는 분량이 커서 메인 번들에 싣지 않고, 문서를 열 때 따로 불러온다.
  */
 const resumateModules = import.meta.glob('../content/resumate/*.md', {
   query: '?raw',
@@ -37,6 +37,12 @@ const wikiTargetToSlug: Record<string, Record<string, string>> = {
     'agents prompt': 'agents-prompt',
     '경쟁사 분석': 'competitor-analysis',
     '기술 선택 근거 요약': 'tech-decisions',
+  },
+  resumate: {
+    prd: 'prd',
+    trd: 'trd',
+    'ai 기능 명세': 'ai-features',
+    '데이터 모델': 'data-model',
   },
   playball: {
     // 제품 문서
