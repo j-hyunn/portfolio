@@ -183,54 +183,52 @@ function Work() {
         description="기획 문서부터 아키텍처, 출시까지 — 산출물 문서를 그대로 공개합니다."
       />
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+      <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => {
           const docs = allProjectDocs(project)
           return (
             <Link
               key={project.slug}
               to={`/projects/${project.slug}`}
-              className="group border-border bg-card/40 hover:border-brand/40 relative flex flex-col overflow-hidden rounded-2xl border p-7 transition-all hover:-translate-y-0.5"
+              className="group border-border bg-card/40 hover:border-brand/40 relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-all hover:-translate-y-0.5"
             >
-              <div className="bg-brand/0 group-hover:bg-brand/10 pointer-events-none absolute -top-24 -right-24 size-64 rounded-full blur-3xl transition-colors duration-500" />
+              <div className="bg-brand/0 group-hover:bg-brand/10 pointer-events-none absolute -top-24 -right-24 size-56 rounded-full blur-3xl transition-colors duration-500" />
 
-              <div className="text-muted-foreground flex items-center justify-between font-mono text-xs">
-                <span>~/projects/{project.slug}</span>
-                <span>{project.period}</span>
+              <div className="text-muted-foreground flex items-center justify-between gap-3 font-mono text-[11px]">
+                <span className="truncate">~/projects/{project.slug}</span>
+                <span className="shrink-0">{project.period}</span>
               </div>
 
-              <h3 className="mt-6 flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
+              <h3 className="mt-4 flex items-baseline gap-2 text-xl font-semibold tracking-tight">
                 {project.title}
                 {project.subtitle && (
-                  <span className="text-muted-foreground text-sm font-normal">{project.subtitle}</span>
+                  <span className="text-muted-foreground text-xs font-normal">{project.subtitle}</span>
                 )}
               </h3>
-              <p className="text-muted-foreground mt-3 leading-relaxed">{project.description}</p>
+              <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
+                {project.description}
+              </p>
 
-              <div className="mt-5 flex flex-wrap gap-1.5">
+              <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <Chip key={tag}>{tag}</Chip>
                 ))}
               </div>
 
-              {docs.length > 0 && (
-                <ul className="border-border mt-7 space-y-1.5 border-t pt-5 font-mono text-xs">
-                  {docs.slice(0, 4).map((doc) => (
-                    <li key={doc.slug} className="text-muted-foreground flex items-center gap-2">
-                      <FileText className="size-3.5 shrink-0 opacity-60" />
-                      <span className="truncate">{doc.title}</span>
-                    </li>
-                  ))}
-                  {docs.length > 4 && (
-                    <li className="text-muted-foreground/60 pl-5.5">+ {docs.length - 4} more docs</li>
-                  )}
-                </ul>
-              )}
-
-              <span className="text-foreground mt-auto inline-flex items-center gap-1.5 pt-7 text-sm font-medium">
-                케이스 스터디 보기
-                <ArrowRight className="text-brand size-4 transition-transform group-hover:translate-x-1" />
-              </span>
+              <div className="border-border mt-auto flex items-center justify-between gap-3 border-t pt-4 text-sm">
+                {docs.length > 0 ? (
+                  <span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-xs">
+                    <FileText className="size-3.5 shrink-0 opacity-60" />
+                    문서 {docs.length}개
+                  </span>
+                ) : (
+                  <span />
+                )}
+                <span className="text-foreground inline-flex items-center gap-1 font-medium">
+                  케이스 스터디
+                  <ArrowRight className="text-brand size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
             </Link>
           )
         })}
