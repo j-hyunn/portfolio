@@ -45,7 +45,7 @@ function Feature({ title, body, why }: { title: string; body: string; why: strin
 const metaRows: { label: string; value: ReactNode }[] = [
   {
     label: 'Role',
-    value: '서비스 기획 · 멀티 에이전트 설계 · 바이브 코딩 · 출시 · 운영',
+    value: '서비스 기획 · 멀티 에이전트 설계 · Product Build · 출시 · 운영',
   },
   {
     label: 'Stack',
@@ -154,7 +154,7 @@ export function ReplaiOverview() {
       {/* Hero */}
       <section>
         <span className="inline-flex items-center gap-1.5 rounded-md bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
-          ◆ Vibe Coding
+          ◆ Product Build
         </span>
 
         <div className="mt-5 flex items-baseline gap-3">
