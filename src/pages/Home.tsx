@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowDown, ArrowRight, FileText } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/common/brand-icons'
 import { Chip, SectionHeader } from '@/components/common/section-header'
 import { careerIntro } from '@/data/career'
@@ -13,7 +13,7 @@ import {
 } from '@/data/overview'
 import { profile } from '@/data/profile'
 import { allProjectDocs, projects } from '@/data/projects'
-import { careerSlug, projectAnchor, sortedCareer, totalWorkMonths } from '@/lib/career'
+import { careerDuration, careerSlug, sortedCareer, totalWorkMonths } from '@/lib/career'
 
 /* ───────────────────────── 데이터 파생값 ───────────────────────── */
 
@@ -21,24 +21,13 @@ const workYears = Math.floor(totalWorkMonths() / 12)
 const companies = sortedCareer.filter((entry) => entry.type === 'work')
 const caseStudies = sortedCareer.flatMap((entry) => entry.projects ?? [])
 const docCount = projects.reduce((sum, p) => sum + allProjectDocs(p).length, 0)
-const domains = [...new Set(companies.map((entry) => entry.domain.split(' · ')[0]))]
+// '산업 · 팀' 형식인 항목만 산업으로 본다. 팀명만 있는 항목은 제외한다.
+const domains = [
+  ...new Set(
+    companies.filter((entry) => entry.domain.includes(' · ')).map((entry) => entry.domain.split(' · ')[0]),
+  ),
+]
 
-/** 회사 프로젝트마다 대표 성과 1개. '가설:'로 시작하는 지표는 결과가 아니므로 건너뛴다. */
-const impactLog = sortedCareer.flatMap((entry) =>
-  (entry.projects ?? []).flatMap((project, i) => {
-    const metric = project.metrics?.find((m) => !m.startsWith('가설'))
-    if (!metric) return []
-    return [
-      {
-        metric,
-        title: project.title,
-        org: entry.company,
-        period: project.period,
-        to: `/career/${careerSlug(entry)}#${projectAnchor(i)}`,
-      },
-    ]
-  }),
-)
 
 /* ───────────────────────── Hero ───────────────────────── */
 
@@ -182,13 +171,13 @@ function Hero() {
   )
 }
 
-/* ───────────────────────── 01 Work ───────────────────────── */
+/* ───────────────────────── 02 Work ───────────────────────── */
 
 function Work() {
   return (
-    <section id="work" className="mx-auto max-w-6xl px-6 pt-24">
+    <section id="work" className="mx-auto max-w-6xl px-6 pt-32">
       <SectionHeader
-        index="01"
+        index="02"
         label="Selected Work"
         title="직접 만든 프로덕트"
         description="기획 문서부터 아키텍처, 출시까지 — 산출물 문서를 그대로 공개합니다."
@@ -250,56 +239,12 @@ function Work() {
   )
 }
 
-/* ───────────────────────── 02 Impact ───────────────────────── */
-
-function Impact() {
-  return (
-    <section id="impact" className="mx-auto max-w-6xl px-6 pt-32">
-      <SectionHeader
-        index="02"
-        label="Impact Log"
-        title="숫자로 남은 결과"
-        description="프로젝트마다 대표 성과 지표 하나씩. 행을 누르면 문제 정의부터 의사결정까지 볼 수 있습니다."
-      />
-
-      <div className="border-border mt-12 overflow-hidden rounded-2xl border">
-        <div className="border-border bg-card/60 text-muted-foreground hidden grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_240px_24px] gap-6 border-b px-6 py-3 font-mono text-[11px] tracking-wider uppercase md:grid">
-          <span>Metric</span>
-          <span>Project</span>
-          <span>Org</span>
-          <span />
-        </div>
-        <ul className="divide-border divide-y">
-          {impactLog.map((row) => (
-            <li key={row.to}>
-              <Link
-                to={row.to}
-                className="group grid gap-1.5 px-6 py-5 transition-colors hover:bg-white/[0.025] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_240px_24px] md:items-center md:gap-6"
-              >
-                <span className="text-brand-foreground font-mono text-sm font-medium">{row.metric}</span>
-                <span className="text-foreground text-[15px]">{row.title}</span>
-                <span className="text-muted-foreground text-xs md:text-sm">
-                  <span className="block truncate">{row.org}</span>
-                  <span className="text-muted-foreground/60 block font-mono text-[11px]">
-                    {row.period}
-                  </span>
-                </span>
-                <ArrowUpRight className="text-muted-foreground group-hover:text-brand hidden size-4 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:block" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-/* ───────────────────────── 03 Career ───────────────────────── */
+/* ───────────────────────── 01 Career ───────────────────────── */
 
 function Career() {
   return (
-    <section id="career" className="mx-auto max-w-6xl px-6 pt-32">
-      <SectionHeader index="03" label="Career" title="경력" description={careerIntro} />
+    <section id="career" className="mx-auto max-w-6xl px-6 pt-24">
+      <SectionHeader index="01" label="Career" title="경력" description={careerIntro} />
 
       <ol className="relative mt-12">
         <span className="bg-border absolute top-2 bottom-2 left-[5px] w-px md:left-[189px]" />
@@ -309,7 +254,7 @@ function Career() {
             <>
               <div className="text-muted-foreground pl-7 font-mono text-xs md:w-[170px] md:shrink-0 md:pt-1.5 md:pl-0 md:text-right">
                 <p>{entry.period}</p>
-                <p className="text-muted-foreground/60 mt-1">{entry.duration}</p>
+                <p className="text-muted-foreground/60 mt-1">{careerDuration(entry)}</p>
               </div>
 
               <span
@@ -365,7 +310,7 @@ function Career() {
   )
 }
 
-/* ───────────────────────── 04 Skills ───────────────────────── */
+/* ───────────────────────── 03 Skills ───────────────────────── */
 
 function ValueGrid({ title, items }: { title: string; items: ValueItem[] }) {
   return (
@@ -389,7 +334,7 @@ function ValueGrid({ title, items }: { title: string; items: ValueItem[] }) {
 function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 pt-32">
-      <SectionHeader index="04" label="Skills & Principles" title="일하는 방식과 역량" />
+      <SectionHeader index="03" label="Skills & Principles" title="일하는 방식과 역량" />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         <ValueGrid title="Principles" items={principles} />
@@ -478,9 +423,8 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Work />
-      <Impact />
       <Career />
+      <Work />
       <Skills />
     </main>
   )

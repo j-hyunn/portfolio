@@ -36,3 +36,16 @@ export function totalWorkMonths() {
       return sum + (end - ym(entry.startDate) + 1)
     }, 0)
 }
+
+/**
+ * 화면에 보일 재직 기간. 종료된 항목은 데이터의 duration 을 그대로 쓰고,
+ * 재직 중(endDate: null)인 항목만 시작·현재 달을 모두 포함해 다시 센다.
+ */
+export function careerDuration(entry: CareerEntry) {
+  if (entry.endDate) return entry.duration
+  const now = new Date()
+  const months = now.getFullYear() * 12 + now.getMonth() - ym(entry.startDate) + 1
+  const years = Math.floor(months / 12)
+  const rest = months % 12
+  return [years > 0 ? `${years}년` : '', rest > 0 ? `${rest}개월` : ''].filter(Boolean).join(' ')
+}
