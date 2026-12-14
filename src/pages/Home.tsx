@@ -205,9 +205,7 @@ function Work() {
                   <span className="text-muted-foreground text-xs font-normal">{project.subtitle}</span>
                 )}
               </h3>
-              <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
-                {project.description}
-              </p>
+              <p className="text-muted-foreground mt-2 truncate text-sm">{project.summary}</p>
 
               <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
