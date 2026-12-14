@@ -38,6 +38,13 @@ const wikiTargetToSlug: Record<string, Record<string, string>> = {
     '경쟁사 분석': 'competitor-analysis',
     '기술 선택 근거 요약': 'tech-decisions',
   },
+  resumate: {
+    prd: 'prd',
+    trd: 'trd',
+    '유저 플로우': 'user-flows',
+    'ai 기능 명세': 'ai-features',
+    '데이터 모델': 'data-model',
+  },
   playball: {
     // 제품 문서
     prd: 'prd',
