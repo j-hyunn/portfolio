@@ -11,7 +11,7 @@ const playballModules = import.meta.glob('../content/playball/*.md', {
 }) as Record<string, string>
 
 /**
- * Resumate 기획 문서는 합쳐서 1.7MB라 메인 번들에 싣지 않고, 문서를 열 때 따로 불러온다.
+ * Resumate 기획 문서는 분량이 커서 메인 번들에 싣지 않고, 문서를 열 때 따로 불러온다.
  */
 const resumateModules = import.meta.glob('../content/resumate/*.md', {
   query: '?raw',

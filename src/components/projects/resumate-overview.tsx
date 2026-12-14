@@ -143,7 +143,7 @@ const harnesses = [
   {
     name: '기획 하네스',
     team: 'product-planner · ux-planner · ai-feature-designer · data-architect · spec-reviewer',
-    body: '사용자 결정 → 네 문서(PRD · 유저 플로우 · AI 기능 · 데이터 모델) 개정 → 사이클별 리뷰 → 백엔드·UI 후속 목록.',
+    body: '사용자 결정 → 기획 문서(PRD · AI 기능 명세 · 데이터 모델 등) 개정 → 사이클별 리뷰 → 백엔드·UI 후속 목록.',
   },
   {
     name: 'UI 하네스',
