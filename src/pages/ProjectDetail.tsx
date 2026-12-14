@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { MarkdownDoc } from '@/components/projects/markdown-doc'
 import { PlayballOverview } from '@/components/projects/playball-overview'
 import { ReplaiDevHarness } from '@/components/projects/replai-dev-harness'
 import { ReplaiOverview } from '@/components/projects/replai-overview'
+import { ResumateOverview } from '@/components/projects/resumate-overview'
 import { markdownDocs } from '@/data/project-docs'
 import {
   allProjectDocs,
@@ -153,6 +154,7 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
 function ProjectOverview({ project }: { project: ProjectEntry }) {
   if (project.slug === 'replai') return <ReplaiOverview />
   if (project.slug === 'playball') return <PlayballOverview />
+  if (project.slug === 'resumate') return <ResumateOverview />
 
   return (
     <div>
@@ -163,9 +165,34 @@ function ProjectOverview({ project }: { project: ProjectEntry }) {
   )
 }
 
+/** 번들에 실린 문서는 바로, 따로 불러오는 문서는 로드가 끝난 뒤 돌려준다. */
+function useMarkdownSource(docKey: string): { source?: string; loading: boolean } {
+  const entry = docKey ? markdownDocs[docKey] : undefined
+  const [loaded, setLoaded] = useState<{ key: string; source: string } | null>(null)
+
+  useEffect(() => {
+    if (typeof entry !== 'function') return
+    let cancelled = false
+    entry().then((source) => {
+      if (!cancelled) setLoaded({ key: docKey, source })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [docKey, entry])
+
+  if (typeof entry === 'string') return { source: entry, loading: false }
+  if (typeof entry === 'function') {
+    return loaded?.key === docKey ? { source: loaded.source, loading: false } : { loading: true }
+  }
+  return { loading: false }
+}
+
 export default function ProjectDetail() {
   const { slug, docSlug } = useParams<{ slug: string; docSlug?: string }>()
   const project = projects.find((p) => p.slug === slug)
+  const docKey = project && docSlug ? `${project.slug}/${docSlug}` : ''
+  const { source: markdownSource, loading: markdownLoading } = useMarkdownSource(docKey)
 
   if (!project) {
     return (
@@ -179,9 +206,7 @@ export default function ProjectDetail() {
   }
 
   const doc = allProjectDocs(project).find((d) => d.slug === docSlug)
-  const docKey = docSlug ? `${project.slug}/${docSlug}` : ''
   const DocBody = docSlug ? customDocs[docKey] : undefined
-  const markdownSource = docSlug ? markdownDocs[docKey] : undefined
 
   return (
     <main className="mx-auto max-w-6xl px-6 pt-28">
@@ -203,6 +228,11 @@ export default function ProjectDetail() {
             <DocBody />
           ) : markdownSource && doc ? (
             <MarkdownDoc title={doc.title} source={markdownSource} />
+          ) : markdownLoading && doc ? (
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight">{doc.title}</h1>
+              <p className="text-muted-foreground mt-4 text-sm">문서를 불러오는 중…</p>
+            </div>
           ) : (
             <div>
               <h1 className="text-2xl font-bold tracking-tight">

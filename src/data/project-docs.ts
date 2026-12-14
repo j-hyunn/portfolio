@@ -10,7 +10,15 @@ const playballModules = import.meta.glob('../content/playball/*.md', {
   eager: true,
 }) as Record<string, string>
 
-function toSlugMap(modules: Record<string, string>): Record<string, string> {
+/**
+ * Resumate 기획 문서는 합쳐서 1.7MB라 메인 번들에 싣지 않고, 문서를 열 때 따로 불러온다.
+ */
+const resumateModules = import.meta.glob('../content/resumate/*.md', {
+  query: '?raw',
+  import: 'default',
+}) as Record<string, () => Promise<string>>
+
+function toSlugMap<T>(modules: Record<string, T>): Record<string, T> {
   return Object.fromEntries(
     Object.entries(modules).map(([path, source]) => [
       path.split('/').pop()!.replace(/\.md$/, ''),
@@ -103,7 +111,9 @@ function normalizeObsidian(markdown: string, projectSlug: string): string {
   return dropMissingRefs(markdown, projectSlug)
     .replace(/!\[\[[^\]]+\]\]/g, '')
     .replace(/\[([^\]]+)\]\(https:\/\/claude\.ai\/chat\/[^)]*\)/g, '$1')
-    .replace(/\[\[([^\]]+)\]\]/g, (_match, raw: string) => {
+    // 인라인 코드 안의 [[...]] (예: 근거 표식 `[[PRJ-3]]`)는 문서 링크가 아니므로 그대로 둔다.
+    .replace(/`[^`\n]*`|\[\[([^\]]+)\]\]/g, (match, raw: string | undefined) => {
+      if (raw === undefined) return match
       const [target, alias] = raw.split('|')
       const label = (alias ?? target.split('/').pop() ?? target).trim()
       const key = (target.split('/').pop() ?? target).trim().toLowerCase()
@@ -112,17 +122,25 @@ function normalizeObsidian(markdown: string, projectSlug: string): string {
     })
 }
 
-const sourcesByProject: Record<string, Record<string, string>> = {
+type DocSource = string | (() => Promise<string>)
+
+const sourcesByProject: Record<string, Record<string, DocSource>> = {
   replai: toSlugMap(replaiModules),
   playball: toSlugMap(playballModules),
+  resumate: toSlugMap(resumateModules),
 }
 
-/** `${projectSlug}/${docSlug}` → 렌더링용 마크다운 */
-export const markdownDocs: Record<string, string> = Object.fromEntries(
+/**
+ * `${projectSlug}/${docSlug}` → 렌더링용 마크다운.
+ * 번들에 바로 실린 문서는 문자열, 따로 불러오는 문서는 Promise 를 돌려준다.
+ */
+export const markdownDocs: Record<string, string | (() => Promise<string>)> = Object.fromEntries(
   Object.entries(sourcesByProject).flatMap(([projectSlug, docs]) =>
     Object.entries(docs).map(([docSlug, source]) => [
       `${projectSlug}/${docSlug}`,
-      normalizeObsidian(source, projectSlug),
+      typeof source === 'string'
+        ? normalizeObsidian(source, projectSlug)
+        : () => source().then((raw) => normalizeObsidian(raw, projectSlug)),
     ]),
   ),
 )
