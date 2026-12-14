@@ -73,21 +73,40 @@ export const capabilities: Capability[] = [
   },
 ]
 
+// 결과가 없으면 비워 둔다.
+export type CertificateItem = {
+  period: string
+  name: string
+  org: string
+  result?: string
+}
+
 export type CertificateGroup = {
   label: string
-  items: string[]
+  // stacked: 학력과 같은 레이아웃(이름 / 기간 · 기관 · 결과), inline: 한 줄에 '기간 | 이름 | 기관 | 결과'
+  layout: 'stacked' | 'inline'
+  items: CertificateItem[]
 }
 
 export const certificates: CertificateGroup[] = [
   {
     label: '교육 사항',
-    items: ['[KT Cloud] Tech Up - Product Management 1기 수료'],
+    layout: 'stacked',
+    items: [
+      {
+        period: '2025.09 - 2026.04',
+        name: 'Tech Up 부트캠프 PM 1기',
+        org: 'KT Cloud',
+        result: '수료',
+      },
+    ],
   },
   {
     label: '수상 내역',
+    layout: 'inline',
     items: [
-      '[2026.04] Tech Up 과정 통합 프로젝트 대상',
-      '[2026.04] Tech Up 프로덕트 매니지먼트 과정 최우수 수료생 선정',
+      { period: '2026.04', name: 'Tech Up 과정 통합 프로젝트', org: 'KT Cloud', result: '대상' },
+      { period: '2026.04', name: 'Tech Up PM 과정 최우수 수료생 선정', org: 'KT Cloud' },
     ],
   },
 ]
