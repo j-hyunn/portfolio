@@ -4,6 +4,7 @@ import {
   CaseSection as Section,
   MetaRows,
   MvpResults,
+  SuccessMetrics,
   type MvpMetric,
   type MvpValidation,
 } from '@/components/projects/case-study'
@@ -400,10 +401,20 @@ export function ResumateOverview() {
         </p>
       </Section>
 
-      {/* 06 성공 지표 · 성과 */}
+      {/* 06 성공 지표 */}
+      <Section
+        id="kpi"
+        eyebrow="06 — 성공 지표"
+        title="MVP에서 검증할 것"
+        lead="MVP를 내기 전에 정한 성공 지표와 목표치다."
+      >
+        <SuccessMetrics metrics={mvpUsage} />
+      </Section>
+
+      {/* 07 성과 */}
       <Section
         id="results"
-        eyebrow="06 — 성공 지표 · 성과"
+        eyebrow="07 — 성과"
         title="MVP 성과"
         lead="2026.10.23 ~ 11.20, 4주간 PR 79개 · 테스트 파일 159개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
       >

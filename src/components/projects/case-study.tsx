@@ -109,11 +109,27 @@ function MetricTile({ m }: { m: MvpMetric }) {
           {m.note}
         </p>
       )}
-      {m.why && (
-        <p className="border-brand/20 text-muted-foreground mt-3 border-t pt-3 text-xs leading-relaxed">
-          <span className="text-brand">›</span> {m.why}
-        </p>
-      )}
+    </div>
+  )
+}
+
+export function SuccessMetrics({ metrics }: { metrics: MvpMetric[] }) {
+  return (
+    <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+      {metrics.map((m) => (
+        <div key={m.label} className="bg-secondary rounded-xl p-4">
+          <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
+          <p className="mt-2 text-2xl font-medium">
+            <span className="text-muted-foreground mr-1.5 text-sm font-normal">목표</span>
+            {m.target}
+          </p>
+          {m.why && (
+            <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+              <span className="text-brand">›</span> {m.why}
+            </p>
+          )}
+        </div>
+      ))}
     </div>
   )
 }
@@ -127,7 +143,7 @@ export function MvpResults({
 }) {
   return (
     <div>
-      <h3 className="mt-8 font-medium">성공 지표</h3>
+      <h3 className="mt-8 font-medium">성공 지표 결과</h3>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
         {usage.map((m) => (
           <MetricTile key={m.label} m={m} />
