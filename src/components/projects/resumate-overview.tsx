@@ -3,6 +3,10 @@ import {
   Arrow,
   CaseSection as Section,
   MetaRows,
+  MvpResults,
+  SuccessMetrics,
+  type MvpMetric,
+  type MvpValidation,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -63,19 +67,6 @@ const metaRows: { label: string; value: ReactNode }[] = [
   {
     label: 'Period',
     value: '2026.10 ~ 2026.11 · 약 4주, 커밋 306개 · PR 80개',
-  },
-  {
-    label: 'Links',
-    value: (
-      <a
-        href="https://github.com/j-hyunn/resumate"
-        target="_blank"
-        rel="noreferrer"
-        className="border-border hover:border-brand/60 hover:text-brand inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
-      >
-        ↗ GitHub
-      </a>
-    ),
   },
 ]
 
@@ -166,12 +157,32 @@ const harnesses = [
   },
 ]
 
-const metrics = [
-  { label: '커리어 정리 활성화율 (7일)', value: '45', unit: '%' },
-  { label: '자기소개서 등록률 (7일)', value: '50', unit: '%' },
-  { label: 'AI 연결률 (30일)', value: '30', unit: '%' },
-  { label: '4주 재방문율', value: '30', unit: '%' },
+
+const mvpUsage: MvpMetric[] = [
+  {
+    label: '재방문율',
+    why: '커리어 데이터를 한 번 정리해 두고 다시 돌아오는지 — 축적형 서비스의 기본 가치다.',
+    value: '34',
+    unit: '%',
+    target: '60%',
+    met: false,
+    note: '17 / 50명',
+  },
+  {
+    label: 'AI 자기소개서 완주 비율',
+    why: 'AI 작성 대화로 자기소개서를 끝까지 완성하는지 — 핵심 AI 기능의 가치를 검증한다.',
+    value: '24',
+    unit: '%',
+    target: '90%',
+    met: false,
+    note: '4 / 17명 · 작성 시작 → 완료',
+  },
 ]
+
+const mvpValidation: MvpValidation = {
+  nps: '4.3',
+  quotes: ['이력서나 포트폴리오에 대한 니즈를 충족하지 못했다.'],
+}
 
 export function ResumateOverview() {
   return (
@@ -377,41 +388,24 @@ export function ResumateOverview() {
         </p>
       </Section>
 
-      {/* 06 지표 */}
-      <Section id="kpi" eyebrow="06 — 지표 · 검증 설계" title="목표와 측정 설계">
-        <p className="bg-secondary text-muted-foreground mt-5 flex gap-2 rounded-lg px-4 py-3 text-sm">
-          <span className="text-brand">◆</span>
-          <span>
-            아래는 달성 결과가 아니라 PRD에 <strong className="text-foreground font-medium">가정으로 둔 목표치</strong>다. 운영자 비용 KPI는 BYOK라 두지 않았고, AI 의존 지표는 키를 연결한 사용자를 모수로 한다.
-          </span>
-        </p>
+      {/* 06 성공 지표 */}
+      <Section
+        id="kpi"
+        eyebrow="06 — 성공 지표"
+        title="MVP에서 검증할 것"
+        lead="MVP를 내기 전에 정한 성공 지표와 목표치다."
+      >
+        <SuccessMetrics metrics={mvpUsage} />
+      </Section>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
-          {metrics.map((m) => (
-            <div key={m.label} className="bg-secondary rounded-xl p-4">
-              <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
-              <p className="mt-2 text-2xl font-medium">
-                {m.value}
-                <span className="text-muted-foreground ml-0.5 text-sm font-normal">{m.unit}</span>
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <ul className="border-border text-muted-foreground mt-5 list-disc space-y-2 rounded-xl border p-5 pl-9 text-sm leading-relaxed">
-          <li>
-            <strong className="text-foreground font-medium">근거 없는 주장 비율</strong> — 내부 평가
-            세트 기준 공급자별 2% 이하, AI 작성 대화는 0%.
-          </li>
-          <li>
-            <strong className="text-foreground font-medium">키 연결 완료율</strong> — AI 연결을
-            시작한 사용자 중 검증 성공까지 간 비율 70%.
-          </li>
-          <li>
-            <strong className="text-foreground font-medium">AI 작성 대화 반영 전환율</strong> —
-            시작한 대화 중 제안을 반영하고 저장까지 간 비율 60%.
-          </li>
-        </ul>
+      {/* 07 성과 */}
+      <Section
+        id="results"
+        eyebrow="07 — 성과"
+        title="MVP 성과"
+        lead="2026.10.23 ~ 11.20, 4주간 PR 79개 · 테스트 파일 159개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
+      >
+        <MvpResults usage={mvpUsage} validation={mvpValidation} />
       </Section>
     </div>
   )
