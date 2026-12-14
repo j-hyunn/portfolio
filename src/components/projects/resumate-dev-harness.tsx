@@ -84,20 +84,6 @@ export function ResumateDevHarness() {
           ))}
         </div>
       </div>
-
-      <div className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
-        {resumateHarnessStats.map((m) => (
-          <div key={m.label} className="bg-secondary rounded-xl p-4">
-            <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
-            <p className="mt-2 text-2xl font-medium">{m.value}</p>
-          </div>
-        ))}
-      </div>
-
-      <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-        원격 Supabase는 운영 겸용 1개라 에이전트는 로컬 스택에만 쓰고, 원격 마이그레이션은 사용자가
-        체크리스트를 보고 직접 실행한다. 배포 순서는 db push → main 병합(= Vercel 운영 배포)이다.
-      </p>
     </article>
   )
 }

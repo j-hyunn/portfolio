@@ -9,7 +9,7 @@
 
 ---
 
-> 범위: 시스템 구성, 데이터 접근 권한, AI 파이프라인, 비동기 실행, API 키 보안, 배포·운영, 테스트
+> 범위: 시스템 구성, 데이터 접근 권한, AI 파이프라인, 비동기 실행, API 키 보안, 배포·운영
 
 ---
 
@@ -23,7 +23,6 @@
 | DB · 인증 | Supabase — Postgres, Auth(Google 로그인만), RLS |
 | 검증 | zod — 요청 본문, AI 출력, 환경 변수 |
 | AI | OpenAI · Google Gen AI · Anthropic SDK — 사용자 본인 키(BYOK)로 1개 공급자 활성 |
-| 테스트 | Vitest(단위·통합) · pgTAP(`supabase test db`) |
 | 배포 | Vercel (`icn1`), Cron 2개 |
 | 패키지 | pnpm |
 
@@ -51,7 +50,7 @@ flowchart LR
   P --> A[Claude]
 ```
 
-- **Server Actions**는 얇게 둔다: 인증 → 입력 검증 → 서비스 호출. 도메인 로직은 Next.js에 의존하지 않는 `services/`에 있어 Vitest로 바로 테스트한다.
+- **Server Actions**는 얇게 둔다: 인증 → 입력 검증 → 서비스 호출. 도메인 로직은 Next.js에 의존하지 않는 `services/`에 둔다.
 - **Route Handlers**는 스트리밍(SSE)과 비동기 작업 시작에만 쓴다.
 - 커리어·지원 데이터는 AI 없이 동작한다. AI 경로는 키를 연결한 사용자에게만 열린다.
 
@@ -78,7 +77,6 @@ src/
   lib/contracts/         프론트엔드와 공유하는 zod 요청·응답, SSE 이벤트 타입
 supabase/
   migrations/            스키마·RLS·RPC (168개)
-  tests/                 pgTAP (65개)
 ```
 
 ---
@@ -177,14 +175,3 @@ DB 역할을 세 개로 나눠, 어떤 경로든 자기 일에 필요한 테이�
 
 데이터를 지우는 마이그레이션은 첫 줄에 `-- DESTRUCTIVE: <잃는 것>`을 달고, 그 손실에 대한 사용자 확인을 받은 뒤에만 원격에 반영한다. 마이그레이션 파일 이름은 기존 파일과 원격에 반영된 마지막 마이그레이션보다 뒤에 정렬되게 만든다.
 
----
-
-## 8. 테스트
-
-| 종류 | 규모 | 내용 |
-|------|------|------|
-| Vitest | 테스트 파일 159개 | 서비스·검증 규칙·공급자 어댑터·작업 실행기·SSE·환경 변수 |
-| pgTAP | 테스트 파일 65개 | 테이블·RLS·RPC·역할 권한 |
-
-- 테스트는 실제 공급자 API를 부르지 않는다. 녹화한 fixture와 가짜 LLM(`fake-llm.ts`)을 쓴다.
-- 역할 권한(예: `app_ai_writer`가 키 테이블을 못 읽는지)은 pgTAP와 통합 테스트로 확인한다.

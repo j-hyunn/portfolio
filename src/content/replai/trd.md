@@ -650,7 +650,7 @@ reportJson 조립 → interview_reports.upsert({ onConflict: "session_id" })
 |힌트 cap|`HINT_SCORE_CAP = 30`, 각 축 `Math.min(score, 30)` 후 average 재계산. LLM이 초과하면 `console.warn`으로 prompt drift 경보|
 |`AnswerStatus`|`answered` / `hint_shown` / `skipped` / `failed` — 서버가 결정해 `report_json`에 저장|
 
-> 리포트 화면은 `status`를 아직 표시하지 않는다. 상태별 표시와 단건 재평가는 향후 과제다.
+> 리포트 화면은 `status`를 표시하지 않는다.
 
 ### 12.5 테스트
 
@@ -696,7 +696,7 @@ Supabase Postgres에 9개 테이블을 두고 전부 RLS를 건다. 테이블 �
 |Gemini API 레이턴시|프록시 경유 추가 지연|TTS 생성과 메시지 저장 `Promise.all` 병렬|
 |Vercel 콜드 스타트|InMemorySessionService 초기화|`ensureAdkSession()` 최근 30개 메시지 재구성|
 |평가 총 소요|질문 수만큼 LLM 호출|동시성 4 + 호출별 45초 + 전체 예산 240초|
-|이력서 생성 소요|4단계 **순차** LLM 호출|단계마다 재시도 3회, 단계 병합은 향후 과제|
+|이력서 생성 소요|4단계 **순차** LLM 호출|단계마다 재시도 3회|
 |Server Action 파일 크기|Next.js 기본 4MB 제한|`serverActions.bodySizeLimit: "21mb"` + `proxyClientMaxBodySize`|
 |Vercel 요청 바디 4.5MB|대용량 PDF 업로드 413|Presigned URL로 Vercel 미경유 직접 업로드|
 |Supabase DB 쓰기|무료 티어 API 제한|답변 완료 단위로만 저장|
