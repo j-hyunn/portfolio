@@ -62,19 +62,6 @@ const metaRows: { label: string; value: ReactNode }[] = [
     label: 'Period',
     value: '2026.03 ~ 2026.08 · v4.0 이력서 시스템 2026.07 추가',
   },
-  {
-    label: 'Links',
-    value: (
-      <a
-        href="https://github.com/j-hyunn/Replai"
-        target="_blank"
-        rel="noreferrer"
-        className="border-border hover:border-brand/60 hover:text-brand inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
-      >
-        ↗ GitHub
-      </a>
-    ),
-  },
 ]
 
 const decisions = [

@@ -68,19 +68,6 @@ const metaRows: { label: string; value: ReactNode }[] = [
     label: 'Period',
     value: '2026.10 ~ 2026.11 · 약 4주, 커밋 306개 · PR 80개',
   },
-  {
-    label: 'Links',
-    value: (
-      <a
-        href="https://github.com/j-hyunn/resumate"
-        target="_blank"
-        rel="noreferrer"
-        className="border-border hover:border-brand/60 hover:text-brand inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
-      >
-        ↗ GitHub
-      </a>
-    ),
-  },
 ]
 
 const problems = [
