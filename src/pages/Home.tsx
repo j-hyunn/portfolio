@@ -183,7 +183,7 @@ function Work() {
         description="기획 문서부터 아키텍처, 출시까지 — 산출물 문서를 그대로 공개합니다."
       />
 
-      <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-5 md:grid-cols-2">
         {projects.map((project) => {
           const docs = allProjectDocs(project)
           return (
