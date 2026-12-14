@@ -171,6 +171,7 @@ function Work() {
         index="02"
         label="Selected Work"
         title="직접 만든 프로덕트"
+        description="기획 문서부터 아키텍처, 출시까지"
       />
 
       <div className="mt-12 grid gap-5 md:grid-cols-2">
