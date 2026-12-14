@@ -184,16 +184,18 @@ function ProjectNav({
         <span className="min-w-0 truncate">
           <span className="text-muted-foreground">{project.title}</span>
           <span className="text-muted-foreground/50 mx-1.5">/</span>
-          <span className="text-foreground font-medium">
-            {activeSection ? (
-              <>
-                <span className="text-brand font-mono text-xs">{activeSection.num}</span>{' '}
-                {activeSection.label}
-              </>
-            ) : (
-              currentTitle
-            )}
+          <span className={activeSection ? 'text-muted-foreground' : 'text-foreground font-medium'}>
+            {activeSection ? 'Overview' : currentTitle}
           </span>
+          {activeSection && (
+            <>
+              <span className="text-muted-foreground/50 mx-1.5">/</span>
+              <span className="text-foreground font-medium">
+                <span className="text-brand font-mono text-xs">{activeSection.num}.</span>{' '}
+                {activeSection.label}
+              </span>
+            </>
+          )}
         </span>
         <ChevronDown
           className={`text-muted-foreground size-4 shrink-0 transition-transform ${mobileOpen ? 'rotate-180' : ''}`}
