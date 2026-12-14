@@ -4,7 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Jehyun | PM Portfolio</title>
+    <script>
+      // 첫 페인트 전에 테마를 정해 깜빡임을 막는다. src/lib/theme.ts 와 같은 키를 쓴다.
+      ;(function () {
+        var t = null
+        try {
+          t = localStorage.getItem('theme')
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        if (t === 'dark') document.documentElement.classList.add('dark')
+      })()
+    </script>
     <script>
       // GitHub Pages SPA fallback: restore the path encoded by 404.html
       // before react-router mounts.

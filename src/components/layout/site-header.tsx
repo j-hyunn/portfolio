@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { setTheme, useTheme } from '@/lib/theme'
 
 /** 메인 원페이지의 섹션 앵커. Home.tsx 의 section id 와 맞춘다. */
 const homeSections = [
@@ -39,6 +40,22 @@ function useActiveSection(enabled: boolean) {
   return active
 }
 
+function ThemeToggle() {
+  const theme = useTheme()
+  const next = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button
+      type="button"
+      aria-label={next === 'light' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+      title={next === 'light' ? '라이트 모드' : '다크 모드'}
+      onClick={() => setTheme(next)}
+      className="text-muted-foreground hover:text-foreground hover:bg-foreground/5 flex size-9 items-center justify-center rounded-md transition-colors"
+    >
+      {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+    </button>
+  )
+}
+
 export function SiteHeader() {
   const location = useLocation()
   const isHome = location.pathname === '/'
@@ -70,8 +87,8 @@ export function SiteHeader() {
         open
           ? 'border-border bg-background border-b'
           : scrolled
-          ? 'border-border bg-background/75 border-b backdrop-blur-xl'
-          : 'border-b border-transparent'
+            ? 'border-border bg-background/75 border-b backdrop-blur-xl'
+            : 'border-b border-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -106,24 +123,30 @@ export function SiteHeader() {
               )}
             </Link>
           ))}
+          <span className="ml-2">
+            <ThemeToggle />
+          </span>
           <a
             href={`mailto:${profile.email}`}
-            className="bg-foreground text-background hover:bg-foreground/90 ml-3 inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
+            className="bg-foreground text-background hover:bg-foreground/90 ml-2 inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
           >
             Contact
             <ArrowUpRight className="size-3.5" />
           </a>
         </nav>
 
-        <button
-          type="button"
-          aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="text-muted-foreground hover:text-foreground flex size-9 items-center justify-center rounded-md transition-colors hover:bg-white/5 md:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="text-muted-foreground hover:text-foreground flex size-9 items-center justify-center rounded-md transition-colors hover:bg-foreground/5"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (

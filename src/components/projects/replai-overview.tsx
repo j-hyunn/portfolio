@@ -189,7 +189,7 @@ export function ReplaiOverview() {
             <div className="mt-3 flex flex-wrap items-stretch gap-2">
               <FlowBox title="이력서 도구" note="회사마다 수동으로 수정" />
               <div className="flex items-center px-1">
-                <span className="rounded-md bg-red-400/10 px-2.5 py-1 text-xs font-medium text-red-300">
+                <span className="rounded-md bg-red-400/10 px-2.5 py-1 text-xs font-medium text-red-600 dark:text-red-300">
                   끊김
                 </span>
               </div>
@@ -297,7 +297,7 @@ export function ReplaiOverview() {
             </p>
           </div>
           <div className="border-border rounded-xl border p-5">
-            <span className="rounded-md bg-amber-400/10 px-2.5 py-1 text-xs text-amber-200">
+            <span className="rounded-md bg-amber-400/10 px-2.5 py-1 text-xs text-amber-800 dark:text-amber-200">
               재조사에서 확인한 사실
             </span>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
@@ -371,8 +371,8 @@ export function ReplaiOverview() {
                 { t: '힌트', d: '온디맨드 모범 답안 생성' },
               ].map((a) => (
                 <div key={a.t} className="rounded-lg bg-violet-400/10 px-3.5 py-2.5">
-                  <p className="text-sm font-medium text-violet-200">{a.t}</p>
-                  <p className="mt-0.5 text-xs text-violet-300/80">{a.d}</p>
+                  <p className="text-sm font-medium text-violet-800 dark:text-violet-200">{a.t}</p>
+                  <p className="mt-0.5 text-xs text-violet-700/80 dark:text-violet-300/80">{a.d}</p>
                 </div>
               ))}
             </div>

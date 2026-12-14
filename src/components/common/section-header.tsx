@@ -39,7 +39,7 @@ export function Chip({ children, tone = 'muted' }: { children: ReactNode; tone?:
       className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] leading-5 ${
         tone === 'brand'
           ? 'bg-brand/10 text-brand-foreground ring-brand/25 ring-1'
-          : 'bg-white/[0.04] text-muted-foreground ring-1 ring-white/[0.08]'
+          : 'bg-foreground/[0.04] text-muted-foreground ring-1 ring-foreground/[0.08]'
       }`}
     >
       {children}

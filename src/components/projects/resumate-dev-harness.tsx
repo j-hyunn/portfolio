@@ -29,7 +29,7 @@ function HarnessCard({
         accent ? 'bg-brand/10 ring-1 ring-brand/25' : 'bg-violet-400/10'
       }`}
     >
-      <p className={`text-sm font-medium ${accent ? 'text-brand-foreground' : 'text-violet-200'}`}>
+      <p className={`text-sm font-medium ${accent ? 'text-brand-foreground' : 'text-violet-800 dark:text-violet-200'}`}>
         {harness.name}
       </p>
       <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -37,7 +37,7 @@ function HarnessCard({
           <li
             key={agent}
             className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${
-              accent ? 'bg-brand/15 text-brand-foreground/80' : 'bg-violet-400/10 text-violet-300/90'
+              accent ? 'bg-brand/15 text-brand-foreground/80' : 'bg-violet-400/10 text-violet-700/90 dark:text-violet-300/90'
             }`}
           >
             {agent}

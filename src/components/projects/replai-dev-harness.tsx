@@ -28,8 +28,8 @@ export function ReplaiDevHarness() {
         <div className="grid gap-2 sm:grid-cols-3">
           {builders.map((builder) => (
             <div key={builder.name} className="rounded-lg bg-violet-400/10 px-3.5 py-3 text-center">
-              <p className="text-sm font-medium text-violet-200">{builder.name}</p>
-              <p className="mt-0.5 text-xs text-violet-300/80">{builder.role}</p>
+              <p className="text-sm font-medium text-violet-800 dark:text-violet-200">{builder.name}</p>
+              <p className="mt-0.5 text-xs text-violet-700/80 dark:text-violet-300/80">{builder.role}</p>
             </div>
           ))}
         </div>

@@ -33,7 +33,7 @@ const domains = [
 
 function CodeCard() {
   // 프로필 데이터를 코드 스니펫처럼 보여준다. 값은 전부 src/data 에서 온다.
-  const str = (v: string) => <span className="text-emerald-300">&apos;{v}&apos;</span>
+  const str = (v: string) => <span className="text-emerald-700 dark:text-emerald-300">&apos;{v}&apos;</span>
   const arr = (items: string[]) => (
     <>
       [
@@ -56,22 +56,22 @@ function CodeCard() {
   ]
 
   return (
-    <div className="border-border bg-card/70 relative overflow-hidden rounded-2xl border shadow-2xl shadow-black/40 backdrop-blur">
+    <div className="border-border bg-card/70 relative overflow-hidden rounded-2xl border shadow-2xl shadow-black/10 dark:shadow-black/40 backdrop-blur">
       <div className="border-border flex items-center gap-2 border-b px-4 py-3">
-        <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="size-2.5 rounded-full bg-white/15" />
+        <span className="size-2.5 rounded-full bg-foreground/15" />
+        <span className="size-2.5 rounded-full bg-foreground/15" />
+        <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="text-muted-foreground ml-3 font-mono text-xs">profile.ts</span>
       </div>
       <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-6">
         <code>
           <span className="text-muted-foreground/60">{'// 문제를 성과로 바꾸는 PM'}</span>
           {'\n'}
-          <span className="text-violet-300">export const</span>{' '}
+          <span className="text-violet-700 dark:text-violet-300">export const</span>{' '}
           <span className="text-brand">pm</span> = {'{'}
           {rows.map(([key, value]) => (
             <span key={key} className="block pl-4 whitespace-pre-wrap">
-              <span className="text-sky-200">{key}</span>: {value},
+              <span className="text-sky-700 dark:text-sky-200">{key}</span>: {value},
             </span>
           ))}
           {'}'}
@@ -282,7 +282,7 @@ function Career() {
               {count > 0 ? (
                 <Link
                   to={`/career/${careerSlug(entry)}`}
-                  className="group -mx-4 flex flex-col rounded-2xl px-4 py-7 transition-colors hover:bg-white/[0.025] md:flex-row"
+                  className="group -mx-4 flex flex-col rounded-2xl px-4 py-7 transition-colors hover:bg-foreground/[0.025] md:flex-row"
                 >
                   {body}
                 </Link>
@@ -339,7 +339,7 @@ function Skills() {
                   {capability.items.map((item) => (
                     <span
                       key={item}
-                      className="text-muted-foreground rounded-lg bg-white/[0.04] px-3 py-1.5 text-sm ring-1 ring-white/[0.06]"
+                      className="text-muted-foreground rounded-lg bg-foreground/[0.04] px-3 py-1.5 text-sm ring-1 ring-foreground/[0.06]"
                     >
                       {item}
                     </span>
