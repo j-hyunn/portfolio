@@ -28,6 +28,22 @@ export function allProjectDocs(project: ProjectEntry): ProjectDoc[] {
 
 export const projects: ProjectEntry[] = [
   {
+    slug: 'resumate',
+    title: 'Resumate',
+    subtitle: '레주메이트',
+    description:
+      '경력·프로젝트를 STAR로 한 번 정리해 두고, 지원하는 회사마다 공고 원문과 커리어 데이터를 근거로 인사이트·자기소개서를 쓰는 경력직 이직자용 커리어 관리 서비스. AI는 사용자 본인 키(BYOK)로 연결한다.',
+    period: '2026.10 ~ 2026.11',
+    tags: ['Next.js', 'Supabase', 'BYOK (GPT · Gemini · Claude)', 'Vercel'],
+    docs: [
+      { slug: 'prd', title: 'PRD' },
+      { slug: 'trd', title: 'TRD' },
+      { slug: 'user-flows', title: '유저 플로우 · 화면 명세' },
+      { slug: 'ai-features', title: 'AI 기능 명세' },
+      { slug: 'data-model', title: '데이터 모델' },
+    ],
+  },
+  {
     slug: 'replai',
     title: 'Replai',
     subtitle: '리플레이',

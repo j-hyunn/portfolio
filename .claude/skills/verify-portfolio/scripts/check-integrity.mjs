@@ -181,7 +181,9 @@ for (const [dir, files] of Object.entries(filesByProject)) {
   for (const file of files) {
     const lines = readFileSync(join(CONTENT, dir, `${file}.md`), 'utf8').split('\n')
     lines.forEach((line, index) => {
-      for (const [, bang, raw] of line.matchAll(/(!?)\[\[([^\]]+)\]\]/g)) {
+      // 인라인 코드 안의 [[...]] 는 런타임 정규화도 건드리지 않으므로 검사하지 않는다.
+      const scanned = line.replace(/`[^`\n]*`/g, '')
+      for (const [, bang, raw] of scanned.matchAll(/(!?)\[\[([^\]]+)\]\]/g)) {
         if (bang) continue // 이미지 임베드는 정규화 단계에서 제거된다
         const target = raw.split('|')[0]
         // 런타임 규칙: wikiTargetToSlug 는 소문자화한 마지막 경로 조각으로 조회하고,
