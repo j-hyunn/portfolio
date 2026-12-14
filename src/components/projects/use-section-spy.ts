@@ -4,7 +4,7 @@ export type TocSection = { id: string; num: string; label: string }
 
 /** "01 — 문제 정의" → { num: '01', label: '문제 정의' } */
 function parseEyebrow(text: string): { num: string; label: string } {
-  const match = text.match(/^\s*(\d+)\s*[—–-]\s*(.+)$/)
+  const match = text.match(/^\s*([\d.]+?)\.?\s+[—–-]\s*(.+)$/)
   return match ? { num: match[1], label: match[2].trim() } : { num: '', label: text.trim() }
 }
 

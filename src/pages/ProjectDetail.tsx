@@ -39,12 +39,14 @@ function DocGroupNav({
   projectSlug,
   activeDoc,
   defaultOpen,
+  toc,
   onNavigate,
 }: {
   group: ProjectDocGroup
   projectSlug: string
   activeDoc?: string
   defaultOpen: boolean
+  toc: React.ReactNode
   onNavigate: () => void
 }) {
   const hasActive = group.docs.some((doc) => doc.slug === activeDoc)
@@ -77,6 +79,7 @@ function DocGroupNav({
               >
                 {doc.title}
               </Link>
+              {activeDoc === doc.slug && toc}
             </li>
           ))}
         </ul>
@@ -89,14 +92,18 @@ function DocGroupNav({
 function SectionToc({
   sections,
   activeId,
+  nested = false,
   onNavigate,
 }: {
   sections: TocSection[]
   activeId: string | null
+  nested?: boolean
   onNavigate: () => void
 }) {
   return (
-    <ul className="border-border mt-1 mb-2 ml-3 space-y-0.5 border-l">
+    <ul
+      className={`border-border mt-1 mb-2 space-y-0.5 border-l ${nested ? 'ml-6' : 'ml-3'}`}
+    >
       {sections.map((s) => {
         const isActive = s.id === activeId
         return (
@@ -150,8 +157,17 @@ function ProjectNav({
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeMobile = () => setMobileOpen(false)
   const currentTitle = docs.find((doc) => doc.slug === activeDoc)?.title ?? 'Overview'
-  const activeSection = activeDoc ? undefined : sections.find((s) => s.id === activeSectionId)
-  const showToc = !activeDoc && sections.length > 0
+  const activeSection = sections.find((s) => s.id === activeSectionId)
+  const hasToc = sections.length > 0
+  const tocFor = (nested: boolean) =>
+    hasToc ? (
+      <SectionToc
+        sections={sections}
+        activeId={activeSectionId}
+        nested={nested}
+        onNavigate={closeMobile}
+      />
+    ) : null
   const wrapperRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
 
@@ -185,7 +201,7 @@ function ProjectNav({
           <span className="text-muted-foreground">{project.title}</span>
           <span className="text-muted-foreground/50 mx-1.5">/</span>
           <span className={activeSection ? 'text-muted-foreground' : 'text-foreground font-medium'}>
-            {activeSection ? 'Overview' : currentTitle}
+            {currentTitle}
           </span>
           {activeSection && (
             <>
@@ -222,13 +238,7 @@ function ProjectNav({
             >
               Overview
             </Link>
-            {showToc && (
-              <SectionToc
-                sections={sections}
-                activeId={activeSectionId}
-                onNavigate={closeMobile}
-              />
-            )}
+            {!activeDoc && tocFor(false)}
           </li>
           {project.docs.map((doc) => (
             <li key={doc.slug}>
@@ -239,13 +249,15 @@ function ProjectNav({
               >
                 {doc.title}
               </Link>
+              {activeDoc === doc.slug && tocFor(false)}
             </li>
           ))}
           {groups.map((group) => (
             <DocGroupNav
-              // Overview 에서는 섹션 목차가 잘 보이도록 문서 그룹을 접어 두고, 문서로 가면 다시 펼친다.
-              key={`${group.title}-${showToc ? 'toc' : 'doc'}`}
-              defaultOpen={!showToc}
+              // 목차가 있으면 잘 보이도록 다른 문서 그룹은 접어 둔다(현재 문서가 속한 그룹은 펼쳐진다).
+              key={`${group.title}-${hasToc ? 'toc' : 'all'}`}
+              defaultOpen={!hasToc}
+              toc={tocFor(true)}
               group={group}
               projectSlug={project.slug}
               activeDoc={activeDoc}
