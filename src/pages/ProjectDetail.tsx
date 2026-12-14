@@ -30,7 +30,7 @@ function navItemClass(isActive: boolean, nested = false) {
   return `block rounded-md py-2 text-sm transition-colors ${nested ? 'pr-3 pl-6' : 'px-3'} ${
     isActive
       ? 'bg-brand/10 text-brand-foreground font-medium'
-      : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
+      : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
   }`
 }
 
@@ -60,7 +60,7 @@ function DocGroupNav({
         type="button"
         onClick={() => setOpen(!expanded)}
         aria-expanded={expanded}
-        className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-colors hover:bg-white/5"
+        className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-colors hover:bg-foreground/5"
       >
         <span className="font-medium">{group.title}</span>
         <ChevronDown
@@ -195,7 +195,7 @@ function ProjectNav({
         type="button"
         onClick={() => setMobileOpen((v) => !v)}
         aria-expanded={mobileOpen}
-        className="flex w-full items-center justify-between rounded-md border px-3 py-2.5 text-sm transition-colors hover:bg-white/5 lg:hidden"
+        className="flex w-full items-center justify-between rounded-md border px-3 py-2.5 text-sm transition-colors hover:bg-foreground/5 lg:hidden"
       >
         <span className="min-w-0 truncate">
           <span className="text-muted-foreground">{project.title}</span>

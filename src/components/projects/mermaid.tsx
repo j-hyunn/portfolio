@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTheme, type Theme } from '@/lib/theme'
 
 let mermaidPromise: Promise<typeof import('mermaid').default> | null = null
 
 /** mermaid는 번들이 커서 다이어그램이 실제로 있을 때만 지연 로드한다. */
-function loadMermaid() {
-  mermaidPromise ??= import('mermaid').then((mod) => {
-    mod.default.initialize({
+function loadMermaid(theme: Theme) {
+  mermaidPromise ??= import('mermaid').then((mod) => mod.default)
+  return mermaidPromise.then((mermaid) => {
+    // 테마가 바뀌면 다시 그려야 하므로 렌더할 때마다 현재 테마로 설정한다.
+    mermaid.initialize({
       startOnLoad: false,
-      theme: 'dark',
+      theme: theme === 'dark' ? 'dark' : 'default',
       themeVariables: { background: 'transparent', fontSize: '14px' },
       securityLevel: 'strict',
       fontFamily: 'inherit',
     })
-    return mod.default
+    return mermaid
   })
-  return mermaidPromise
 }
 
 let idCounter = 0
@@ -22,12 +24,13 @@ let idCounter = 0
 export function Mermaid({ code }: { code: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [failed, setFailed] = useState(false)
+  const theme = useTheme()
 
   useEffect(() => {
     let cancelled = false
     const id = `mermaid-${(idCounter += 1)}`
 
-    loadMermaid()
+    loadMermaid(theme)
       .then((mermaid) => mermaid.render(id, code))
       .then(({ svg }) => {
         if (cancelled || !containerRef.current) return
@@ -40,7 +43,7 @@ export function Mermaid({ code }: { code: string }) {
     return () => {
       cancelled = true
     }
-  }, [code])
+  }, [code, theme])
 
   if (failed) {
     return (

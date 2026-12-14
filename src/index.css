@@ -4,15 +4,50 @@
 @import "@fontsource-variable/jetbrains-mono";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * 단일 다크 테마. shadcn 토큰 이름은 유지하고 값만 다크 팔레트로 둔다.
+ * 라이트·다크 두 테마. shadcn 토큰 이름은 유지하고 값만 테마별로 둔다.
+ * :root 가 라이트, html.dark 가 다크다. 클래스는 index.html 의 인라인 스크립트가
+ * 첫 페인트 전에 붙인다(저장된 선택 → 없으면 시스템 설정).
  * --brand 는 포인트 컬러(링크·강조·지표)이고, 화면 전체에서 이 한 가지 색만 쓴다.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --radius: 0.75rem;
+
+  --background: oklch(0.985 0.002 265);
+  --foreground: oklch(0.2 0.01 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.01 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.01 265);
+  --primary: oklch(0.2 0.01 265);
+  --primary-foreground: oklch(0.985 0.002 265);
+  --secondary: oklch(0.95 0.004 265);
+  --secondary-foreground: oklch(0.27 0.01 265);
+  --muted: oklch(0.95 0.004 265);
+  --muted-foreground: oklch(0.48 0.014 265);
+  --accent: oklch(0.94 0.006 265);
+  --accent-foreground: oklch(0.2 0.01 265);
+  --destructive: oklch(0.55 0.2 25);
+  --border: oklch(0.2 0.01 265 / 11%);
+  --input: oklch(0.2 0.01 265 / 16%);
+  --ring: oklch(0.52 0.17 255 / 55%);
+
+  --brand: oklch(0.52 0.17 255);
+  --brand-foreground: oklch(0.42 0.14 255);
+  --brand-ink: oklch(0.99 0.005 250);
+
+  --chart-1: oklch(0.52 0.17 255);
+  --chart-2: oklch(0.55 0.13 165);
+  --chart-3: oklch(0.62 0.15 70);
+  --chart-4: oklch(0.52 0.2 300);
+  --chart-5: oklch(0.55 0.2 25);
+}
+
+.dark {
+  color-scheme: dark;
 
   --background: oklch(0.155 0.006 265);
   --foreground: oklch(0.96 0.004 265);
@@ -97,7 +132,7 @@
     word-break: keep-all;
   }
   ::selection {
-    background: oklch(0.78 0.15 250 / 35%);
+    background: color-mix(in oklch, var(--brand) 30%, transparent);
   }
   /* 고정 헤더(h-16)에 앵커가 가려지지 않게 한다. */
   [id] {
@@ -107,8 +142,8 @@
 
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, oklch(1 0 0 / 5%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 5%) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

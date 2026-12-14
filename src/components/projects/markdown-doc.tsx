@@ -56,7 +56,7 @@ export function MarkdownDoc({ title, source }: { title: string; source: string }
 
       <div
         ref={bodyRef}
-        className="prose prose-invert mt-8 max-w-none prose-p:text-foreground/80 prose-li:text-foreground/80 prose-strong:text-foreground prose-th:text-foreground prose-hr:border-border prose-pre:bg-card prose-pre:border prose-pre:border-border
+        className="prose dark:prose-invert mt-8 max-w-none prose-p:text-foreground/80 prose-li:text-foreground/80 prose-strong:text-foreground prose-th:text-foreground prose-hr:border-border prose-pre:bg-card prose-pre:border prose-pre:border-border
           prose-headings:font-semibold prose-headings:tracking-tight
           prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-base
           prose-a:text-brand prose-a:no-underline hover:prose-a:underline
