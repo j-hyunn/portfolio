@@ -4,6 +4,7 @@ import {
   CaseSection as Section,
   MetaRows,
   MvpResults,
+  Retrospective,
   SuccessMetrics,
   type MvpMetric,
   type MvpValidation,
@@ -117,6 +118,34 @@ const mvpUsage: MvpMetric[] = [
 const mvpValidation: MvpValidation = {
   nps: '8.8',
   quotes: ['리포트를 통해 부족한 답변에 대한 조언을 통해 연습할 수 있었다.'],
+}
+const retro = {
+  keep: [
+    {
+      title: '리포트가 반복 연습을 만들었다',
+      body: '방문자의 90%가 리포트까지 들어갔고, 사용자당 모의 면접은 평균 8.9회로 목표(4회)의 2배를 넘었다. 인터뷰에서도 "리포트의 조언으로 부족한 답변을 연습할 수 있었다"는 반응이 나왔다.',
+    },
+    {
+      title: '리포트를 믿을 수 있게 만든 설계',
+      body: '질문이 조용히 빠지던 일괄 평가를 질문별 단건 호출로 바꾸고, 점수는 서버가 계산하게 했다. 리포트가 핵심 가치인 만큼 그 신뢰도에 먼저 투자했다.',
+    },
+  ],
+  problem: [
+    {
+      title: '개인화가 면접 한 번에 갇혀 있었다',
+      body: '리포트가 그 면접 내용만으로 작성됐다. 사용자의 이전 면접과 진행 상황을 RAG 형식으로 함께 제공했다면 더 나은 품질의 리포트를 제공할 수 있었을 것이다.',
+    },
+  ],
+  insights: [
+    {
+      title: '사용자는 연습이 아니라 피드백 때문에 돌아온다',
+      body: '면접을 여러 번 보게 만든 건 질문 자체보다, 무엇을 고쳐야 하는지 알려주는 리포트였다. 반복 사용을 만들려면 결과물의 품질과 신뢰도를 먼저 챙겨야 한다.',
+    },
+    {
+      title: '반복 사용이 쌓일수록 개인화의 재료가 된다',
+      body: '사용자당 평균 8.9회의 면접 기록은 그 자체로 개인화 데이터다. 다음에는 누적된 기록을 다음 피드백의 맥락으로 되돌려 주는 구조를 처음부터 설계한다.',
+    },
+  ],
 }
 
 export function ReplaiOverview() {
@@ -449,6 +478,11 @@ export function ReplaiOverview() {
         lead="2026.03 ~ 08, 커밋 98개 · PR 12개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
       >
         <MvpResults usage={mvpUsage} validation={mvpValidation} />
+      </Section>
+
+      {/* 08 회고 · 인사이트 */}
+      <Section id="retro" eyebrow="08 — 회고 · 인사이트" title="MVP에서 배운 것">
+        <Retrospective keep={retro.keep} problem={retro.problem} insights={retro.insights} />
       </Section>
     </div>
   )

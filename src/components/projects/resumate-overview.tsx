@@ -4,6 +4,7 @@ import {
   CaseSection as Section,
   MetaRows,
   MvpResults,
+  Retrospective,
   SuccessMetrics,
   type MvpMetric,
   type MvpValidation,
@@ -166,6 +167,34 @@ const mvpUsage: MvpMetric[] = [
 const mvpValidation: MvpValidation = {
   nps: '4.3',
   quotes: ['이력서나 포트폴리오에 대한 니즈를 충족하지 못했다.'],
+}
+const retro = {
+  keep: [
+    {
+      title: '4주 만에 출시 가능한 MVP',
+      body: '기획·UI·백엔드를 세 개의 에이전트 하네스로 나눠, 4주간 PR 79개 · 테스트 파일 159개로 MVP를 완성했다.',
+    },
+    {
+      title: '운영 비용이 AI에 묶이지 않는 구조',
+      body: 'BYOK와 "AI는 선택 확장" 원칙으로, 사용자가 늘어도 운영자 AI 비용이 0인 구조를 만들었다.',
+    },
+  ],
+  problem: [
+    {
+      title: '사용자 니즈를 정확히 파악하지 못했다',
+      body: '재방문율 34%(목표 60%), AI 자기소개서 완주 비율 24%(목표 90%), NPS 4.3. 사용자의 니즈를 정확하게 파악하지 못한 것이 지표로 고스란히 드러났다. 인터뷰에서도 "이력서나 포트폴리오에 대한 니즈를 충족하지 못했다"는 반응이 나왔다. 시장 분석에 실패한 것이다.',
+    },
+  ],
+  insights: [
+    {
+      title: '만들기 전에 시장과 니즈부터 검증한다',
+      body: '기능 설계와 범위 결정은 치밀했지만, 그 전제인 "사용자가 무엇을 원하는가"를 충분히 검증하지 않았다. 다음에는 구현에 앞서 타깃 사용자가 가장 먼저 해결하고 싶은 문제를 확인한다.',
+    },
+    {
+      title: '빨리 만들수록 병목은 검증으로 옮겨간다',
+      body: '에이전트 하네스로 구현 속도는 충분히 빨라졌다. 그만큼 "무엇을 만들지"를 확인하는 문제 검증이 제품 성패를 가르는 단계가 됐다.',
+    },
+  ],
 }
 
 export function ResumateOverview() {
@@ -385,6 +414,11 @@ export function ResumateOverview() {
         lead="2026.10.23 ~ 11.20, 4주간 PR 79개 · 테스트 파일 159개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
       >
         <MvpResults usage={mvpUsage} validation={mvpValidation} />
+      </Section>
+
+      {/* 08 회고 · 인사이트 */}
+      <Section id="retro" eyebrow="08 — 회고 · 인사이트" title="목표에 못 미친 MVP에서 배운 것">
+        <Retrospective keep={retro.keep} problem={retro.problem} insights={retro.insights} />
       </Section>
     </div>
   )
