@@ -114,20 +114,20 @@ function Hero() {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
-              to={{ hash: '#work' }}
+              to={{ hash: '#contact' }}
               className="bg-foreground text-background hover:bg-foreground/90 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors"
             >
-              프로젝트 보기
+              Contact
               <ArrowDown className="size-4" />
             </Link>
             <a
               href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn"
-              className="border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 flex size-10 items-center justify-center rounded-full border transition-colors"
+              className="border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors"
             >
               <LinkedinIcon className="size-4" />
+              LinkedIn
             </a>
           </div>
         </div>
@@ -171,7 +171,6 @@ function Work() {
         index="02"
         label="Selected Work"
         title="직접 만든 프로덕트"
-        description="기획 문서부터 아키텍처, 출시까지 — 산출물 문서를 그대로 공개합니다."
       />
 
       <div className="mt-12 grid gap-5 md:grid-cols-2">
