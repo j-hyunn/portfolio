@@ -62,6 +62,8 @@ export type MvpMetric = {
   unit?: string
   note?: string
   why?: string
+  target?: string
+  met?: boolean
 }
 export type MvpValidation = { nps?: string; quotes?: string[] }
 
@@ -76,7 +78,18 @@ function Pending() {
 function MetricTile({ m }: { m: MvpMetric }) {
   return (
     <div className="border-brand/30 bg-brand/10 rounded-xl border p-4">
-      <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
+        {m.met !== undefined && (
+          <span
+            className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-medium ${
+              m.met ? 'bg-brand text-brand-ink' : 'bg-secondary text-muted-foreground'
+            }`}
+          >
+            {m.met ? '목표 달성' : '목표 미달'}
+          </span>
+        )}
+      </div>
       <p className="mt-2 text-2xl font-medium">
         {m.value ? (
           <>
@@ -89,7 +102,13 @@ function MetricTile({ m }: { m: MvpMetric }) {
           <Pending />
         )}
       </p>
-      {m.note && <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">{m.note}</p>}
+      {(m.target || m.note) && (
+        <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
+          {m.target && <span className="text-foreground font-medium">목표 {m.target}</span>}
+          {m.target && m.note && ' · '}
+          {m.note}
+        </p>
+      )}
       {m.why && (
         <p className="border-brand/20 text-muted-foreground mt-3 border-t pt-3 text-xs leading-relaxed">
           <span className="text-brand">›</span> {m.why}

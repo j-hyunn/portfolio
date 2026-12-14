@@ -176,6 +176,8 @@ const mvpUsage: MvpMetric[] = [
     why: '커리어 데이터를 한 번 정리해 두고 다시 돌아오는지 — 축적형 서비스의 기본 가치다.',
     value: '34',
     unit: '%',
+    target: '60%',
+    met: false,
     note: '17 / 50명',
   },
   {
@@ -183,7 +185,9 @@ const mvpUsage: MvpMetric[] = [
     why: 'AI 작성 대화로 자기소개서를 끝까지 완성하는지 — 핵심 AI 기능의 가치를 검증한다.',
     value: '24',
     unit: '%',
-    note: '4 / 17명 · 자기소개서 작성 시작 → 완료',
+    target: '90%',
+    met: false,
+    note: '4 / 17명 · 작성 시작 → 완료',
   },
 ]
 

@@ -107,17 +107,21 @@ const decisions = [
 
 const mvpUsage: MvpMetric[] = [
   {
-    label: '작성된 이력서의 모의 면접 실행 횟수',
+    label: '사용자당 평균 모의 면접 실행 횟수',
     why: '마스터 이력서로 만든 제출용 이력서가 실제 면접 연습으로 이어지는지 — 두 축의 연결을 검증한다.',
-    value: '177',
-    unit: '건',
-    note: 'MVP 기간 내 · 사용자당 평균 8.9건',
+    value: '8.9',
+    unit: '회',
+    target: '4회',
+    met: true,
+    note: 'MVP 기간 내 총 177건',
   },
   {
     label: '방문 대비 모의 면접 리포트 진입 비율',
     why: '면접을 끝내고 평가 리포트까지 확인하는지 — 피드백이 핵심 가치이기 때문이다.',
     value: '90',
     unit: '%',
+    target: '90%',
+    met: true,
     note: '18 / 20명',
   },
 ]
