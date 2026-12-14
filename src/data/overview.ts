@@ -95,7 +95,7 @@ export const certificates: CertificateGroup[] = [
     items: [
       {
         period: '2025.09 - 2026.04',
-        name: 'Tech Up 부트캠프 Product Management 1기',
+        name: 'Tech Up 부트캠프 PM 1기',
         org: 'KT Cloud',
         result: '수료',
       },
