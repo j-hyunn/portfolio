@@ -4,6 +4,7 @@ import {
   CaseSection as Section,
   MetaRows,
   MvpResults,
+  Retrospective,
   SuccessMetrics,
   type MvpMetric,
   type MvpValidation,
@@ -166,6 +167,38 @@ const mvpUsage: MvpMetric[] = [
 const mvpValidation: MvpValidation = {
   nps: '4.3',
   quotes: ['이력서나 포트폴리오에 대한 니즈를 충족하지 못했다.'],
+}
+const retro = {
+  keep: [
+    {
+      title: '4주 만에 출시 가능한 MVP',
+      body: '기획·UI·백엔드를 세 개의 에이전트 하네스로 나눠, 4주간 PR 79개 · 테스트 파일 159개로 MVP를 완성했다.',
+    },
+    {
+      title: '운영 비용이 AI에 묶이지 않는 구조',
+      body: 'BYOK와 "AI는 선택 확장" 원칙으로, 사용자가 늘어도 운영자 AI 비용이 0인 구조를 만들었다.',
+    },
+  ],
+  problem: [
+    {
+      title: '모든 성공 지표가 목표에 못 미쳤다',
+      body: '재방문율 34%(목표 60%), AI 자기소개서 완주 비율 24%(목표 90%), NPS 4.3에 그쳤다.',
+    },
+    {
+      title: '덜어낸 범위가 사용자가 원한 것이었다',
+      body: '인터뷰에서 "이력서나 포트폴리오에 대한 니즈를 충족하지 못했다"는 반응이 나왔다. MVP를 자기소개서에 집중하면서 경력기술서 작성 기능을 뺀 결정이 그 니즈와 맞지 않았다.',
+    },
+  ],
+  insights: [
+    {
+      title: '범위를 줄이는 기준은 사용자 니즈여야 한다',
+      body: '덜어내는 결정은 빨랐지만, 무엇을 남길지는 사용자 검증 전에 정했다. 다음에는 범위를 줄이기 전에 타깃 사용자가 가장 먼저 해결하고 싶은 산출물이 무엇인지 확인한다.',
+    },
+    {
+      title: '빨리 만들수록 병목은 검증으로 옮겨간다',
+      body: '에이전트 하네스로 구현 속도는 충분히 빨라졌다. 그만큼 "무엇을 만들지"를 확인하는 문제 검증이 제품 성패를 가르는 단계가 됐다.',
+    },
+  ],
 }
 
 export function ResumateOverview() {
@@ -385,6 +418,11 @@ export function ResumateOverview() {
         lead="2026.10.23 ~ 11.20, 4주간 PR 79개 · 테스트 파일 159개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
       >
         <MvpResults usage={mvpUsage} validation={mvpValidation} />
+      </Section>
+
+      {/* 08 회고 · 인사이트 */}
+      <Section id="retro" eyebrow="08 — 회고 · 인사이트" title="목표에 못 미친 MVP에서 배운 것">
+        <Retrospective keep={retro.keep} problem={retro.problem} insights={retro.insights} />
       </Section>
     </div>
   )

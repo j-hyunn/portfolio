@@ -166,3 +166,63 @@ export function MvpResults({
     </div>
   )
 }
+
+export type RetroItem = { title: string; body: string }
+
+export function Retrospective({
+  keep,
+  problem,
+  insights,
+}: {
+  keep: RetroItem[]
+  problem: RetroItem[]
+  insights: RetroItem[]
+}) {
+  const column = (label: string, items: RetroItem[], accent: boolean) => (
+    <div className="border-border rounded-xl border p-5">
+      <p
+        className={`text-xs font-medium tracking-wide ${accent ? 'text-brand' : 'text-muted-foreground'}`}
+      >
+        {label}
+      </p>
+      <ul className="mt-3">
+        {items.map((it) => (
+          <li
+            key={it.title}
+            className="border-border border-t py-3 first:border-t-0 first:pt-0 last:pb-0"
+          >
+            <p className="text-sm font-medium">{it.title}</p>
+            <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{it.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  return (
+    <div>
+      <h3 className="mt-8 font-medium">회고</h3>
+      <div className="mt-3 grid gap-2.5 md:grid-cols-2">
+        {column('잘된 점', keep, true)}
+        {column('아쉬운 점', problem, false)}
+      </div>
+
+      <h3 className="mt-8 font-medium">인사이트</h3>
+      <div className="mt-3 space-y-2.5">
+        {insights.map((it, i) => (
+          <div
+            key={it.title}
+            className="bg-brand/10 ring-brand/25 grid grid-cols-[36px_1fr] rounded-xl px-5 py-4 ring-1"
+          >
+            <span className="text-brand text-sm font-medium">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <p className="font-medium">{it.title}</p>
+              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{it.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

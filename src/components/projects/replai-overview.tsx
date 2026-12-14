@@ -4,6 +4,7 @@ import {
   CaseSection as Section,
   MetaRows,
   MvpResults,
+  Retrospective,
   SuccessMetrics,
   type MvpMetric,
   type MvpValidation,
@@ -117,6 +118,38 @@ const mvpUsage: MvpMetric[] = [
 const mvpValidation: MvpValidation = {
   nps: '8.8',
   quotes: ['리포트를 통해 부족한 답변에 대한 조언을 통해 연습할 수 있었다.'],
+}
+const retro = {
+  keep: [
+    {
+      title: '리포트가 반복 연습을 만들었다',
+      body: '방문자의 90%가 리포트까지 들어갔고, 사용자당 모의 면접은 평균 8.9회로 목표(4회)의 2배를 넘었다. 인터뷰에서도 "리포트의 조언으로 부족한 답변을 연습할 수 있었다"는 반응이 나왔다.',
+    },
+    {
+      title: '리포트를 믿을 수 있게 만든 설계',
+      body: '질문이 조용히 빠지던 일괄 평가를 질문별 단건 호출로 바꾸고, 점수는 서버가 계산하게 했다. 리포트가 핵심 가치인 만큼 그 신뢰도에 먼저 투자했다.',
+    },
+  ],
+  problem: [
+    {
+      title: '연결을 증명할 지표가 늦었다',
+      body: '"이력서와 면접의 연결"이 핵심 가치인데, 마스터 이력서 작성 완료율과 제출용 이력서 → 면접 전환율은 v4.0 이후에야 필요해졌고 섹션별 이탈은 측정하지 못했다.',
+    },
+    {
+      title: '저장 형식 전환에서 생긴 조용한 버그',
+      body: '이력서 저장 형식을 바꾸면서 읽는 쪽을 고치지 않아, 제출용 이력서가 면접에 주입되지 않은 기간이 있었다.',
+    },
+  ],
+  insights: [
+    {
+      title: '사용자는 연습이 아니라 피드백 때문에 돌아온다',
+      body: '면접을 여러 번 보게 만든 건 질문 자체보다, 무엇을 고쳐야 하는지 알려주는 리포트였다. 반복 사용을 만들려면 결과물의 품질과 신뢰도를 먼저 챙겨야 한다.',
+    },
+    {
+      title: '핵심 가치에는 측정이 같이 출시돼야 한다',
+      body: '기능을 붙인 뒤 지표를 정하면 그 기능이 통했는지 증명할 수 없다. 다음에는 가치 가설마다 측정 이벤트를 기능과 같은 단위로 설계한다.',
+    },
+  ],
 }
 
 export function ReplaiOverview() {
@@ -449,6 +482,11 @@ export function ReplaiOverview() {
         lead="2026.03 ~ 08, 커밋 98개 · PR 12개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
       >
         <MvpResults usage={mvpUsage} validation={mvpValidation} />
+      </Section>
+
+      {/* 08 회고 · 인사이트 */}
+      <Section id="retro" eyebrow="08 — 회고 · 인사이트" title="MVP에서 배운 것">
+        <Retrospective keep={retro.keep} problem={retro.problem} insights={retro.insights} />
       </Section>
     </div>
   )
