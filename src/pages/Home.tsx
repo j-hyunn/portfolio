@@ -20,7 +20,6 @@ import { careerDuration, careerSlug, sortedCareer, totalWorkMonths } from '@/lib
 const workYears = Math.floor(totalWorkMonths() / 12)
 const companies = sortedCareer.filter((entry) => entry.type === 'work')
 const caseStudies = sortedCareer.flatMap((entry) => entry.projects ?? [])
-const docCount = projects.reduce((sum, p) => sum + allProjectDocs(p).length, 0)
 // '산업 · 팀' 형식인 항목만 산업으로 본다. 팀명만 있는 항목은 제외한다.
 const domains = [
   ...new Set(
@@ -135,18 +134,15 @@ function Hero() {
         <CodeCard />
       </div>
 
-      <dl className="relative mx-auto mt-20 grid max-w-6xl grid-cols-2 px-6 md:grid-cols-4">
+      <dl className="relative mx-auto mt-20 grid max-w-6xl grid-cols-3 px-6">
         {[
           { value: `${workYears}+`, unit: 'yrs', label: '실무 경력' },
           { value: companies.length, unit: '', label: '재직 회사' },
           { value: caseStudies.length, unit: '', label: '프로젝트 케이스' },
-          { value: docCount, unit: '', label: '공개 산출물 문서' },
         ].map((stat, i) => (
           <div
             key={stat.label}
-            className={`border-border border-t py-6 md:border-t-0 md:border-l md:px-6 ${
-              i % 2 === 1 ? 'border-l pl-6' : ''
-            } ${i === 0 ? 'md:border-l-0 md:pl-0' : ''}`}
+            className={`border-border py-6 ${i === 0 ? '' : 'border-l pl-4 sm:pl-6'}`}
           >
             <dt className="text-muted-foreground font-mono text-xs">{stat.label}</dt>
             <dd className="mt-2 text-3xl font-semibold tracking-tight">
