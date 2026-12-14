@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { MarkdownDoc } from '@/components/projects/markdown-doc'
@@ -7,6 +7,11 @@ import { ReplaiDevHarness } from '@/components/projects/replai-dev-harness'
 import { ReplaiOverview } from '@/components/projects/replai-overview'
 import { ResumateDevHarness } from '@/components/projects/resumate-dev-harness'
 import { ResumateOverview } from '@/components/projects/resumate-overview'
+import {
+  scrollToSection,
+  useSectionSpy,
+  type TocSection,
+} from '@/components/projects/use-section-spy'
 import { markdownDocs } from '@/data/project-docs'
 import {
   allProjectDocs,
@@ -33,15 +38,17 @@ function DocGroupNav({
   group,
   projectSlug,
   activeDoc,
+  defaultOpen,
   onNavigate,
 }: {
   group: ProjectDocGroup
   projectSlug: string
   activeDoc?: string
+  defaultOpen: boolean
   onNavigate: () => void
 }) {
   const hasActive = group.docs.some((doc) => doc.slug === activeDoc)
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(defaultOpen)
   // 다른 그룹의 문서로 이동했다가 돌아와도 활성 항목이 보이도록 펼친다.
   const expanded = open || hasActive
 
@@ -78,7 +85,64 @@ function DocGroupNav({
   )
 }
 
-function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?: string }) {
+/** Overview 본문의 섹션 목차. 지금 읽고 있는 섹션을 강조한다. */
+function SectionToc({
+  sections,
+  activeId,
+  onNavigate,
+}: {
+  sections: TocSection[]
+  activeId: string | null
+  onNavigate: () => void
+}) {
+  return (
+    <ul className="border-border mt-1 mb-2 ml-3 space-y-0.5 border-l">
+      {sections.map((s) => {
+        const isActive = s.id === activeId
+        return (
+          <li key={s.id}>
+            <a
+              href={`#${s.id}`}
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToSection(s.id)
+                history.replaceState(null, '', `#${s.id}`)
+                onNavigate()
+              }}
+              aria-current={isActive ? 'location' : undefined}
+              className={`-ml-px flex gap-2 border-l py-1.5 pr-2 pl-3 text-[13px] leading-snug transition-colors ${
+                isActive
+                  ? 'border-brand text-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground border-transparent'
+              }`}
+            >
+              <span
+                className={`font-mono text-[11px] leading-[1.6] tabular-nums ${isActive ? 'text-brand' : 'text-muted-foreground/60'}`}
+              >
+                {s.num}
+              </span>
+              <span>{s.label}</span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function ProjectNav({
+  project,
+  activeDoc,
+  sections,
+  activeSectionId,
+  progress,
+}: {
+  project: ProjectEntry
+  activeDoc?: string
+  sections: TocSection[]
+  activeSectionId: string | null
+  progress: number
+}) {
   const groups = project.docGroups ?? []
   const docs = allProjectDocs(project)
   const isEmpty = docs.length === 0
@@ -86,10 +150,31 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeMobile = () => setMobileOpen(false)
   const currentTitle = docs.find((doc) => doc.slug === activeDoc)?.title ?? 'Overview'
+  const activeSection = activeDoc ? undefined : sections.find((s) => s.id === activeSectionId)
+  const showToc = !activeDoc && sections.length > 0
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+
+  // 문서 목록이 길어 사이드바가 스크롤되면, 현재 섹션 항목이 사이드바 안에서 보이도록 맞춘다.
+  useEffect(() => {
+    for (const box of [wrapperRef.current, navRef.current]) {
+      if (!box || box.scrollHeight <= box.clientHeight) continue
+      const item = box.querySelector<HTMLElement>('[aria-current="location"]')
+      if (!item) continue
+      const boxRect = box.getBoundingClientRect()
+      // 페이지 끝에서 사이드바가 위로 밀려 헤더(64px) 아래로 가려진 부분은 보이지 않는 영역으로 본다.
+      const hidden = Math.max(0, 80 - boxRect.top)
+      const itemTop = item.getBoundingClientRect().top - boxRect.top + box.scrollTop
+      box.scrollTo({ top: itemTop - hidden - 48 })
+    }
+  }, [activeSectionId, mobileOpen])
 
   return (
     /* 모바일에서는 상단 헤더(h-16) 바로 아래에 드롭다운 트리거를 고정한다. */
-    <div className="bg-background/90 sticky top-16 z-30 -mx-6 px-6 py-2 backdrop-blur lg:top-24 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:w-52 lg:shrink-0 lg:self-start lg:px-0 lg:py-0">
+    <div
+      ref={wrapperRef}
+      className="bg-background/90 sticky top-16 z-30 -mx-6 px-6 py-2 backdrop-blur lg:top-24 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:w-52 lg:shrink-0 lg:self-start lg:px-0 lg:py-0 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]"
+    >
       <button
         type="button"
         onClick={() => setMobileOpen((v) => !v)}
@@ -99,7 +184,16 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
         <span className="min-w-0 truncate">
           <span className="text-muted-foreground">{project.title}</span>
           <span className="text-muted-foreground/50 mx-1.5">/</span>
-          <span className="text-foreground font-medium">{currentTitle}</span>
+          <span className="text-foreground font-medium">
+            {activeSection ? (
+              <>
+                <span className="text-brand font-mono text-xs">{activeSection.num}</span>{' '}
+                {activeSection.label}
+              </>
+            ) : (
+              currentTitle
+            )}
+          </span>
         </span>
         <ChevronDown
           className={`text-muted-foreground size-4 shrink-0 transition-transform ${mobileOpen ? 'rotate-180' : ''}`}
@@ -112,6 +206,7 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
       </p>
 
       <nav
+        ref={navRef}
         className={`bg-popover absolute inset-x-6 top-full max-h-[60vh] overflow-y-auto rounded-md border p-1 shadow-lg lg:static lg:max-h-none lg:overflow-visible lg:rounded-none lg:border-0 lg:p-0 lg:shadow-none lg:bg-transparent ${
           mobileOpen ? 'block' : 'hidden lg:block'
         }`}
@@ -125,6 +220,13 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
             >
               Overview
             </Link>
+            {showToc && (
+              <SectionToc
+                sections={sections}
+                activeId={activeSectionId}
+                onNavigate={closeMobile}
+              />
+            )}
           </li>
           {project.docs.map((doc) => (
             <li key={doc.slug}>
@@ -139,7 +241,9 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
           ))}
           {groups.map((group) => (
             <DocGroupNav
-              key={group.title}
+              // Overview 에서는 섹션 목차가 잘 보이도록 문서 그룹을 접어 두고, 문서로 가면 다시 펼친다.
+              key={`${group.title}-${showToc ? 'toc' : 'doc'}`}
+              defaultOpen={!showToc}
               group={group}
               projectSlug={project.slug}
               activeDoc={activeDoc}
@@ -149,6 +253,14 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
         </ul>
         {isEmpty && <p className="text-muted-foreground/70 mt-2 px-3 text-xs">산출물 준비 중</p>}
       </nav>
+
+      {/* 모바일: 고정 바 하단에 읽기 진행률을 표시한다. */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 lg:hidden">
+        <div
+          className="bg-brand h-full origin-left"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
     </div>
   )
 }
@@ -195,6 +307,7 @@ export default function ProjectDetail() {
   const project = projects.find((p) => p.slug === slug)
   const docKey = project && docSlug ? `${project.slug}/${docSlug}` : ''
   const { source: markdownSource, loading: markdownLoading } = useMarkdownSource(docKey)
+  const spy = useSectionSpy(`${slug}/${docSlug ?? ''}/${markdownSource ? 1 : 0}`)
 
   if (!project) {
     return (
@@ -212,6 +325,14 @@ export default function ProjectDetail() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 pt-28">
+      {/* 데스크톱: 헤더 바로 아래에 읽기 진행률을 표시한다. */}
+      <div aria-hidden="true" className="fixed inset-x-0 top-16 z-40 hidden h-0.5 lg:block">
+        <div
+          className="bg-brand h-full origin-left"
+          style={{ transform: `scaleX(${spy.progress})` }}
+        />
+      </div>
+
       <Link
         to={{ pathname: '/', hash: '#work' }}
         className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
@@ -221,7 +342,13 @@ export default function ProjectDetail() {
       </Link>
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:gap-14">
-        <ProjectNav project={project} activeDoc={docSlug} />
+        <ProjectNav
+          project={project}
+          activeDoc={docSlug}
+          sections={spy.sections}
+          activeSectionId={spy.activeId}
+          progress={spy.progress}
+        />
 
         <div className="min-w-0 flex-1">
           {!docSlug ? (
