@@ -41,7 +41,6 @@ const wikiTargetToSlug: Record<string, Record<string, string>> = {
   resumate: {
     prd: 'prd',
     trd: 'trd',
-    '유저 플로우': 'user-flows',
     'ai 기능 명세': 'ai-features',
     '데이터 모델': 'data-model',
   },

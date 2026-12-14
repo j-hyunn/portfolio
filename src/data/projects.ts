@@ -41,7 +41,6 @@ export const projects: ProjectEntry[] = [
     docs: [
       { slug: 'prd', title: 'PRD' },
       { slug: 'trd', title: 'TRD' },
-      { slug: 'user-flows', title: '유저 플로우 · 화면 명세' },
       { slug: 'ai-features', title: 'AI 기능 명세' },
       { slug: 'data-model', title: '데이터 모델' },
     ],
