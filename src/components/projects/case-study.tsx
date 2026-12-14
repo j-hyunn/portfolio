@@ -55,3 +55,24 @@ export function MetaRows({ rows }: { rows: { label: string; value: ReactNode }[]
     </dl>
   )
 }
+
+export type ResultStat = { label: string; value: string; unit?: string; note?: string }
+
+export function ResultStats({ stats }: { stats: ResultStat[] }) {
+  return (
+    <div className="mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-4">
+      {stats.map((s) => (
+        <div key={s.label} className="border-brand/30 bg-brand/10 rounded-xl border p-4">
+          <p className="text-muted-foreground text-xs leading-snug">{s.label}</p>
+          <p className="mt-2 text-2xl font-medium">
+            {s.value}
+            {s.unit && (
+              <span className="text-muted-foreground ml-0.5 text-sm font-normal">{s.unit}</span>
+            )}
+          </p>
+          {s.note && <p className="text-muted-foreground mt-1 text-xs">{s.note}</p>}
+        </div>
+      ))}
+    </div>
+  )
+}

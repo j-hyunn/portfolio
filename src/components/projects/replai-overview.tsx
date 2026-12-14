@@ -3,6 +3,8 @@ import {
   Arrow,
   CaseSection as Section,
   MetaRows,
+  ResultStats,
+  type ResultStat,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -106,6 +108,13 @@ const metrics = [
   { label: '피드백 열람률', value: '75', unit: '%', prefix: '≥ ' },
   { label: '7일 재방문율', value: '30', unit: '%', prefix: '≥ ' },
   { label: '사용자 수 (4주)', value: '100', unit: '명', prefix: '' },
+]
+
+const results: ResultStat[] = [
+  { label: '개발 기간', value: '19', unit: '주', note: '2026.03.27 ~ 08.02' },
+  { label: '커밋', value: '98', unit: '개' },
+  { label: '병합한 PR', value: '12', unit: '개' },
+  { label: '기록한 의사결정', value: '37', unit: '건' },
 ]
 
 export function ReplaiOverview() {
@@ -459,6 +468,11 @@ export function ReplaiOverview() {
             축의 "연결"이 실제로 작동하는지 검증하는 핵심 지표.
           </li>
         </ul>
+      </Section>
+
+      {/* 07 성과 */}
+      <Section id="results" eyebrow="07 — 성과" title="혼자서 기획부터 출시까지">
+        <ResultStats stats={results} />
       </Section>
     </div>
   )

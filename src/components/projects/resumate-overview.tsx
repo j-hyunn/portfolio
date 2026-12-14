@@ -3,6 +3,8 @@ import {
   Arrow,
   CaseSection as Section,
   MetaRows,
+  ResultStats,
+  type ResultStat,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -171,6 +173,13 @@ const metrics = [
   { label: '자기소개서 등록률 (7일)', value: '50', unit: '%' },
   { label: 'AI 연결률 (30일)', value: '30', unit: '%' },
   { label: '4주 재방문율', value: '30', unit: '%' },
+]
+
+const results: ResultStat[] = [
+  { label: '개발 기간', value: '4', unit: '주', note: '2026.10.23 ~ 11.20' },
+  { label: '커밋', value: '306', unit: '개' },
+  { label: '병합한 PR', value: '79', unit: '개' },
+  { label: '테스트 파일', value: '159', unit: '개' },
 ]
 
 export function ResumateOverview() {
@@ -412,6 +421,11 @@ export function ResumateOverview() {
             시작한 대화 중 제안을 반영하고 저장까지 간 비율 60%.
           </li>
         </ul>
+      </Section>
+
+      {/* 07 성과 */}
+      <Section id="results" eyebrow="07 — 성과" title="4주 만에 출시 가능한 수준까지">
+        <ResultStats stats={results} />
       </Section>
     </div>
   )
