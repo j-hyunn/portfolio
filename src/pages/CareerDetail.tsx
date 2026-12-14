@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Chip } from '@/components/common/section-header'
+import { useSectionSpy } from '@/components/projects/use-section-spy'
 import type { CareerProject } from '@/data/career'
 import { careerDuration, careerSlug, findCareer, projectAnchor, sortedCareer } from '@/lib/career'
 
@@ -8,7 +9,8 @@ function ProjectArticle({ project, index }: { project: CareerProject; index: num
   return (
     <article
       id={projectAnchor(index)}
-      className="border-border bg-card/40 rounded-2xl border p-6 sm:p-8"
+      data-toc={`${String(index + 1).padStart(2, '0')} — ${project.title}`}
+      className="border-border bg-card/40 scroll-mt-24 rounded-2xl border p-6 sm:p-8"
     >
       <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
         <span className="text-brand">#{String(index + 1).padStart(2, '0')}</span>
@@ -103,6 +105,7 @@ function ProjectArticle({ project, index }: { project: CareerProject; index: num
 export default function CareerDetail() {
   const { slug } = useParams<{ slug: string }>()
   const entry = findCareer(slug)
+  const spy = useSectionSpy(`career/${slug}`)
 
   if (!entry) {
     return (
@@ -120,6 +123,14 @@ export default function CareerDetail() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 pt-28">
+      {/* 헤더 바로 아래에 읽기 진행률을 표시한다. */}
+      <div aria-hidden="true" className="fixed inset-x-0 top-16 z-40 h-0.5">
+        <div
+          className="bg-brand h-full origin-left"
+          style={{ transform: `scaleX(${spy.progress})` }}
+        />
+      </div>
+
       <Link
         to={{ pathname: '/', hash: '#career' }}
         className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
@@ -151,20 +162,30 @@ export default function CareerDetail() {
           <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
             Projects · {projects.length}
           </p>
-          <ol className="mt-4 space-y-1">
-            {projects.map((project, i) => (
-              <li key={project.title}>
-                <a
-                  href={`#${projectAnchor(i)}`}
-                  className="text-muted-foreground hover:text-foreground flex gap-3 rounded-md py-1.5 text-sm leading-snug transition-colors"
-                >
-                  <span className="text-muted-foreground/50 font-mono text-xs leading-5">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span>{project.title}</span>
-                </a>
-              </li>
-            ))}
+          <ol className="border-border mt-4 space-y-0.5 border-l">
+            {projects.map((project, i) => {
+              const isActive = spy.activeId === projectAnchor(i)
+              return (
+                <li key={project.title}>
+                  <a
+                    href={`#${projectAnchor(i)}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`-ml-px flex gap-3 border-l py-1.5 pl-3 text-sm leading-snug transition-colors ${
+                      isActive
+                        ? 'border-brand text-foreground font-medium'
+                        : 'text-muted-foreground hover:text-foreground border-transparent'
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-xs leading-5 ${isActive ? 'text-brand' : 'text-muted-foreground/50'}`}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span>{project.title}</span>
+                  </a>
+                </li>
+              )
+            })}
           </ol>
         </nav>
 

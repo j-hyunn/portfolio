@@ -23,7 +23,11 @@ export function CaseSection({
   children: ReactNode
 }) {
   return (
-    <section id={id} className="border-border mt-14 border-t pt-10">
+    <section
+      id={id}
+      data-toc={eyebrow}
+      className="border-border mt-14 scroll-mt-32 border-t pt-10 lg:scroll-mt-20"
+    >
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="mt-3 text-2xl font-bold tracking-tight">{title}</h2>
       {lead && <p className="text-muted-foreground mt-2 max-w-2xl">{lead}</p>}
