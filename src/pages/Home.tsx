@@ -65,7 +65,7 @@ function CodeCard() {
       </div>
       <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-6">
         <code>
-          <span className="text-muted-foreground/60">{'// 문제를 성과로 바꾸는 PM'}</span>
+          <span className="text-muted-foreground/60">{'// 기획하고, 직접 만드는 PM'}</span>
           {'\n'}
           <span className="text-violet-300">export const</span>{' '}
           <span className="text-brand">pm</span> = {'{'}
