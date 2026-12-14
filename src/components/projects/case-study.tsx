@@ -56,7 +56,13 @@ export function MetaRows({ rows }: { rows: { label: string; value: ReactNode }[]
   )
 }
 
-export type MvpMetric = { label: string; value?: string; unit?: string; note?: string }
+export type MvpMetric = {
+  label: string
+  value?: string
+  unit?: string
+  note?: string
+  why?: string
+}
 export type MvpValidation = { nps?: string; quotes?: string[] }
 
 function Pending() {
@@ -84,6 +90,11 @@ function MetricTile({ m }: { m: MvpMetric }) {
         )}
       </p>
       {m.note && <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">{m.note}</p>}
+      {m.why && (
+        <p className="border-brand/20 text-muted-foreground mt-3 border-t pt-3 text-xs leading-relaxed">
+          <span className="text-brand">›</span> {m.why}
+        </p>
+      )}
     </div>
   )
 }
@@ -97,7 +108,7 @@ export function MvpResults({
 }) {
   return (
     <div>
-      <h3 className="mt-8 font-medium">사용 지표</h3>
+      <h3 className="mt-8 font-medium">성공 지표</h3>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
         {usage.map((m) => (
           <MetricTile key={m.label} m={m} />

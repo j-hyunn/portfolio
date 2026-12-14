@@ -104,22 +104,18 @@ const decisions = [
   },
 ]
 
-const metrics = [
-  { label: '면접 완주율', value: '65', unit: '%', prefix: '≥ ' },
-  { label: '피드백 열람률', value: '75', unit: '%', prefix: '≥ ' },
-  { label: '7일 재방문율', value: '30', unit: '%', prefix: '≥ ' },
-  { label: '사용자 수 (4주)', value: '100', unit: '명', prefix: '' },
-]
 
 const mvpUsage: MvpMetric[] = [
   {
     label: '작성된 이력서의 모의 면접 실행 횟수',
+    why: '마스터 이력서로 만든 제출용 이력서가 실제 면접 연습으로 이어지는지 — 두 축의 연결을 검증한다.',
     value: '177',
     unit: '건',
     note: 'MVP 기간 내 · 사용자당 평균 8.9건',
   },
   {
     label: '방문 대비 모의 면접 리포트 진입 비율',
+    why: '면접을 끝내고 평가 리포트까지 확인하는지 — 피드백이 핵심 가치이기 때문이다.',
     value: '90',
     unit: '%',
     note: '18 / 20명',
@@ -443,51 +439,10 @@ export function ReplaiOverview() {
         </div>
       </Section>
 
-      {/* 06 지표 */}
-      <Section id="kpi" eyebrow="06 — 지표 · 검증 설계" title="목표와 측정 설계">
-        <p className="bg-secondary text-muted-foreground mt-5 flex gap-2 rounded-lg px-4 py-3 text-sm">
-          <span className="text-brand">◆</span>
-          <span>
-            아래는 달성 결과가 아니라 <strong className="text-foreground font-medium">정의한 목표치와 측정 설계</strong>다. 측정은 Google
-            Analytics + Supabase 직접 쿼리로 병행한다.
-          </span>
-        </p>
-
-        <div className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-4">
-          {metrics.map((m) => (
-            <div key={m.label} className="bg-secondary rounded-xl p-4">
-              <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
-              <p className="mt-2 text-2xl font-medium">
-                {m.prefix}
-                {m.value}
-                <span className="text-muted-foreground ml-0.5 text-sm font-normal">{m.unit}</span>
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <h3 className="mt-8 font-medium">아직 정의되지 않은 지표 (v4.0에서 새로 필요해짐)</h3>
-        <ul className="border-border text-muted-foreground mt-3 list-disc space-y-2 rounded-xl border p-5 pl-9 text-sm leading-relaxed">
-          <li>
-            <strong className="text-foreground font-medium">마스터 이력서 작성 완료율</strong> — 7개
-            섹션 입력이 진입 장벽. 여기서 이탈하면 제품 가치가 발생하지 않아, 다른 지표보다
-            우선한다.
-          </li>
-          <li>
-            <strong className="text-foreground font-medium">섹션별 이탈 지점</strong> — 어느 섹션에서
-            포기하는지. GA 커스텀 이벤트가 필요해 현재 미구현.
-          </li>
-          <li>
-            <strong className="text-foreground font-medium">제출용 이력서 → 면접 전환율</strong> — 두
-            축의 "연결"이 실제로 작동하는지 검증하는 핵심 지표.
-          </li>
-        </ul>
-      </Section>
-
-      {/* 07 성과 */}
+      {/* 06 성공 지표 · 성과 */}
       <Section
         id="results"
-        eyebrow="07 — 성과"
+        eyebrow="06 — 성공 지표 · 성과"
         title="MVP 성과"
         lead="2026.03 ~ 08, 커밋 98개 · PR 12개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
       >
