@@ -106,7 +106,7 @@ export const certificates: CertificateGroup[] = [
     layout: 'inline',
     items: [
       { period: '2026.04', name: 'Tech Up 과정 통합 프로젝트', org: 'KT Cloud', result: '대상' },
-      { period: '2026.04', name: 'Tech Up PM 과정 최우수 수료생 선정', org: 'KT Cloud' },
+      { period: '2026.04', name: 'PM 과정 최우수 수료생 선정', org: 'KT Cloud' },
     ],
   },
 ]
