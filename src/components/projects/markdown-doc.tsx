@@ -32,7 +32,7 @@ export function MarkdownDoc({ title, source }: { title: string; source: string }
           [&_:not(pre)>code]:font-normal"
       >
         <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
           components={{
             a: ({ href, children }) =>
               href?.startsWith('/') ? (
