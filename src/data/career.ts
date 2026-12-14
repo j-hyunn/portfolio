@@ -47,13 +47,14 @@ export const career: CareerEntry[] = [
     type: 'work',
     company: 'Nuvon Labs',
     role: 'Product Manager',
-    domain: '기획/디자인실',
+    domain: 'Wellness · 기획/디자인실',
     startDate: '2026-11',
     endDate: null,
     period: '2026.11 - 재직중',
     // 재직 중 항목은 화면에서 현재 날짜 기준으로 다시 계산한다 (src/lib/career.ts careerDuration)
     duration: '2개월',
-    description: '',
+    description:
+      '비접촉 헬스/웰니스 데이터 측정 기준 설계, 멀티유저 권한 모델 설계, LLM 기반 답변 및 규칙 기반 로직 설계',
   },
   {
     type: 'education',
