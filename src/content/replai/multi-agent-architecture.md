@@ -1,4 +1,4 @@
-**문서 유형:** PM 기술 이해 문서
+**Multi-Agent Architecture**
 
 ---
 

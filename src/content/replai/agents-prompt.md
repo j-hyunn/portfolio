@@ -1,4 +1,4 @@
-**문서 유형:** PM 프롬프트 설계 문서
+**Prompt Design Document**
 
 ---
 
@@ -711,9 +711,9 @@ interview_reports 저장 → 리포트 화면
 
 ---
 
-## 9. v2 예정 사항
+## 9. 향후 과제
 
-|항목|현재|v2 예정|
+|항목|현재|향후|
 |---|---|---|
 |평가 가중치|동일 가중치|질문 유형별 차등 (project > common)|
 |힌트 사용 점수 상한|30점 고정 (서버 강제)|사용 횟수·시점 기반 유동 조정|
@@ -734,7 +734,7 @@ interview_reports 저장 → 리포트 화면
 |used_hint|`kind === 'hint_shown'`인 답변이 있으면 true. 각 축 최대 30점 cap (서버 강제)|
 |skipped|`kind === 'skipped'`. 모든 점수 0점, total_score 제외. content는 빈 문자열|
 |`kind`|`interview_messages`의 메시지 유형: answer / hint_shown / skipped / interviewer|
-|AnswerStatus|answered / hint_shown / skipped / failed. 서버 후처리로 결정되나 **UI에는 미반영**|
+|AnswerStatus|answered / hint_shown / skipped / failed. 서버 후처리로 결정해 리포트 데이터에 저장|
 |customInstructions|유저가 페르소나별로 작성한 추가 지침. 기본 지침에 보완적으로 적용|
 |InstructionProvider|ADK의 동적 시스템 프롬프트 생성 함수. 매 턴 세션 state를 읽어 재구성|
 |model_answers|질문 그룹 내 각 질문마다 생성되는 이력서 기반 모범 답안 배열|

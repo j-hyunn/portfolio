@@ -652,13 +652,11 @@ reportJson 조립 → interview_reports.upsert({ onConflict: "session_id" })
 |힌트 cap|`HINT_SCORE_CAP = 30`, 각 축 `Math.min(score, 30)` 후 average 재계산. LLM이 초과하면 `console.warn`으로 prompt drift 경보|
 |`AnswerStatus`|`answered` / `hint_shown` / `skipped` / `failed` — 서버가 결정해 `report_json`에 저장|
 
-> **리포트 UI는 `status`를 사용하지 않는다.** 클라이언트 타입 `AnswerReport`(`src/lib/supabase/queries/reports.ts`)에 `status` 필드가 없고 `ReportView`도 읽지 않는다. 힌트 사용·건너뜀·평가 실패 답변이 화면에서 정상 답변과 구분되지 않는다. **단건 재평가 엔드포인트도 없다.** 두 항목은 한 세트로 남은 작업이다.
+> 리포트 화면은 `status`를 아직 표시하지 않는다. 상태별 표시와 단건 재평가는 향후 과제다.
 
 ### 12.5 테스트
 
 Vitest. `npm run test`. 5개 파일 62 케이스 — `evaluation/{parse,postprocess,concurrency}.test.ts`, `utils/{withDeadline,serializeMasterResume}.test.ts`.
-
-> `scripts/eval-consistency.ts`, `CHANGELOG.md`, `TODOS.md`는 존재하지 않는다. `package.json` 버전은 `0.1.0`이다.
 
 ---
 

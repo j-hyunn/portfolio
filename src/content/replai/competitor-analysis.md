@@ -1,4 +1,11 @@
-# 경쟁사 분석
+**Competitive Analysis**
+
+---
+
+## 관련 문서
+- [[Micro Projects/Replai/PRD]] — 제품 요구사항 및 기능 명세
+
+---
 
 > Replai의 포지셔닝: "이력서와 면접을 하나의 흐름으로 잇는다"
 
