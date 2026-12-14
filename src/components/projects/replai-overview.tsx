@@ -16,7 +16,7 @@ function FlowBox({
 }) {
   const styles =
     tone === 'accent'
-      ? 'bg-blue-50 text-blue-900 ring-1 ring-blue-200'
+      ? 'bg-brand/10 text-brand-foreground ring-1 ring-brand/25'
       : 'bg-secondary text-muted-foreground'
   return (
     <div className={`flex-1 rounded-lg px-4 py-3 text-center ${styles}`}>
@@ -31,7 +31,7 @@ function Feature({ title, body, why }: { title: string; body: string; why: strin
     <div className="border-border border-t py-3.5 first:border-t-0 first:pt-0">
       <p className="text-sm font-medium">{title}</p>
       <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-        {body} <span className="text-blue-700">{why}</span>
+        {body} <span className="text-brand">{why}</span>
       </p>
     </div>
   )
@@ -65,7 +65,7 @@ const metaRows: { label: string; value: ReactNode }[] = [
         href="https://github.com/j-hyunn/Replai"
         target="_blank"
         rel="noreferrer"
-        className="border-border hover:border-blue-400 hover:text-blue-700 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
+        className="border-border hover:border-brand/60 hover:text-brand inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
       >
         ↗ GitHub
       </a>
@@ -113,7 +113,7 @@ export function ReplaiOverview() {
     <div>
       {/* Hero */}
       <section>
-        <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
           ◆ Vibe Coding
         </span>
 
@@ -124,7 +124,7 @@ export function ReplaiOverview() {
 
         <p className="mt-4 max-w-xl text-xl leading-relaxed font-medium">
           이력서부터 면접까지,{' '}
-          <span className="bg-blue-100/70 text-blue-800">데이터가 끊기지 않는</span> AI 준비 도구
+          <span className="bg-brand/15 text-brand-foreground">데이터가 끊기지 않는</span> AI 준비 도구
         </p>
 
         <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
@@ -149,7 +149,7 @@ export function ReplaiOverview() {
             <div className="mt-3 flex flex-wrap items-stretch gap-2">
               <FlowBox title="이력서 도구" note="회사마다 수동으로 수정" />
               <div className="flex items-center px-1">
-                <span className="rounded-md bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700">
+                <span className="rounded-md bg-red-400/10 px-2.5 py-1 text-xs font-medium text-red-300">
                   끊김
                 </span>
               </div>
@@ -161,7 +161,7 @@ export function ReplaiOverview() {
           </div>
 
           <div className="border-border border-t pt-6">
-            <p className="text-xs font-medium text-blue-600">Replai</p>
+            <p className="text-xs font-medium text-brand">Replai</p>
             <div className="mt-3 flex flex-wrap items-stretch gap-2">
               <FlowBox tone="accent" title="마스터 이력서" note="한 번만 정리" />
               <div className="flex items-center">
@@ -257,7 +257,7 @@ export function ReplaiOverview() {
             </p>
           </div>
           <div className="border-border rounded-xl border p-5">
-            <span className="rounded-md bg-amber-50 px-2.5 py-1 text-xs text-amber-800">
+            <span className="rounded-md bg-amber-400/10 px-2.5 py-1 text-xs text-amber-200">
               재조사에서 확인한 사실
             </span>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
@@ -268,7 +268,7 @@ export function ReplaiOverview() {
         </div>
 
         <div className="border-border mt-3 rounded-xl border p-5">
-          <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs text-blue-700">
+          <span className="rounded-md bg-brand/10 px-2.5 py-1 text-xs text-brand">
             정직한 결론
           </span>
           <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
@@ -298,7 +298,7 @@ export function ReplaiOverview() {
             },
           ].map((axis) => (
             <div key={axis.n} className="bg-secondary rounded-xl p-4">
-              <p className="text-xs font-medium text-blue-600">{axis.n}</p>
+              <p className="text-xs font-medium text-brand">{axis.n}</p>
               <p className="mt-1.5 text-sm font-medium">{axis.t}</p>
               <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">{axis.d}</p>
             </div>
@@ -330,19 +330,19 @@ export function ReplaiOverview() {
                 { t: '평가 에이전트', d: '전체 대화 → 3축 리포트 생성' },
                 { t: '힌트', d: '온디맨드 모범 답안 생성' },
               ].map((a) => (
-                <div key={a.t} className="rounded-lg bg-violet-50 px-3.5 py-2.5">
-                  <p className="text-sm font-medium text-violet-900">{a.t}</p>
-                  <p className="mt-0.5 text-xs text-violet-800/80">{a.d}</p>
+                <div key={a.t} className="rounded-lg bg-violet-400/10 px-3.5 py-2.5">
+                  <p className="text-sm font-medium text-violet-200">{a.t}</p>
+                  <p className="mt-0.5 text-xs text-violet-300/80">{a.d}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-xl bg-blue-50 p-5">
-            <p className="font-medium text-blue-900">ADK Runner</p>
-            <p className="mt-0.5 text-xs text-blue-800/80">세션 유지 · 다중 턴</p>
-            <div className="mt-4 rounded-lg bg-white px-4 py-6 text-center ring-1 ring-blue-200">
-              <p className="text-sm font-medium text-blue-900">면접관 에이전트</p>
+          <div className="rounded-xl bg-brand/10 p-5">
+            <p className="font-medium text-brand-foreground">ADK Runner</p>
+            <p className="mt-0.5 text-xs text-brand-foreground/80">세션 유지 · 다중 턴</p>
+            <div className="mt-4 rounded-lg bg-card px-4 py-6 text-center ring-1 ring-brand/25">
+              <p className="text-sm font-medium text-brand-foreground">면접관 에이전트</p>
               <p className="text-muted-foreground mt-2 text-xs">페르소나 · 대화 맥락 유지</p>
               <p className="text-muted-foreground text-xs">꼬리질문 여부 직접 판단</p>
             </div>
@@ -366,10 +366,10 @@ export function ReplaiOverview() {
           ].map((step, i) => (
             <div key={step.n} className="flex flex-1 items-center gap-2">
               {i > 0 && <Arrow tone="accent" />}
-              <div className="flex-1 rounded-lg bg-blue-50 px-3.5 py-3 ring-1 ring-blue-100">
-                <p className="text-xs text-blue-700/70">{step.n}</p>
-                <p className="mt-1 text-sm font-medium text-blue-900">{step.t}</p>
-                <p className="mt-0.5 text-xs text-blue-800/70">{step.d}</p>
+              <div className="flex-1 rounded-lg bg-brand/10 px-3.5 py-3 ring-1 ring-brand/25">
+                <p className="text-xs text-brand/70">{step.n}</p>
+                <p className="mt-1 text-sm font-medium text-brand-foreground">{step.t}</p>
+                <p className="mt-0.5 text-xs text-brand-foreground/70">{step.d}</p>
               </div>
             </div>
           ))}
@@ -404,14 +404,14 @@ export function ReplaiOverview() {
               key={d.title}
               className="border-border grid grid-cols-[36px_1fr] rounded-xl border px-5 py-4"
             >
-              <span className="text-sm font-medium text-blue-600">
+              <span className="text-sm font-medium text-brand">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>
                 <p className="font-medium">{d.title}</p>
                 <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{d.body}</p>
                 <p className="text-muted-foreground mt-2 flex gap-1.5 text-xs leading-relaxed">
-                  <span className="shrink-0 text-blue-500">›</span>
+                  <span className="shrink-0 text-brand">›</span>
                   <span>{d.note}</span>
                 </p>
               </div>
@@ -423,7 +423,7 @@ export function ReplaiOverview() {
       {/* 06 지표 */}
       <Section id="kpi" eyebrow="06 — 지표 · 검증 설계" title="목표와 측정 설계">
         <p className="bg-secondary text-muted-foreground mt-5 flex gap-2 rounded-lg px-4 py-3 text-sm">
-          <span className="text-blue-500">◆</span>
+          <span className="text-brand">◆</span>
           <span>
             아래는 달성 결과가 아니라 <strong className="text-foreground font-medium">정의한 목표치와 측정 설계</strong>다. 측정은 Google
             Analytics + Supabase 직접 쿼리로 병행한다.

@@ -12,19 +12,19 @@ function mermaidSource(className: unknown, children: unknown): string | null {
 export function MarkdownDoc({ title, source }: { title: string; source: string }) {
   return (
     <article>
-      <p className="flex items-center gap-2.5 text-xs font-medium tracking-wider text-blue-600 uppercase">
-        <span className="h-px w-5 bg-blue-400" />
+      <p className="flex items-center gap-2.5 text-xs font-medium tracking-wider text-brand uppercase">
+        <span className="h-px w-5 bg-brand" />
         산출물
       </p>
       <h1 className="mt-3 text-2xl font-bold tracking-tight">{title}</h1>
 
       <div
-        className="prose prose-neutral mt-8 max-w-none
+        className="prose prose-invert mt-8 max-w-none prose-p:text-foreground/80 prose-li:text-foreground/80 prose-strong:text-foreground prose-th:text-foreground prose-hr:border-border prose-pre:bg-card prose-pre:border prose-pre:border-border
           prose-headings:font-semibold prose-headings:tracking-tight
           prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-base
-          prose-a:text-blue-700 prose-a:no-underline hover:prose-a:underline
+          prose-a:text-brand prose-a:no-underline hover:prose-a:underline
           prose-code:before:content-none prose-code:after:content-none
-          prose-blockquote:border-l-blue-300 prose-blockquote:not-italic
+          prose-blockquote:border-l-brand/50 prose-blockquote:not-italic
           prose-table:text-sm prose-th:whitespace-nowrap
           prose-pre:text-sm
           [&_:not(pre)>code]:bg-secondary [&_:not(pre)>code]:rounded

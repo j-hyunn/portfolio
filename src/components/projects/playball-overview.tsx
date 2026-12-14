@@ -45,7 +45,7 @@ function ScreenBlock({
 }) {
   return (
     <div className="border-border mt-10 border-t pt-8 first:mt-6 first:border-t-0 first:pt-0">
-      <p className="text-xs font-medium tracking-wider text-blue-600 uppercase">{label}</p>
+      <p className="text-xs font-medium tracking-wider text-brand uppercase">{label}</p>
       <h3 className="mt-2 text-lg font-semibold tracking-tight">{title}</h3>
       <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">{lead}</p>
       {children}
@@ -100,7 +100,7 @@ const metaRows: { label: string; value: ReactNode }[] = [
         href={DECK_URL}
         target="_blank"
         rel="noreferrer"
-        className="border-border hover:border-blue-400 hover:text-blue-700 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
+        className="border-border hover:border-brand/60 hover:text-brand inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors"
       >
         ↗ 최종 발표자료
       </a>
@@ -238,7 +238,7 @@ export function PlayballOverview() {
     <div>
       {/* Hero */}
       <section>
-        <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
           ◆ KT Cloud Tech UP · 팀 프로젝트
         </span>
 
@@ -249,7 +249,7 @@ export function PlayballOverview() {
 
         <p className="mt-4 max-w-xl text-xl leading-relaxed font-medium">
           문제는 수요 부족이 아니라,{' '}
-          <span className="bg-blue-100/70 text-blue-800">수요 분배의 비효율</span>이다
+          <span className="bg-brand/15 text-brand-foreground">수요 분배의 비효율</span>이다
         </p>
 
         <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
@@ -282,7 +282,7 @@ export function PlayballOverview() {
               key={stat.value}
               className="border-border flex items-baseline gap-3 rounded-xl border p-4"
             >
-              <span className="shrink-0 text-lg font-medium text-blue-700">{stat.value}</span>
+              <span className="shrink-0 text-lg font-medium text-brand">{stat.value}</span>
               <span className="text-muted-foreground text-xs leading-relaxed">{stat.label}</span>
             </div>
           ))}
@@ -301,7 +301,7 @@ export function PlayballOverview() {
                 <Arrow />
               </span>
             ))}
-            <span className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+            <span className="rounded-lg bg-red-400/10 px-3 py-2 text-xs font-medium text-red-300">
               이탈 · 2차 시장 유입
             </span>
           </div>
@@ -324,11 +324,11 @@ export function PlayballOverview() {
             <div
               key={option.title}
               className={`rounded-xl border p-5 ${
-                option.win ? 'border-blue-300 bg-blue-50' : 'border-border'
+                option.win ? 'border-brand/40 bg-brand/10' : 'border-border'
               }`}
             >
               <h3
-                className={`text-sm font-medium ${option.win ? 'text-blue-900' : 'text-foreground'}`}
+                className={`text-sm font-medium ${option.win ? 'text-brand-foreground' : 'text-foreground'}`}
               >
                 {option.title}
               </h3>
@@ -337,11 +337,11 @@ export function PlayballOverview() {
                   <li key={point.text} className="flex gap-2 text-xs leading-relaxed">
                     <span
                       aria-hidden="true"
-                      className={`shrink-0 ${point.ok ? 'text-blue-600' : 'text-red-600'}`}
+                      className={`shrink-0 ${point.ok ? 'text-brand' : 'text-red-300'}`}
                     >
                       {point.ok ? '✓' : '✕'}
                     </span>
-                    <span className={option.win ? 'text-blue-900/80' : 'text-muted-foreground'}>
+                    <span className={option.win ? 'text-brand-foreground/80' : 'text-muted-foreground'}>
                       {point.text}
                     </span>
                   </li>
@@ -381,18 +381,18 @@ export function PlayballOverview() {
               <div
                 key={group.tag}
                 className={`rounded-xl border p-5 ${
-                  group.accent ? 'border-blue-300 bg-blue-50' : 'border-border'
+                  group.accent ? 'border-brand/40 bg-brand/10' : 'border-border'
                 }`}
               >
                 <p
                   className={`text-xs font-medium tracking-wider uppercase ${
-                    group.accent ? 'text-blue-700' : 'text-muted-foreground'
+                    group.accent ? 'text-brand' : 'text-muted-foreground'
                   }`}
                 >
                   {group.tag}
                 </p>
                 <p
-                  className={`mt-1.5 text-sm font-medium ${group.accent ? 'text-blue-900' : ''}`}
+                  className={`mt-1.5 text-sm font-medium ${group.accent ? 'text-brand-foreground' : ''}`}
                 >
                   {group.title}
                 </p>
@@ -402,7 +402,7 @@ export function PlayballOverview() {
                       key={item}
                       className={`rounded-md px-2.5 py-1 text-xs ${
                         group.accent
-                          ? 'bg-white text-blue-800'
+                          ? 'bg-brand/20 text-brand-foreground'
                           : 'bg-secondary text-muted-foreground'
                       }`}
                     >
@@ -439,15 +439,15 @@ export function PlayballOverview() {
               <div
                 key={mode.title}
                 className={`rounded-xl border p-5 ${
-                  mode.accent ? 'border-blue-300 bg-blue-50' : 'border-border'
+                  mode.accent ? 'border-brand/40 bg-brand/10' : 'border-border'
                 }`}
               >
-                <p className={`text-sm font-medium ${mode.accent ? 'text-blue-900' : ''}`}>
+                <p className={`text-sm font-medium ${mode.accent ? 'text-brand-foreground' : ''}`}>
                   {mode.title}
                 </p>
                 <p
                   className={`mt-1.5 text-xs leading-relaxed ${
-                    mode.accent ? 'text-blue-900/80' : 'text-muted-foreground'
+                    mode.accent ? 'text-brand-foreground/80' : 'text-muted-foreground'
                   }`}
                 >
                   {mode.body}
@@ -497,11 +497,11 @@ export function PlayballOverview() {
             />
           </div>
 
-          <div className="mt-4 rounded-xl border border-blue-300 bg-blue-50 p-5">
-            <p className="text-sm font-medium text-blue-900">
+          <div className="mt-4 rounded-xl border border-brand/40 bg-brand/10 p-5">
+            <p className="text-sm font-medium text-brand-foreground">
               추천 시 연석 우선 배정으로 좌석 선점 경합 성공률 증가
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-blue-900/80">
+            <p className="mt-1.5 text-xs leading-relaxed text-brand-foreground/80">
               블록을 선택하면 서버가 인원 수에 맞는 연석을 자동 배정한다. 사용자가 같은 좌석을 동시에
               클릭할 일이 없어 Lock 경합이 구조적으로 사라진다.
             </p>
@@ -536,8 +536,8 @@ export function PlayballOverview() {
                 key={chip.label}
                 className={`rounded-md px-2.5 py-1 text-xs ${
                   chip.me
-                    ? 'bg-blue-100 font-medium text-blue-800'
-                    : 'border-border text-muted-foreground border bg-white'
+                    ? 'bg-brand/15 font-medium text-brand-foreground'
+                    : 'border-border text-muted-foreground border bg-card'
                 }`}
               >
                 {chip.label}
@@ -547,17 +547,17 @@ export function PlayballOverview() {
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <div className="rounded-xl border border-blue-300 bg-blue-50 p-5">
-            <h3 className="text-sm font-medium text-blue-900">내가 맡은 것 — PM</h3>
+          <div className="rounded-xl border border-brand/40 bg-brand/10 p-5">
+            <h3 className="text-sm font-medium text-brand-foreground">내가 맡은 것 — PM</h3>
             <ul className="mt-3">
               {myWork.map((item) => (
                 <li
                   key={item.text}
-                  className="border-t border-blue-200/60 py-2.5 text-sm leading-relaxed first:border-t-0 first:pt-0"
+                  className="border-t border-brand/40 py-2.5 text-sm leading-relaxed first:border-t-0 first:pt-0"
                 >
-                  <span className="text-blue-950">{item.text}</span>
+                  <span className="text-brand-foreground">{item.text}</span>
                   {item.note && (
-                    <span className="mt-0.5 block text-xs text-blue-900/60">{item.note}</span>
+                    <span className="mt-0.5 block text-xs text-brand-foreground/60">{item.note}</span>
                   )}
                 </li>
               ))}
@@ -614,11 +614,11 @@ export function PlayballOverview() {
                   ))}
                 </ul>
               </div>
-              <div className="flex gap-2.5 bg-blue-50 px-5 py-3">
-                <span className="shrink-0 pt-0.5 text-[10px] font-medium tracking-wide text-blue-700 uppercase">
+              <div className="flex gap-2.5 bg-brand/10 px-5 py-3">
+                <span className="shrink-0 pt-0.5 text-[10px] font-medium tracking-wide text-brand uppercase">
                   나의 관여
                 </span>
-                <span className="text-xs leading-relaxed text-blue-950">{card.mine}</span>
+                <span className="text-xs leading-relaxed text-brand-foreground">{card.mine}</span>
               </div>
             </div>
           ))}
@@ -637,14 +637,14 @@ export function PlayballOverview() {
             <div
               key={step.n}
               className={`rounded-xl border p-4 ${
-                step.mine ? 'border-blue-300 bg-blue-50' : 'border-border'
+                step.mine ? 'border-brand/40 bg-brand/10' : 'border-border'
               }`}
             >
               <p className="text-muted-foreground text-xs">{step.n}</p>
               <p className="mt-1.5 text-sm leading-snug font-medium">{step.title}</p>
               <span
                 className={`mt-2 inline-block rounded-md px-2 py-0.5 text-[10px] ${
-                  step.mine ? 'bg-blue-600 text-white' : 'bg-secondary text-muted-foreground'
+                  step.mine ? 'bg-brand text-brand-ink' : 'bg-secondary text-muted-foreground'
                 }`}
               >
                 {step.who}
@@ -654,7 +654,7 @@ export function PlayballOverview() {
         </div>
 
         <p className="bg-secondary text-muted-foreground mt-4 flex gap-2 rounded-lg px-4 py-3 text-sm leading-relaxed">
-          <span className="text-blue-500">ℹ</span>
+          <span className="text-brand">ℹ</span>
           <span>
             <strong className="text-foreground font-medium">
               1,000 VU 부하테스트 · 추천 ON/OFF 비교 기준
@@ -671,7 +671,7 @@ export function PlayballOverview() {
                 {metric.before}
               </p>
               <p className="text-xl font-medium">{metric.after}</p>
-              <p className="mt-0.5 text-xs font-medium text-blue-600">{metric.delta}</p>
+              <p className="mt-0.5 text-xs font-medium text-brand">{metric.delta}</p>
             </div>
           ))}
         </div>

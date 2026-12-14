@@ -7,7 +7,8 @@ function loadMermaid() {
   mermaidPromise ??= import('mermaid').then((mod) => {
     mod.default.initialize({
       startOnLoad: false,
-      theme: 'neutral',
+      theme: 'dark',
+      themeVariables: { background: 'transparent', fontSize: '14px' },
       securityLevel: 'strict',
       fontFamily: 'inherit',
     })
@@ -50,7 +51,7 @@ export function Mermaid({ code }: { code: string }) {
   }
 
   return (
-    <div className="border-border my-6 overflow-x-auto rounded-xl border bg-white p-5">
+    <div className="border-border my-6 overflow-x-auto rounded-xl border bg-card/60 p-5">
       <div ref={containerRef} className="[&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full" />
     </div>
   )

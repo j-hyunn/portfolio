@@ -18,7 +18,7 @@ description: "포트폴리오(src/data, src/content)의 데이터 스키마 정�
 
 | 갈래 | 대상 파일 | 화면 | 들어가는 정보 |
 |------|----------|------|-------------|
-| 커리어 | `career.ts` → `paprika-projects.ts` / `techup-projects.ts` | Career 페이지, 드로어 | 고용·교육 이력, 그 안에서 수행한 회사 프로젝트와 성과 |
+| 커리어 | `career.ts` → `paprika-projects.ts` / `techup-projects.ts` | 메인 Career·Impact 섹션, `/career/:slug` 상세 | 고용·교육 이력, 그 안에서 수행한 회사 프로젝트와 성과 |
 | 사이드 프로젝트 | `projects.ts` | Projects 목록 + 프로젝트 상세 | 독립 산출물 문서를 가진 프로젝트 |
 | 산출물 문서 | `src/content/{project}/{slug}.md` | 프로젝트 문서 뷰어 | PRD·TRD·정책·기능명세 등 실제 작업 문서 |
 | 프로필 · 역량 | `profile.ts`, `overview.ts` | Overview 페이지 | 인물 정보, 가치관, 강점, 스킬, 역량 카테고리 |
@@ -27,7 +27,7 @@ description: "포트폴리오(src/data, src/content)의 데이터 스키마 정�
 
 가르는 기준은 규모가 아니라 **문서 트리를 가지는가**다.
 
-- **CareerProject** (`paprika-projects.ts` 등): 회사·교육 과정 소속으로 수행. 드로어 안의 카드로 보이고, 상세는 `sections`(제목 + 본문/불릿/인용) 로 한 덩어리씩 쓴다. 별도 URL이 없다.
+- **CareerProject** (`paprika-projects.ts` 등): 회사·교육 과정 소속으로 수행. 회사별 상세 페이지 `/career/:slug`(slug 는 회사명에서 자동 생성) 에 케이스 스터디로 나열되고, 첫 번째 비-가설 `metrics` 는 메인 Impact Log 에 노출된다. 상세는 `sections`(제목 + 본문/불릿/인용) 로 한 덩어리씩 쓴다. 프로젝트별 URL 은 `#p-N` 앵커다.
 - **ProjectEntry** (`projects.ts`): 자체 상세 페이지와 좌측 문서 메뉴를 가진다. PRD 같은 마크다운 산출물이 여러 개 있을 때 선택한다.
 
 같은 프로젝트를 양쪽에 중복 기입하지 않는다. 회사 프로젝트인데 문서를 공개하고 싶으면, 커리어 항목의 `links` 로 프로젝트 페이지를 가리키는 방식을 택한다.
@@ -56,7 +56,7 @@ type CareerProject = {
   goal?: string
   metrics?: string[]       // 카드 하단 뱃지. 수치 중심 짧은 문구
   tags?: string[]
-  sections?: ProjectSection[]  // 중첩 드로어 상세 본문
+  sections?: ProjectSection[]  // 회사 상세 페이지의 케이스 스터디 본문
   links?: { label: string; url: string }[]
 }
 
