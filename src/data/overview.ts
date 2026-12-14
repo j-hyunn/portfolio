@@ -41,9 +41,15 @@ export const strengths: ValueItem[] = [
   },
 ]
 
-export const skillGroups: string[][] = [
-  ['Figma', 'Framer', 'GA4', 'Claude Code', 'Jira & Confluence', 'Slack'],
-  ['Value Proposition', 'End-to-End', 'UX Strategy', 'Customer-Centric'],
+export type SkillGroup = {
+  category: string
+  items: string[]
+}
+
+export const skills: SkillGroup[] = [
+  { category: '문서/협업', items: ['Notion', 'Confluence', 'Jira', 'Slack'] },
+  { category: '분석 / 개발 협업', items: ['GA4', 'Github'] },
+  { category: '설계 / 시각화', items: ['Figma', 'Claude Code'] },
 ]
 
 export type Capability = {

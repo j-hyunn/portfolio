@@ -7,7 +7,7 @@ import {
   capabilities,
   certificates,
   principles,
-  skillGroups,
+  skills,
   strengths,
   type ValueItem,
 } from '@/data/overview'
@@ -52,7 +52,7 @@ function CodeCard() {
     ['experience', str(`${workYears}+ years`)],
     ['domains', arr(domains)],
     ['strengths', arr(strengths.map((s) => s.title))],
-    ['tools', arr(skillGroups[0] ?? [])],
+    ['tools', arr(skills.flatMap((group) => group.items))],
   ]
 
   return (
@@ -364,27 +364,24 @@ function Skills() {
         </div>
 
         <div className="border-border bg-card/40 rounded-2xl border p-6">
-          <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-            Hard &amp; Soft Skills
-          </p>
-          <div className="mt-5 space-y-4">
-            {skillGroups.map((group, i) => (
-              <div key={group.join()} className="flex flex-wrap gap-1.5">
-                {group.map((skill) => (
-                  <span
-                    key={skill}
-                    className={`rounded-lg px-3 py-1.5 text-sm ring-1 ${
-                      i === 0
-                        ? 'bg-brand/10 text-brand-foreground ring-brand/25 font-mono text-[13px]'
-                        : 'text-muted-foreground bg-white/[0.04] ring-white/[0.06]'
-                    }`}
-                  >
-                    {skill}
-                  </span>
-                ))}
+          <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">Skills</p>
+          <dl className="mt-5 space-y-5">
+            {skills.map((group) => (
+              <div key={group.category}>
+                <dt className="text-foreground font-medium">{group.category}</dt>
+                <dd className="mt-2.5 flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="bg-brand/10 text-brand-foreground ring-brand/25 rounded-lg px-3 py-1.5 font-mono text-[13px] ring-1"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
 
         <div className="border-border bg-card/40 rounded-2xl border p-6 lg:col-span-2">
