@@ -13,6 +13,8 @@ export type ProjectEntry = {
   title: string
   subtitle?: string
   description: string
+  /** 홈 카드에 노출되는 한 줄 요약 */
+  summary: string
   period: string
   tags: string[]
   /** 그룹 없이 왼쪽 메뉴에 단독으로 노출되는 산출물 */
@@ -33,6 +35,7 @@ export const projects: ProjectEntry[] = [
     subtitle: '레주메이트',
     description:
       '경력·프로젝트를 STAR로 한 번 정리해 두고, 지원하는 회사마다 공고 원문과 커리어 데이터를 근거로 인사이트·자기소개서를 쓰는 경력직 이직자용 커리어 관리 서비스. AI는 사용자 본인 키(BYOK)로 연결한다.',
+    summary: 'JD 별 AI 맞춤 자기소개서 및 커리어 관리 서비스',
     period: '2026.10 ~ 2026.11',
     tags: ['Next.js', 'Supabase', 'BYOK (GPT · Gemini · Claude)', 'Vercel'],
     docs: [
@@ -49,6 +52,7 @@ export const projects: ProjectEntry[] = [
     subtitle: '리플레이',
     description:
       '하나의 마스터 이력서로 회사별 제출용 이력서를 만들고, 그 이력서를 그대로 읽은 AI 면접관과 모의면접까지 이어서 진행하는 서비스.',
+    summary: 'AI 맞춤 이력서 및 모의 면접 서비스',
     period: '2026.03 ~ 2026.08',
     tags: ['Next.js', 'Google ADK', 'Supabase', 'Gemini'],
     docs: [
@@ -67,6 +71,7 @@ export const projects: ProjectEntry[] = [
     subtitle: '플레이볼',
     description:
       'KBO 티켓팅의 좌석 핫스팟 쏠림을, 온보딩 선호 기반 블록 추천 + 연석 자동배정으로 완화해 좌석 확보 성공률을 높이는 티켓팅 플랫폼.',
+    summary: '개인 선호 기반 KBO 추천 좌석 티켓팅 플랫폼',
     period: '2026.01 – 2026.04',
     tags: ['KT Cloud Tech UP', '14인 팀 프로젝트', 'MSA', 'AI 봇 방어'],
     docs: [
