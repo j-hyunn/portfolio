@@ -1,8 +1,4 @@
-**Technical Requirements Document v4.1** 작성일: 2026-08-02 | 상태: Draft | 이전 버전: TRD v4.0 (2026-07-30)
-
-> **본 버전의 기준:** 코드베이스(`main` = dc6f0f7, 2026-08-02)를 사실의 기준으로 삼는다. v4.0(b330303)에서 전면 재작성한 뒤, 이후 변경분을 반영했다.
-> v3.5 문서에 기재됐던 Zod·p-limit·structured output·reevaluate는 실제 구현과 달라 정정했고, 마스터 이력서 시스템(§11)을 신설했다.
-> 섹션 번호가 v3.5와 달라졌다 — §11 이력서 시스템 신설로 이후 섹션이 밀렸다.
+**Technical Requirements Document**
 
 ---
 
@@ -10,23 +6,6 @@
 - [[Micro Projects/Replai/PRD]] — 제품 요구사항 및 기능 명세
 - [[Multi Agent Architecture]] — 멀티 에이전트 구조 상세 (PM용)
 - [[Agents Prompt]] — 에이전트 프롬프트 설계 및 입출력 구조
-- [[Micro Projects/Replai/Decisions]] — 기술 선택 의사결정 기록
-
----
-
-## 변경 이력
-
-|버전|날짜|주요 변경 내용|
-|---|---|---|
-|v1.0|2026-03-27|최초 작성|
-|v2.0|2026-03-31|코드베이스 반영 전면 업데이트: 모델 변경(gemini-2.5-flash), TTS/STT 추가, ADK 적용 범위 수정, API Route 구조 확정, DB 스키마 최신화|
-|v3.0|2026-04-01|BYOK(Gemini) 추가: user_api_settings 테이블, AES-256-GCM(crypto.ts), ai-config.ts, Settings 페이지|
-|v3.1|2026-04-04|기술 검증형 페르소나 추가: DB CHECK 제약 마이그레이션, Persona 타입 3종 확장|
-|v3.2|2026-04-05|파일 업로드 Presigned URL 전환: Vercel 4.5MB 제한 우회, `pdfjs-dist` → `unpdf` 교체|
-|v3.3|2026-05-17|문서 normalize 백그라운드화: `after()` 분리, `normalize_status` 컬럼, `retryNormalizeAction`·`ensureNormalizedAction`·`getNormalizeStatusesAction`, normalize 전용 모델 `gemini-2.5-flash-lite`|
-|v3.5|2026-05-20|평가 파이프라인 결정성 강화: `interview_messages.kind` 컬럼 도입(마커 폐기), 질문별 단건 호출 병렬화, 런타임 타입 검증 + 재시도 3회, 서버 후처리 산술|
-|**v4.0**|**2026-07-30**|**이력서 시스템 신설(§11): `master_resumes`·`submitted_resumes` 테이블, 4단계 생성 파이프라인, 제출용 이력서 면접 컨텍스트 주입. Git 링크 기능 제거. 평가 타임아웃 예산 관리(§12). v3.5 기술 상세 정정 — Zod·p-limit·structured output·reevaluate는 실제로 존재하지 않음**|
-|**v4.1**|**2026-08-02**|**이력서 생성 파이프라인 런타임 검증(§11.3): `src/lib/resume/parse.ts` 신설, `callGeminiParsed`로 파싱·검증 실패도 재시도 대상에 포함**|
 
 ---
 
@@ -38,7 +17,7 @@
 |**Framework**|Next.js|`16.2.1`, App Router|
 |**React**|React|`19.2.4`|
 |**UI**|shadcn/ui + Radix UI + Base UI|`@base-ui/react ^1.3.0`|
-|**에디터**|tiptap|`@tiptap/react ^3.26.0`, `@tiptap/starter-kit`, `@tiptap/extension-placeholder`, `tiptap-markdown ^0.9.0` — 마스터 이력서 서술형 필드 (v4.0)|
+|**에디터**|tiptap|`@tiptap/react ^3.26.0`, `@tiptap/starter-kit`, `@tiptap/extension-placeholder`, `tiptap-markdown ^0.9.0` — 마스터 이력서 서술형 필드|
 |**AI — 면접/평가/분석/이력서 생성 (기본)**|Gemini 2.5 Flash|`gemini-2.5-flash` — 서버 키|
 |**AI — 상위 모델 (BYOK)**|Gemini 2.5 Pro / 3.1 Pro Preview|사용자 키 등록 시 선택|
 |**AI — Normalize**|Gemini 2.5 Flash Lite|`gemini-2.5-flash-lite` (`NORMALIZE_MODEL`) — 항상 서버 키|
@@ -77,13 +56,13 @@
 ├─ UI 상태 (React useState / useRef)
 ├─ 마이크 녹음 (MediaRecorder API)
 ├─ 문서 카드 폴링 (DocumentSection 5초 간격, pending 있을 때만)
-├─ 마스터 이력서 폼 (tiptap 마크다운 에디터)          ← v4.0
+├─ 마스터 이력서 폼 (tiptap 마크다운 에디터)
 └─ AI 호출 → API Route 위임 (직접 호출 금지)
 
 [Next.js Server]
 ├─ /api/interview            — 5개 액션 (analyze / respond / hint / skip / evaluate)
-├─ /api/resume/generate      — 이력서 4단계 생성 파이프라인 (v4.0)
-├─ /api/resume/submitted/[id]— 제출용 이력서 삭제 (DELETE) (v4.0)
+├─ /api/resume/generate      — 이력서 4단계 생성 파이프라인
+├─ /api/resume/submitted/[id]— 제출용 이력서 삭제 (DELETE)
 ├─ /api/transcribe           — STT (항상 서버 키)
 ├─ /api/tts                  — TTS (항상 서버 키)
 ├─ Server Actions            — §5 참조
@@ -137,7 +116,7 @@ export const env = {
 [평가 에이전트]   — runOneShot (ephemeral) × 질문 수 + 요약 1회
   └─ 질문별 단건 평가 → 종합 요약
 
-[이력서 생성]     — Gemini REST 직접 호출 × 4단계          ← v4.0
+[이력서 생성]     — Gemini REST 직접 호출 × 4단계
   └─ JD 분석 → 필터링 → 개조식 재작성 → 분석
 ```
 
@@ -197,7 +176,7 @@ export const interviewRunner = new Runner({ agent: interviewAgent, appName: APP_
 ```
 [면접 시작 — type: "analyze"]
   getUserAiConfig(userId) → { apiKey, model }
-  resumeTexts 조립 (제출용 이력서 > 마스터 이력서 > 업로드 문서)   ← v4.0
+  resumeTexts 조립 (제출용 이력서 > 마스터 이력서 > 업로드 문서)
   분석 에이전트 (runOneShot)
   └─ AnalysisOutput 생성 → ADK 세션 생성 (state 주입)
   └─ Supabase: analysis_json + adk_session_id 저장
@@ -288,8 +267,6 @@ sessionService.getSession() → null
 |`skip`|질문 건너뛰기 + 다음 질문|`{ message, audioBase64 }`|
 |`evaluate`|면접 평가 + 리포트 저장|`{ reportJson }`|
 
-> **`reevaluate`는 존재하지 않는다.** v3.5 문서에 기재됐으나 구현되지 않았다.
-
 ### 5.2 기타 API Route
 
 |경로|메서드|역할|maxDuration|
@@ -334,9 +311,7 @@ sessionService.getSession() → null
 |`ensureNormalizedAction(documentIds[])`|인터뷰 시작 가드. 미완료 문서 순차 동기 normalize. `{ ready, failed }` 반환|
 |`getNormalizeStatusesAction(documentIds[])`|Polling용 상태 조회|
 
-> **`saveGitLinkAction` 제거됨 (v4.0).** Git 링크 입력 기능이 삭제되었다.
-
-**`(main)/resume/master/actions.ts`** — v4.0
+**`(main)/resume/master/actions.ts`**
 
 |함수|역할|
 |---|---|
@@ -524,7 +499,7 @@ pending --(성공)--> done
 
 ---
 
-## 11. 이력서 시스템 — v4.0
+## 11. 이력서 시스템
 
 ### 11.1 구성
 
@@ -584,7 +559,7 @@ SubmittedResumeContent = MasterResume의 섹션들 + summary?: string   // summa
 
 **호출 재시도:** 1~3단계는 `callGeminiParsed()`, 4단계는 `callGemini()`로 호출한다. 단계마다 최대 3회, 실패 시 `1000ms × attempt` 대기 후 재시도. Gemini REST 직접 호출(ADK 미사용).
 
-**런타임 검증 (`src/lib/resume/parse.ts`) — v4.1:**
+**런타임 검증 (`src/lib/resume/parse.ts`):**
 - **도입 배경:** 각 단계의 LLM 출력을 `as` 캐스팅으로만 받아, 모델이 필드를 빠뜨리거나 이름을 바꾼 출력도 타입상 멀쩡한 채 DB까지 도달했다. 실제로 `summary` 키가 통째로 없는 제출용 이력서가 저장된 사례가 있었다.
 - **정책:** `lib/evaluation/parse.ts`와 동일하다. 안전하게 복구할 수 있으면 정규화하고, 핵심 내용이 없으면 `InvalidResumeOutputError`를 throw한다. 누락 배열은 `[]`, 누락 문자열은 `""`, 항목 `id` 누락은 `randomUUID()`로 채운다(UI가 key로 사용). degree·status·entry_type union은 안전한 기본값으로 둔다.
 - **빈 이력서 거부:** `parseSubmittedResumeContent`는 내용이 실질적으로 빈 이력서를 거부한다. 빈 이력서는 빈 문자열로 직렬화돼 면접 컨텍스트에서 조용히 사라지므로, DB 저장 전에 막는다.
@@ -621,8 +596,6 @@ SubmittedResumeContent = MasterResume의 섹션들 + summary?: string   // summa
 ---
 
 ## 12. 평가 파이프라인
-
-> v3.5 문서는 이 파이프라인을 Zod · `p-limit` · Gemini structured output · `src/lib/evaluation/{schema,run}.ts` 구성으로 기술했으나 **실제 구현은 다르다.** 아래가 실제다.
 
 ### 12.1 구성 파일
 
@@ -698,9 +671,9 @@ Vitest. `npm run test`. 5개 파일 62 케이스 — `evaluation/{parse,postproc
 user_documents
 ├─ id uuid PK
 ├─ user_id uuid → auth.users
-├─ type text CHECK ('resume' | 'portfolio')   ← 코드의 DocumentType에는 'git'이 남아 있으나 미사용
+├─ type text CHECK ('resume' | 'portfolio')
 ├─ file_url text          ← Storage 경로
-├─ file_name text         ← 원본 파일명 (※ 생성 마이그레이션 없음, §13.4)
+├─ file_name text         ← 원본 파일명
 ├─ parsed_text text       ← unpdf 추출 텍스트 (최대 200,000자)
 ├─ normalized_text text   ← Gemini로 정제된 텍스트
 ├─ normalize_status text NOT NULL DEFAULT 'pending' CHECK ('pending'|'done'|'failed')
@@ -719,7 +692,7 @@ interview_sessions
 ├─ resume_ids uuid[]
 ├─ analysis_json jsonb
 ├─ adk_session_id uuid
-├─ submitted_resume_id uuid → submitted_resumes(id) ON DELETE SET NULL   ← v4.0
+├─ submitted_resume_id uuid → submitted_resumes(id) ON DELETE SET NULL
 ├─ started_at / ended_at timestamptz
 ├─ status text CHECK ('in_progress' | 'completed' | 'abandoned')
 └─ created_at timestamptz
@@ -769,7 +742,7 @@ user_api_settings
 ├─ api_key_enc text            ← AES-256-GCM. null이면 서버 기본 키
 └─ updated_at timestamptz
 
--- 마스터 이력서 (v4.0)
+-- 마스터 이력서
 master_resumes
 ├─ id uuid PK
 ├─ user_id uuid → auth.users (UNIQUE)
@@ -778,7 +751,7 @@ master_resumes
 ├─ self_intro_memo text NOT NULL DEFAULT ''    ← 이력서 출력물에 미포함
 └─ created_at / updated_at timestamptz
 
--- 제출용 이력서 (v4.0)
+-- 제출용 이력서
 submitted_resumes
 ├─ id uuid PK
 ├─ user_id uuid → auth.users
@@ -818,20 +791,10 @@ submitted_resumes
 20260517000001_add_normalize_status.sql
 20260519080147_add_message_kind.sql
 20260520114921_add_interview_reports_session_unique.sql
-20260611000001_add_resume_tables.sql                       ← v4.0
-20260615000001_add_submitted_resume_id_to_sessions.sql     ← v4.0
-20260616000001_add_content_json_to_submitted_resumes.sql   ← v4.0
+20260611000001_add_resume_tables.sql
+20260615000001_add_submitted_resume_id_to_sessions.sql
+20260616000001_add_content_json_to_submitted_resumes.sql
 ```
-
-### 13.4 스키마 정합성 미해결
-
-마이그레이션 파일 없이 원격 DB에만 존재하는 것으로 보이는 항목. 신규 환경 재현이 불가능하다.
-
-- `user_documents.file_name` — initial_schema에 없고 추가 마이그레이션도 없음
-- `user_profiles` 테이블 자체 — 생성 마이그레이션 없음 (`20260401000002`는 컬럼 추가만)
-- `initial_schema`의 `interview_sessions.persona` CHECK가 `('startup','enterprise','pressure')` — `20260403000002`가 교체하므로 최종 상태는 정상이나, 초기 파일은 사용하지 않는 값을 담고 있음
-
----
 
 ## 14. 프롬프트 구조
 
@@ -872,7 +835,7 @@ submitted_resumes
 |Storage 용량|무료 티어 1GB|Cloudflare R2 마이그레이션 검토|
 |업로드 응답 지연|큰 PDF normalize 동기 호출 30~60s|`after()` 분리 → 응답 ~5s|
 
-> **스트리밍 미구현.** v3.5 이하 문서는 "스트리밍 응답 필수(`text/event-stream`)"로 기술했으나 모든 API Route가 `Response.json()` 일괄 응답이다. 클라이언트 타이프라이터 UX도 없다.
+> **일괄 응답.** 모든 API Route는 스트리밍 없이 `Response.json()`으로 응답한다.
 
 ---
 
@@ -893,48 +856,3 @@ submitted_resumes
 |Empty text PDF|업로드 단계 명시적 거부 + Storage cleanup|
 |OAuth|Supabase Auth 위임, Middleware에서 세션 갱신|
 |Privacy Policy|사용자 API 키·이력서 원문 서버 저장 사실을 약관·Privacy Policy에 명시 필요|
-
----
-
-## 17. 신규 / 수정 파일 (v4.0)
-
-|구분|파일|내용|
-|---|---|---|
-|신규|`src/lib/types/master-resume.ts`|이력서 도메인 타입 전체|
-|신규|`src/lib/supabase/queries/master-resume.ts`|마스터·제출용 이력서 쿼리 7개|
-|신규|`src/lib/prompts/resume-generate.ts`|4단계 프롬프트 빌더|
-|신규|`src/lib/utils/serializeMasterResume.ts`|`serializeMasterResume` / `serializeSubmittedResume`|
-|신규|`src/lib/utils/withDeadline.ts`|호출 대기 상한|
-|신규|`src/app/api/resume/generate/route.ts`|생성 파이프라인|
-|신규|`src/app/api/resume/submitted/[id]/route.ts`|삭제 (소유자 검증)|
-|신규|`src/app/(main)/resume/master/{page,actions}.ts(x)`|마스터 이력서 편집|
-|신규|`src/app/(main)/resume/submitted/[id]/page.tsx`|제출용 이력서 뷰어|
-|신규|`src/components/resume/master/{MasterResumeForm,MasterResumeCard}.tsx`|편집 폼 / 카드|
-|신규|`src/components/resume/submitted/{GenerateResumeButton,GenerateResumeDialog,SubmittedResumeCard,SubmittedResumeViewer}.tsx`|생성·목록·뷰어|
-|신규|`src/components/ui/{markdown-editor,markdown-preview,month-picker,inline-input,label}.tsx`|tiptap 기반 입력 컴포넌트|
-|신규|마이그레이션 3개|§13.3 참조|
-|수정|`src/app/api/interview/route.ts`|`maxDuration=300`, resumeTexts 우선순위 주입, 평가 파이프라인 인라인화|
-|수정|`src/lib/prompts/evaluation.ts`|단건/요약/건너뛰기 프롬프트 3종 분리|
-|수정|`src/components/interview/NewInterviewDialog.tsx`|제출용 이력서 선택 + JD 자동 채움|
-|수정|`src/app/(main)/resume/page.tsx`|서류 관리 허브로 재구성|
-|삭제|`src/components/resume/GitLinkSection.tsx`|Git 링크 기능 제거|
-|삭제|`saveGitLinkAction` (resume/actions.ts)|동상|
-
----
-
-## 18. 버전별 주요 변경
-
-|항목|v2.0|v3.0|v3.3|v3.5|**v4.0**|
-|---|---|---|---|---|---|
-|AI 모델|gemini-2.5-flash|+BYOK 2종|normalize만 flash-lite 분리|동일|동일|
-|평가 방식|runOneShot 단일 호출|동일|동일|질문별 단건 + 동시성 4|+ 타임아웃 예산 240초, 건너뛴 질문 모범답안|
-|마커 시스템|텍스트 마커|동일|동일|**kind 컬럼으로 대체**|동일|
-|문서 처리|서버 파싱|동일|`after()` 백그라운드 + normalize_status|동일|동일|
-|이력서|업로드 PDF만|동일|동일|동일|**마스터/제출용 이력서 + 4단계 생성**|
-|Git 링크|README fetch|동일|동일|동일|**기능 제거**|
-|DB 테이블|profiles, persona_settings|+api_settings|documents.normalize_status|messages.kind, reports UNIQUE|**+master_resumes, submitted_resumes, sessions.submitted_resume_id**|
-|maxDuration|—|—|page 60|동일|**API route 300**|
-
----
-
-_본 문서는 코드베이스 `main` = dc6f0f7 (2026-08-02) 기준 v4.1이다. 문서와 구현이 어긋났던 항목은 §12(평가 파이프라인), §13.4(스키마 정합성), §15(스트리밍)에 명시했다._
