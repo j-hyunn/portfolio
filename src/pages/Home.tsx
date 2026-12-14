@@ -386,10 +386,14 @@ function Skills() {
               <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
                 Education
               </p>
-              <p className="text-foreground mt-4 font-medium">{profile.education[0]}</p>
-              <p className="text-muted-foreground mt-1 text-sm">
-                {profile.education.slice(1).join(' · ')}
-              </p>
+              <ul className="mt-4 space-y-4">
+                {profile.education.map(([school, ...details]) => (
+                  <li key={school}>
+                    <p className="text-foreground font-medium">{school}</p>
+                    <p className="text-muted-foreground mt-1 text-sm">{details.join(' · ')}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
             {certificates.map((group) => (
               <div key={group.label}>
