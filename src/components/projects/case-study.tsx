@@ -56,23 +56,72 @@ export function MetaRows({ rows }: { rows: { label: string; value: ReactNode }[]
   )
 }
 
-export type ResultStat = { label: string; value: string; unit?: string; note?: string }
+export type MvpMetric = { label: string; value?: string; unit?: string; note?: string }
+export type MvpValidation = { interviews?: string; nps?: string; quotes?: string[] }
 
-export function ResultStats({ stats }: { stats: ResultStat[] }) {
+function Pending() {
   return (
-    <div className="mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-4">
-      {stats.map((s) => (
-        <div key={s.label} className="border-brand/30 bg-brand/10 rounded-xl border p-4">
-          <p className="text-muted-foreground text-xs leading-snug">{s.label}</p>
-          <p className="mt-2 text-2xl font-medium">
-            {s.value}
-            {s.unit && (
-              <span className="text-muted-foreground ml-0.5 text-sm font-normal">{s.unit}</span>
+    <span className="bg-secondary text-muted-foreground inline-block rounded-md px-2 py-0.5 text-xs font-normal">
+      집계 중
+    </span>
+  )
+}
+
+function MetricTile({ m }: { m: MvpMetric }) {
+  return (
+    <div className="border-brand/30 bg-brand/10 rounded-xl border p-4">
+      <p className="text-muted-foreground text-xs leading-snug">{m.label}</p>
+      <p className="mt-2 text-2xl font-medium">
+        {m.value ? (
+          <>
+            {m.value}
+            {m.unit && (
+              <span className="text-muted-foreground ml-0.5 text-sm font-normal">{m.unit}</span>
             )}
-          </p>
-          {s.note && <p className="text-muted-foreground mt-1 text-xs">{s.note}</p>}
-        </div>
-      ))}
+          </>
+        ) : (
+          <Pending />
+        )}
+      </p>
+      {m.note && <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">{m.note}</p>}
+    </div>
+  )
+}
+
+export function MvpResults({
+  usage,
+  validation,
+}: {
+  usage: MvpMetric[]
+  validation: MvpValidation
+}) {
+  return (
+    <div>
+      <h3 className="mt-8 font-medium">사용 지표</h3>
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        {usage.map((m) => (
+          <MetricTile key={m.label} m={m} />
+        ))}
+      </div>
+
+      <h3 className="mt-8 font-medium">사용자 검증 · 인터뷰 · NPS</h3>
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        <MetricTile m={{ label: '사용자 인터뷰', value: validation.interviews, unit: '명' }} />
+        <MetricTile m={{ label: 'NPS', value: validation.nps }} />
+      </div>
+      {validation.quotes && validation.quotes.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {validation.quotes.map((q) => (
+            <li
+              key={q}
+              className="border-border text-muted-foreground flex gap-2 rounded-xl border px-4 py-3 text-sm leading-relaxed"
+            >
+              <span className="text-brand">“</span>
+              <span>{q}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

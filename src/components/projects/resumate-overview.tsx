@@ -3,8 +3,8 @@ import {
   Arrow,
   CaseSection as Section,
   MetaRows,
-  ResultStats,
-  type ResultStat,
+  MvpResults,
+  type MvpMetric,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -175,12 +175,12 @@ const metrics = [
   { label: '4주 재방문율', value: '30', unit: '%' },
 ]
 
-const results: ResultStat[] = [
-  { label: '개발 기간', value: '4', unit: '주', note: '2026.10.23 ~ 11.20' },
-  { label: '커밋', value: '306', unit: '개' },
-  { label: '병합한 PR', value: '79', unit: '개' },
-  { label: '테스트 파일', value: '159', unit: '개' },
+const mvpUsage: MvpMetric[] = [
+  { label: '재방문율' },
+  { label: 'AI 자기소개서 완주 비율', note: '자기소개서 작성 시작 → 완료' },
 ]
+
+const mvpValidation = {}
 
 export function ResumateOverview() {
   return (
@@ -424,8 +424,13 @@ export function ResumateOverview() {
       </Section>
 
       {/* 07 성과 */}
-      <Section id="results" eyebrow="07 — 성과" title="4주 만에 출시 가능한 수준까지">
-        <ResultStats stats={results} />
+      <Section
+        id="results"
+        eyebrow="07 — 성과"
+        title="MVP 성과"
+        lead="2026.10.23 ~ 11.20, 4주간 PR 79개 · 테스트 파일 159개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
+      >
+        <MvpResults usage={mvpUsage} validation={mvpValidation} />
       </Section>
     </div>
   )

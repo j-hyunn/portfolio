@@ -3,8 +3,8 @@ import {
   Arrow,
   CaseSection as Section,
   MetaRows,
-  ResultStats,
-  type ResultStat,
+  MvpResults,
+  type MvpMetric,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -110,12 +110,12 @@ const metrics = [
   { label: '사용자 수 (4주)', value: '100', unit: '명', prefix: '' },
 ]
 
-const results: ResultStat[] = [
-  { label: '개발 기간', value: '19', unit: '주', note: '2026.03.27 ~ 08.02' },
-  { label: '커밋', value: '98', unit: '개' },
-  { label: '병합한 PR', value: '12', unit: '개' },
-  { label: '기록한 의사결정', value: '37', unit: '건' },
+const mvpUsage: MvpMetric[] = [
+  { label: '작성된 이력서의 모의 면접 실행 횟수', note: '제출용 이력서 → AI 면접으로 이어진 횟수' },
+  { label: '방문 대비 모의 면접 리포트 진입 비율', note: '방문 → 평가 리포트 열람' },
 ]
+
+const mvpValidation = {}
 
 export function ReplaiOverview() {
   return (
@@ -471,8 +471,13 @@ export function ReplaiOverview() {
       </Section>
 
       {/* 07 성과 */}
-      <Section id="results" eyebrow="07 — 성과" title="혼자서 기획부터 출시까지">
-        <ResultStats stats={results} />
+      <Section
+        id="results"
+        eyebrow="07 — 성과"
+        title="MVP 성과"
+        lead="2026.03 ~ 08, 커밋 98개 · PR 12개로 만든 MVP의 사용 지표와 사용자 검증 결과다."
+      >
+        <MvpResults usage={mvpUsage} validation={mvpValidation} />
       </Section>
     </div>
   )
