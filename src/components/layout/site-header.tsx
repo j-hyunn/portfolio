@@ -5,9 +5,8 @@ import { profile } from '@/data/profile'
 
 /** 메인 원페이지의 섹션 앵커. Home.tsx 의 section id 와 맞춘다. */
 const homeSections = [
-  { id: 'work', label: 'Work' },
-  { id: 'impact', label: 'Impact' },
   { id: 'career', label: 'Career' },
+  { id: 'work', label: 'Work' },
   { id: 'skills', label: 'Skills' },
 ] as const
 

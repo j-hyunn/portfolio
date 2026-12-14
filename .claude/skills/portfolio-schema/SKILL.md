@@ -119,7 +119,7 @@ type ProjectDocGroup = { title: string; docs: ProjectDoc[] }
 ## 프로필 · 역량 (`profile.ts`, `overview.ts`)
 
 - `profile.ts`: 단일 객체. 이름·직함·헤드라인(2줄 배열)·인트로·학력·연락처·링크. `avatarUrl` 은 `import.meta.env.BASE_URL` 기준 상대 경로를 유지한다 (GitHub Pages 하위 경로 배포 때문).
-- `overview.ts`: `principles`, `strengths`(각 `{title, body}`), `skillGroups`(문자열 배열의 배열 — 줄 단위 묶음), `capabilities`(카테고리별 역량).
+- `overview.ts`: `principles`, `strengths`(각 `{title, body}`), `skills`(`{category, items}` 배열 — 카테고리별 도구 묶음, 메인 Skills 카드와 Hero 코드 카드 `tools` 에 노출), `capabilities`(카테고리별 역량).
 
 연락처·링크는 공개 사이트에 노출되는 값이다. 변경 요청이 사용자 본인에게서 온 것인지 확인하고 기입한다.
 

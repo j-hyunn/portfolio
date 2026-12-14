@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Chip } from '@/components/common/section-header'
 import type { CareerProject } from '@/data/career'
-import { careerSlug, findCareer, projectAnchor, sortedCareer } from '@/lib/career'
+import { careerDuration, careerSlug, findCareer, projectAnchor, sortedCareer } from '@/lib/career'
 
 function ProjectArticle({ project, index }: { project: CareerProject; index: number }) {
   return (
@@ -134,7 +134,7 @@ export default function CareerDetail() {
             {entry.type === 'education' ? 'Education' : 'Work'}
           </Chip>
           <span className="text-muted-foreground font-mono text-xs">
-            {entry.period} · {entry.duration}
+            {entry.period} · {careerDuration(entry)}
           </span>
         </div>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{entry.company}</h1>

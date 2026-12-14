@@ -44,7 +44,7 @@ description: "src/data 의 커리어·프로젝트·프로필 데이터를 실�
 ## 프로필 · 역량 수정
 
 - `profile.ts` 의 `avatarUrl` 은 `import.meta.env.BASE_URL` 접두사를 유지한다. 절대 경로(`/images/...`)로 바꾸면 GitHub Pages 하위 경로 배포에서 깨진다
-- `overview.ts` 의 `skillGroups` 는 배열의 배열이고 내부 배열이 화면의 한 줄이다. 항목을 추가할 때 줄 균형(한 줄에 4~6개)을 본다
+- `overview.ts` 의 `skills` 는 `{category, items}` 배열이다. 새 도구는 맞는 카테고리의 `items` 에 넣고, 맞는 카테고리가 없을 때만 새 카테고리를 만든다
 - 연락처·링크 변경은 사용자 요청이 명시적일 때만 기입한다
 
 ## 타입 확장이 필요할 때

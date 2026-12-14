@@ -50,12 +50,9 @@ export function SiteFooter() {
           ))}
         </ul>
 
-        <div className="text-muted-foreground/70 mt-16 flex flex-col justify-between gap-2 font-mono text-xs sm:flex-row">
-          <p>
-            &copy; {new Date().getFullYear()} {profile.nameEn}
-          </p>
-          <p>Built with React · TypeScript · Tailwind</p>
-        </div>
+        <p className="text-muted-foreground/70 mt-16 font-mono text-xs">
+          &copy; {new Date().getFullYear()} {profile.nameEn}
+        </p>
       </div>
     </footer>
   )
