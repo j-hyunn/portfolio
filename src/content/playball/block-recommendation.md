@@ -46,9 +46,6 @@
     - 코너 선호: 파울라인·코너 블록 우대
 - **Q2(높이)** → `height_band` 매칭 점수
     - 하단 선호: 앞쪽/낮은 층 우대(구장별 ‘열/단’ 기준 테이블 필요)
-- **~~Q4(통로/중앙)** → `seat_type` 매칭 점수~~
-    - ~~통로 선호: aisle 좌석에 플러스~~
-    - ~~중앙 선호: 블록 중앙열/중앙좌석 플러스~~
 - **Q5(그늘)** → `sun_exposure` 매칭 점수
     - 그늘 선호: 그늘 확률 높은 구역(또는 지붕/방향) 우대
 - **Q6(응원/조용)** → `atmosphere` 매칭 점수
@@ -81,15 +78,6 @@ BlockScore = normalize( Σ (QuestionWeight_i * PrefScore_Qi) - ObstructionPenalt
 2. `adjacency_ok(partySize) = true` 블록 우선 (연석 가능 여부)
 3. BlockScore 내림차순 정렬
 4. 동점 시 `remaining_seats` 많은 순 → `congestion_level` 낮은 순
-
-~~**ObstructionPenalty**~~
-- ~~Q7이 “민감”일수록 패널티 강화~~
-    - ~~안전망 민감 + 좌석 obstruction=안전망(중심함) → -0.10-0.20 수준~~
-    - ~~둔감 → -0.00~-0.03 수준~~
-
-~~**가격(Q8) 처리**~~
-- ~~1차: Q1~Q7로 SeatScore 산출 및 상위 후보군(예: 상위 30개) 추림~~
-- ~~2차: 후보군 내부에서만 가격 적합도로 정렬(또는 동점 해소)~~
 
 ---
 ## 관련 문서
