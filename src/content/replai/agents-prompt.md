@@ -1,7 +1,4 @@
 **문서 유형:** PM 프롬프트 설계 문서
-**버전:** v4.0 | 작성일: 2026-07-30
-**이전 버전:** Agents Prompt v3.5 (2026-05-20)
-**참고:** 코드베이스 `main` = b330303 (2026-07-30)의 `src/lib/prompts/` 직접 반영
 
 ---
 
@@ -9,21 +6,6 @@
 - [[Micro Projects/Replai/PRD]] — 기능 명세 및 힌트·리포트·페르소나 UX 요구사항
 - [[TRD]] — 에이전트 실행 패턴·API Route·DB 스키마
 - [[Multi Agent Architecture]] — 에이전트 간 데이터 흐름 및 실행 순서
-- [[Micro Projects/Replai/Decisions]] — 프롬프트 설계 의사결정 기록
-
----
-
-## 변경 이력
-
-|버전|날짜|주요 변경 내용|
-|---|---|---|
-|v1.0|2026-03-27|최초 작성|
-|v2.0|2026-03-31|코드베이스 반영: 모델 변경, 페르소나 확정, explorer depth 2 상한, 힌트 실시간 생성, 건너뛰기 추가|
-|v3.0|2026-04-01|분석 에이전트 personaContext 교체(startup·enterprise 제거). 평가 출력 `model_answer`(string) → `model_answers`(배열)|
-|v3.1|2026-04-04|기술 검증형(technical) 페르소나 추가|
-|v3.2|2026-05-17|`buildNormalizePrompt()`를 면접 흐름 밖 보조 프롬프트로 정리. 분석/면접관/평가 입력에 normalize 가드 통과 보장 명시|
-|v3.5|2026-05-20|평가 프롬프트를 단건/요약/스킵 3종으로 분리, 점수 앵커 명문화, QaGroup을 kind 컬럼 기반으로 전환, 힌트 상한 40→30점|
-|**v4.0**|**2026-07-30**|**이력서 생성 프롬프트 4종 신설(§5). 평가 프롬프트 실제 함수명·출력 구조로 정정(`buildQuestionEvaluationPrompt`). v3.5 기재 오류 정정 — Zod·structured output·8s AbortController·"힌트 중립 안내 문구"는 실제로 존재하지 않음**|
 
 ---
 
@@ -37,7 +19,7 @@ Replai의 면접·이력서 품질은 프롬프트로 결정된다. **5개의 �
 |`interview.ts`|면접관|페르소나 대화 + 꼬리질문 + 힌트|ADK `LlmAgent` + `Runner` (**서버 키 고정**)|
 |`evaluation.ts`|평가|질문별 단건 평가 + 종합 요약|`runOneShot` × N + 1 (BYOK 키)|
 |`normalize.ts`|보조 (면접 흐름 밖)|PDF raw 텍스트 정제|Gemini REST 직접 (서버 키 고정)|
-|`resume-generate.ts`|보조 (v4.0)|JD 맞춤 이력서 4단계 생성|Gemini REST 직접 (BYOK 키)|
+|`resume-generate.ts`|보조|JD 맞춤 이력서 4단계 생성|Gemini REST 직접 (BYOK 키)|
 
 **면접 흐름 모델:** `gemini-2.5-flash` 기본 / BYOK 등록 시 `gemini-2.5-pro`·`gemini-3.1-pro-preview`
 **Normalize 전용 모델:** `gemini-2.5-flash-lite` (`NORMALIZE_MODEL`, 서버 키 고정)
@@ -73,12 +55,12 @@ JD와 이력서를 분석해 면접 질문 세트를 생성한다. 면접관 에
 |파라미터|타입|필수|설명|
 |---|---|---|---|
 |`jdText`|string|선택|빈 문자열이면 JD 없는 면접으로 처리|
-|`resumeTexts`|string[]|필수|레이블이 붙은 문서 텍스트 배열. **v4.0: 제출용 이력서 > 마스터 이력서 > 업로드 문서 우선순위로 조립됨**|
+|`resumeTexts`|string[]|필수|레이블이 붙은 문서 텍스트 배열. **제출용 이력서 > 마스터 이력서 > 업로드 문서 우선순위로 조립됨**|
 |`persona`|string|필수|`explorer` \| `pressure` \| `technical`|
 |`durationMinutes`|number|필수|면접 시간 (분)|
 |`userProfile`|object|선택|직군, 경력, 기술스택, 보유스킬|
 
-### resumeTexts 조립 규칙 — v4.0
+### resumeTexts 조립 규칙
 
 ```
 [제출용 이력서 - {회사명} {포지션}]   ← 세션에 submitted_resume_id가 있을 때
@@ -289,7 +271,7 @@ interface AnalysisOutput {
        └─ buildRespondPrompt(힌트 텍스트) — 면접관에게 원문 그대로 전달
 ```
 
-> **v3.5 문서 정정:** "면접관 에이전트에는 모범 답안 텍스트 대신 '사용자가 모범 답안을 참조했습니다'라는 중립 안내 문구만 전달된다"고 기술했으나 **그런 분기는 코드에 없다.** 면접관은 힌트 원문을 사용자의 실제 답변으로 인식한다. 힌트 사용 사실은 `kind` 컬럼에만 남고, 평가 단계에서 점수 캡으로만 반영된다.
+> 면접관은 힌트 원문을 사용자의 실제 답변으로 인식한다. 힌트 사용 사실은 `kind` 컬럼에만 남고, 평가 단계에서 점수 캡으로만 반영된다.
 
 ### 2-6. 건너뛰기 — `buildSkipPrompt()`
 
@@ -313,12 +295,10 @@ interface InterviewAgentOutput {
 
 ## 3. 평가 프롬프트
 
-> 📌 모범 답안 문서 기반 생성 원칙, `good_answer_tips` 분리 결정은 [[Micro Projects/Replai/Decisions]] #15·#16 참고.
-
 **파일:** `src/lib/prompts/evaluation.ts`
 **후처리 라이브러리:** `src/lib/evaluation/` — `parse.ts` / `postprocess.ts` / `concurrency.ts`
 
-> **v3.5 문서 정정:** `schema.ts`·`run.ts`는 존재하지 않는다. Zod도, Gemini structured output(`responseSchema`)도 사용하지 않는다. 검증은 `parse.ts`의 수동 타입 가드가 담당한다.
+> 검증은 `parse.ts`의 수동 타입 가드가 담당한다.
 
 ### 프롬프트 3종
 
@@ -399,7 +379,7 @@ Stage 2 — buildSummaryEvaluationPrompt() → 최대 3회 재시도 → parseSu
 
 **타임아웃:** 호출별 `ONESHOT_TIMEOUT_MS = 45_000`, 전체 예산 `EVAL_BUDGET_MS = 240_000`. 호출별 상한은 `Math.min(45s, 남은 예산)`이라 재시도가 예산을 넘지 못한다.
 
-> **v3.5 문서 정정:** "8s AbortController 타임아웃", "`p-limit(4)`"는 사실이 아니다. 자체 `mapWithConcurrency`와 `withDeadline`을 쓴다.
+> 동시성·타임아웃은 자체 `mapWithConcurrency`와 `withDeadline`으로 제어한다.
 
 ### 점수 처리 규칙
 
@@ -454,8 +434,6 @@ interface AnswerFinal extends QuestionEvaluationResult {
 
 ## 4. Normalize 프롬프트
 
-> 📎 백그라운드화 결정과 모델 분리 이유는 [[Micro Projects/Replai/Decisions]] #24~26 참고.
-
 **파일:** `src/lib/prompts/normalize.ts` — `buildNormalizePrompt()`
 
 PDF 추출 raw 텍스트의 줄바꿈 노이즈와 레이아웃 파괴를 정리해 깨끗한 마크다운으로 재구성한다.
@@ -504,7 +482,7 @@ pending --(성공)--> done
 
 ---
 
-## 5. 이력서 생성 프롬프트 — v4.0 신규
+## 5. 이력서 생성 프롬프트
 
 **파일:** `src/lib/prompts/resume-generate.ts`
 **호출:** `POST /api/resume/generate` — Gemini REST 직접 호출, 단계마다 최대 3회 재시도 (`1000ms × attempt` 백오프)
@@ -632,7 +610,7 @@ parsed_text (unpdf raw)
     ▼ buildNormalizePrompt()
 normalized_text → normalize_status='done'
 
-[이력서 생성 — v4.0 보조 흐름]
+[이력서 생성]
 마스터 이력서 + 회사명·포지션·JD
     ▼ buildJdAnalysisPrompt()    → JdAnalysis
     ▼ buildFilterPrompt()        → FilteredContent
@@ -643,7 +621,7 @@ submitted_resumes 저장
 [면접 시작 — 메인 흐름]
 ensureNormalizedAction(선택 문서)   ← normalize 가드
     ▼
-resumeTexts 조립 (제출용 > 마스터 > 업로드 문서)   ← v4.0
+resumeTexts 조립 (제출용 > 마스터 > 업로드 문서)
     ▼ buildAnalysisPrompt()
 [분석 에이전트] → AnalysisOutput
     ▼
@@ -676,9 +654,9 @@ interview_reports 저장 → 리포트 화면
 |힌트|미사용 (`runOneShot`)|✅|1회성|
 |평가|미사용 (`runOneShot` × N)|✅|질문 단위 독립 호출|
 |Normalize|미사용 (raw fetch)|❌ (의도된 고정)|서버 키 고정, 전용 경량 모델|
-|이력서 생성 (v4.0)|미사용 (raw fetch)|✅|4단계 재시도·타임아웃 직접 제어|
+|이력서 생성|미사용 (raw fetch)|✅|4단계 재시도·타임아웃 직접 제어|
 
-v1.0 문서의 SequentialAgent 오케스트레이터는 실제 구현에 없다. 순서는 API Route에서 코드로 제어한다.
+에이전트 실행 순서는 별도 오케스트레이터 없이 API Route에서 코드로 제어한다.
 
 ---
 
@@ -690,7 +668,7 @@ v1.0 문서의 SequentialAgent 오케스트레이터는 실제 구현에 없다.
 - [ ] JD 있을 때 q1=자기소개, q2=지원동기, q3=이직 사유 순인가?
 - [ ] 이력서에 없는 내용을 프로젝트 질문에서 참조하지 않는가?
 - [ ] 질문 수가 `round(duration / 5 × 1.5)` 범위인가?
-- [ ] 제출용 이력서가 선택된 세션에서 그 내용이 질문에 반영되는가? (v4.0)
+- [ ] 제출용 이력서가 선택된 세션에서 그 내용이 질문에 반영되는가?
 
 ### 면접관 프롬프트
 
@@ -700,7 +678,6 @@ v1.0 문서의 SequentialAgent 오케스트레이터는 실제 구현에 없다.
 - [ ] 한 번에 하나의 질문만 하는가?
 - [ ] 힌트 모범 답안에 이력서에 없는 내용이 포함되지 않는가?
 - [ ] 커스텀 지침이 기본 지침을 덮어쓰지 않고 보완하는가?
-- [ ] 힌트 제출 직후 면접관이 그 텍스트를 사용자 답변으로 다루는 것이 의도한 동작인가? (§2-5 — 현재 동작)
 
 ### 평가 프롬프트
 
@@ -721,7 +698,7 @@ v1.0 문서의 SequentialAgent 오케스트레이터는 실제 구현에 없다.
 - [ ] 출력이 순수 마크다운인가?
 - [ ] 큰 문서(16K자+)도 timeout 안에 응답하는가?
 
-### 이력서 생성 프롬프트 (v4.0)
+### 이력서 생성 프롬프트
 
 - [ ] 1단계 `core_pillars`가 기술 스택 나열이 아닌 역량 단위인가?
 - [ ] 2단계가 성과 없는 프로젝트를 실제로 제거하는가?
@@ -763,9 +740,5 @@ v1.0 문서의 SequentialAgent 오케스트레이터는 실제 구현에 없다.
 |model_answers|질문 그룹 내 각 질문마다 생성되는 이력서 기반 모범 답안 배열|
 |normalize_status|문서 정제 상태 (`pending`/`done`/`failed`). 인터뷰 시작 가드의 단일 소스|
 |normalize 가드|`ensureNormalizedAction`. 선택된 모든 문서가 `done`임을 보장하는 동기 단계|
-|core_pillars (v4.0)|JD가 요구하는 3대 핵심 역량. 이력서 필터링·재작성의 기준축|
-|개조식 (v4.0)|이력서 본문을 불릿 + 명사형 종결로 쓰는 형식. 3단계 재작성의 핵심 제약|
-
----
-
-_본 문서는 코드베이스 `main` = b330303 (2026-07-30) 기준 v4.0이다. v3.5 문서의 오류(평가 함수명·Zod·structured output·8s 타임아웃·힌트 중립 안내 문구)는 각 절에 정정 표기했다._
+|core_pillars|JD가 요구하는 3대 핵심 역량. 이력서 필터링·재작성의 기준축|
+|개조식|이력서 본문을 불릿 + 명사형 종결로 쓰는 형식. 3단계 재작성의 핵심 제약|

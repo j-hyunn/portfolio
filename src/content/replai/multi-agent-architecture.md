@@ -1,7 +1,4 @@
 **문서 유형:** PM 기술 이해 문서
-**버전:** v4.0 | 작성일: 2026-07-30
-**이전 버전:** Multi-Agent Architecture v3.5 (2026-05-20)
-**참고:** 코드베이스 `main` = b330303 (2026-07-30) 직접 반영 — `src/app/api/interview/route.ts`, `src/app/api/resume/generate/route.ts`, `src/lib/agents/runners.ts`, `src/lib/evaluation/`, `src/lib/ai-config.ts`, `src/app/(main)/resume/actions.ts`
 
 ---
 
@@ -9,21 +6,6 @@
 - [[Micro Projects/Replai/PRD]] — 제품 요구사항 및 기능 명세
 - [[TRD]] — 기술 구현 명세 (API Route·DB 스키마·코드 구조)
 - [[Agents Prompt]] — 에이전트 프롬프트 입출력·데이터 구조 상세
-- [[Micro Projects/Replai/Decisions]] — 에이전트 구조 선택 의사결정 기록
-
----
-
-## 변경 이력
-
-|버전|날짜|주요 변경 내용|
-|---|---|---|
-|v1.0|2026-03-31|최초 작성 (설계 문서 기반)|
-|v2.0|2026-03-31|코드베이스 반영: SequentialAgent 제거, ADK 적용 범위 수정(면접관만), runOneShot 패턴 추가, 콜드 스타트 재구성 로직, API Route 액션 5종|
-|v3.0|2026-04-01|BYOK 추가: getUserAiConfig() 주입, user_api_settings, crypto.ts·ai-config.ts 신규|
-|v3.1|2026-04-04|기술 검증형(technical) 페르소나 추가|
-|v3.4|2026-05-17|문서 normalize를 별도 보조 호출로 정리: `after()` 백그라운드화, `gemini-2.5-flash-lite` 분리, `normalize_status`, 인터뷰 시작 가드|
-|v3.5|2026-05-20|평가 파이프라인 결정성 강화: `interview_messages.kind` 도입(마커 폐기), 질문별 병렬 호출, 서버 후처리 산술, 힌트 캡 30점|
-|**v4.0**|**2026-07-30**|**이력서 생성 파이프라인 신설(§5-6, 4단계). 제출용 이력서 → 면접 컨텍스트 주입 우선순위 도입. 평가 타임아웃 예산 관리. v3.5 기재 오류 정정 — `p-limit`·Zod·structured output·`reevaluate`·"힌트 중립 안내 문구"는 실제로 존재하지 않음. BYOK가 면접관 에이전트에는 적용되지 않는다는 사실 명시**|
 
 ---
 
@@ -36,7 +18,7 @@
 |JD + 이력서 분석, 질문 생성|1회성, 구조화 출력|면접 대화 컨텍스트와 섞여 품질 저하|
 |면접 대화 진행|다중 턴, 페르소나 유지, 상태 보존|분석·평가 로직이 섞여 페르소나 흔들림|
 |답변 평가, 리포트 생성|질문 단위 독립, 전체 이력 참조|일괄 처리 시 특정 질문 누락이 조용히 발생|
-|이력서 생성 (v4.0)|단계별 목표가 다름 (분석 → 선별 → 문체 변환)|한 번에 시키면 선별 기준이 무너지고 문체가 섞임|
+|이력서 생성|단계별 목표가 다름 (분석 → 선별 → 문체 변환)|한 번에 시키면 선별 기준이 무너지고 문체가 섞임|
 
 문서 normalize(§5-5)와 이력서 생성(§5-6)은 면접 흐름 밖의 별도 파이프라인이다.
 
@@ -47,7 +29,7 @@
 ```
 [클라이언트]
 └─ 타이머 관리 / UI 상태
-└─ 마스터 이력서 폼 (tiptap)                          ← v4.0
+└─ 마스터 이력서 폼 (tiptap)
 └─ API Route 호출만 — AI 직접 호출 금지
 
 [Next.js Server Actions — 문서 업로드 경로]
@@ -61,20 +43,20 @@
 └─ ensureNormalizedAction          ← 인터뷰 시작 가드 (동기 normalize)
 └─ retryNormalizeAction            ← 카드 재시도
 
-[Next.js Server Actions — 마스터 이력서]                ← v4.0
+[Next.js Server Actions — 마스터 이력서]
 └─ saveMasterResumeAction / deleteMasterResumeAction
 
 [Next.js API Route — /api/interview]   maxDuration = 300
 ├─ getUser()                       ← 인증 검증
 ├─ getUserAiConfig(userId)         ← BYOK: 사용자 키/모델 조회
-├─ resumeTexts 조립                ← 제출용 > 마스터 > 업로드 문서 (v4.0)
+├─ resumeTexts 조립                ← 제출용 > 마스터 > 업로드 문서
 ├─ type: "analyze"   → 분석 에이전트 (runOneShot) → 면접관 첫 질문 (ADK)
 ├─ type: "respond"   → 면접관 에이전트 (ADK runAsync)
 ├─ type: "hint"      → 힌트 에이전트 (runOneShot)
 ├─ type: "skip"      → 면접관 에이전트 (ADK runAsync)
 └─ type: "evaluate"  → 질문별 평가 (동시성 4) + 종합 요약
 
-[Next.js API Route — /api/resume/*]    maxDuration = 300   ← v4.0
+[Next.js API Route — /api/resume/*]    maxDuration = 300
 ├─ POST   /api/resume/generate       → 4단계 이력서 생성 파이프라인
 └─ DELETE /api/resume/submitted/[id] → 제출용 이력서 삭제 (소유자 검증)
 
@@ -116,7 +98,7 @@ API Route 진입
 |**면접관 에이전트**|**❌**|`runners.ts`의 `interviewAgent`가 모듈 레벨 싱글턴이며 `new Gemini({ apiKey: env.googleApiKey })`로 **서버 키 고정** 생성됨|
 |TTS / STT / Normalize|❌ (의도된 고정)|모델 자체가 고정. 항상 서버 키|
 
-> **v3.5 이하 문서 정정:** "사용자 BYOK 키/모델은 `runAsync()` 호출 전 에이전트에 동적 주입"이라고 기술했으나 **그런 코드는 없다.** 사용자가 3.1 Pro를 선택해도 면접 대화 자체는 기본 `gemini-2.5-flash`로 진행되고, 상위 모델은 분석·힌트·평가·이력서 생성에만 적용된다.
+> 사용자가 상위 모델을 선택해도 면접 대화 자체는 기본 `gemini-2.5-flash`로 진행되고, 상위 모델은 분석·힌트·평가·이력서 생성에만 적용된다.
 
 ### 3-2. 지원 모델
 
@@ -244,7 +226,7 @@ sessionService.getSession() → null
        └─ 면접관 에이전트에도 그 텍스트가 그대로 전달됨
 ```
 
-> **v3.5 문서 정정:** "면접관 에이전트에는 모범 답안 텍스트 대신 '사용자가 모범 답안을 참조했습니다'라는 중립 안내 문구만 전달한다"고 기술했으나 **그런 분기는 없다.** `agentUserMessage = userMessage`로 힌트 원문이 그대로 전달되며, 면접관은 이를 사용자의 실제 답변으로 인식한다.
+> `agentUserMessage = userMessage`로 힌트 원문이 그대로 전달되며, 면접관은 이를 사용자의 실제 답변으로 인식한다.
 
 평가 시 `kind === 'hint_shown'`을 감지해 점수 상한 30점을 서버에서 강제한다.
 
@@ -286,11 +268,11 @@ Stage 2 — buildSummaryEvaluationPrompt() → 최대 3회 재시도 → parseSu
 → interview_reports.upsert({ onConflict: "session_id" })
 ```
 
-> **v3.5 문서 정정 3건:**
-> - `p-limit` 의존성 없음 → 자체 `mapWithConcurrency`
-> - Zod 없음 → `parse.ts`의 수동 타입 가드 + `InvalidEvaluationError`
-> - Gemini structured output(`responseSchema`) 미사용 → `extractJson` 후 파싱
-> - `src/lib/evaluation/`의 실제 구성은 `parse.ts` / `postprocess.ts` / `concurrency.ts` (`schema.ts`·`run.ts` 없음)
+> **구현 메모:**
+> - 동시성 제어는 자체 `mapWithConcurrency`
+> - 검증은 `parse.ts`의 수동 타입 가드 + `InvalidEvaluationError`
+> - 응답은 `extractJson` 후 파싱
+> - `src/lib/evaluation/` 구성: `parse.ts` / `postprocess.ts` / `concurrency.ts`
 
 ### 5-5. Document Normalize (보조)
 
@@ -320,7 +302,7 @@ Stage 2 — buildSummaryEvaluationPrompt() → 최대 3회 재시도 → parseSu
 가드 통과한 문서만 분석 에이전트로 흘러감 (normalized_text 보장)
 ```
 
-### 5-6. 이력서 생성 파이프라인 — v4.0 신규
+### 5-6. 이력서 생성 파이프라인
 
 `POST /api/resume/generate`. 마스터 이력서와 JD를 입력받아 제출용 이력서를 만든다. **4단계 순차 호출**이며 각 단계의 출력이 다음 단계 입력이 된다.
 
@@ -362,7 +344,7 @@ Stage 2 — buildSummaryEvaluationPrompt() → 최대 3회 재시도 → parseSu
 
 **왜 4단계로 나눴는가:** 한 번에 시키면 "선별"과 "문체 변환"이 섞여 선별 기준이 무너진다. 1단계에서 전략을 고정하고, 2단계는 id 선별만, 3단계는 문장 변환만 담당해 각 단계의 판단 기준을 독립시켰다.
 
-### 5-7. 컨텍스트 우선순위 — v4.0 신규
+### 5-7. 컨텍스트 우선순위
 
 `/api/interview`가 매 요청에서 문서·프로필·페르소나 설정·마스터 이력서·제출용 이력서를 **병렬 조회**한 뒤 `resumeTexts` 배열을 아래 순서로 조립한다. 앞에 놓인 것이 가장 높은 우선순위다.
 
@@ -445,9 +427,7 @@ Stage 2 — buildSummaryEvaluationPrompt() → 최대 3회 재시도 → parseSu
 8. 응답: { reportJson }
 ```
 
-> **`reevaluate`는 존재하지 않는다.** v3.5 문서에 명세까지 기재됐으나 구현되지 않았다. 리포트 UI가 `failed` 상태를 표시하지 않아 진입점도 없다.
-
-### `/api/resume/*` — v4.0
+### `/api/resume/*`
 
 |경로|메서드|흐름|
 |---|---|---|
@@ -487,7 +467,7 @@ client → processUploadedDocumentAction
           ├─ after(() => runNormalize → status='done'|'failed')
           └─ return                                          ★ ~5s 응답
 
-[이력서 생성 — v4.0]
+[이력서 생성]
 마스터 이력서 작성 (/resume/master) → saveMasterResumeAction
     │
     ▼ 회사명·포지션·JD 입력
@@ -534,10 +514,10 @@ interview_reports upsert (onConflict: session_id)
 
 > 📌 전체 스키마·RLS·마이그레이션은 [[TRD]] §13 참고.
 
-마이그레이션 **13개** 기준. v4.0에서 추가된 테이블은 아래 둘이다.
+이력서 기능을 위한 테이블은 아래 둘이다.
 
 ```sql
--- 마스터 이력서 (v4.0)
+-- 마스터 이력서
 master_resumes
   id uuid PK
   user_id uuid → auth.users (UNIQUE)
@@ -546,7 +526,7 @@ master_resumes
   self_intro_memo text NOT NULL DEFAULT ''   ← 이력서 출력물에 미포함
   created_at, updated_at timestamptz
 
--- 제출용 이력서 (v4.0)
+-- 제출용 이력서
 submitted_resumes
   id uuid PK
   user_id uuid → auth.users
@@ -556,11 +536,11 @@ submitted_resumes
   analysis_json jsonb NOT NULL DEFAULT '{}'
   created_at timestamptz
 
--- 면접 세션에 추가된 컬럼 (v4.0)
+-- 면접 세션에 추가된 컬럼
 interview_sessions.submitted_resume_id uuid → submitted_resumes(id) ON DELETE SET NULL
 ```
 
-기존 테이블(`user_documents`, `interview_sessions`, `interview_messages`, `interview_reports`, `user_profiles`, `user_persona_settings`, `user_api_settings`)은 v3.5와 동일하다.
+기존 테이블(`user_documents`, `interview_sessions`, `interview_messages`, `interview_reports`, `user_profiles`, `user_persona_settings`, `user_api_settings`) 스키마는 [[TRD]] §13 참고.
 
 **RLS:** 전 테이블 적용. `master_resumes` / `submitted_resumes`는 `auth.uid() = user_id`.
 
@@ -614,29 +594,7 @@ interview_sessions.submitted_resume_id uuid → submitted_resumes(id) ON DELETE 
 |복호화 위치|`ai-config.ts` 서버에서만|
 |클라이언트 AI 직접 호출|금지 — API Route 경유|
 |세션 접근 제어|`session.user_id !== user.id` 검증|
-|제출용 이력서 접근|`resume.user_id !== user.id` → 403 (v4.0)|
+|제출용 이력서 접근|`resume.user_id !== user.id` → 403|
 |문서·이력서 접근|Supabase RLS — 본인 데이터만|
 |Presigned URL|`storagePath.startsWith(user.id + "/")` 검증|
 |Empty text PDF|업로드 단계 거부 + Storage cleanup|
-
----
-
-## 13. 버전별 변경 사항
-
-|항목|v2.0|v3.0|v3.1|v3.4|v3.5|**v4.0**|
-|---|---|---|---|---|---|---|
-|AI 키 관리|서버 단일 키|BYOK 추가|동일|Normalize는 서버 키 고정|동일|**면접관 에이전트는 BYOK 미적용임이 확인됨**|
-|면접 모델|flash 고정|BYOK로 상위 모델|동일|동일|동일|동일|
-|페르소나|2종|동일|**3종**|동일|동일|동일|
-|평가 방식|runOneShot 단일|동일|동일|동일|**질문별 병렬 (동시성 4)**|**+ 타임아웃 예산 240s, 건너뛴 질문 모범답안**|
-|마커 시스템|텍스트 마커|동일|동일|동일|**kind 컬럼**|동일|
-|힌트 점수 상한|40점|동일|동일|동일|**30점 (서버 강제)**|동일|
-|total_score|LLM 출력값|동일|동일|동일|**서버 산술**|동일|
-|문서 normalize|동기|동일|동일|**`after()` + flash-lite + 상태 추적**|동일|동일|
-|이력서|업로드 PDF만|동일|동일|동일|동일|**마스터/제출용 + 4단계 생성 + 컨텍스트 우선순위**|
-|Git 링크|README fetch|동일|동일|동일|동일|**기능 제거**|
-|엔드포인트|interview 5종|동일|동일|동일|동일|**+ resume/generate, resume/submitted/[id]**|
-
----
-
-_본 문서는 코드베이스 `main` = b330303 (2026-07-30) 기준 v4.0이다. v3.5 문서의 오류(§3-1 BYOK 적용 범위, §5-3 힌트 전달 방식, §5-4 평가 구현, §6 reevaluate)는 각 절에 정정 표기했다._
