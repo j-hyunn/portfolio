@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, Phone } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '@/components/common/brand-icons'
+import { LinkedinIcon } from '@/components/common/brand-icons'
 import { profile } from '@/data/profile'
 
 export function SiteFooter() {
@@ -11,7 +11,6 @@ export function SiteFooter() {
       icon: Phone,
       external: false,
     },
-    { href: profile.links.github, label: 'GitHub', icon: GithubIcon, external: true },
     { href: profile.links.linkedin, label: 'LinkedIn', icon: LinkedinIcon, external: true },
   ].filter((link) => link.href)
 
