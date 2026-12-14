@@ -21,8 +21,8 @@ const customDocs: Record<string, () => React.JSX.Element> = {
 function navItemClass(isActive: boolean, nested = false) {
   return `block rounded-md py-2 text-sm transition-colors ${nested ? 'pr-3 pl-6' : 'px-3'} ${
     isActive
-      ? 'bg-secondary text-foreground font-medium'
-      : 'text-muted-foreground hover:bg-black/5 hover:text-foreground'
+      ? 'bg-brand/10 text-brand-foreground font-medium'
+      : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
   }`
 }
 
@@ -48,7 +48,7 @@ function DocGroupNav({
         type="button"
         onClick={() => setOpen(!expanded)}
         aria-expanded={expanded}
-        className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-colors hover:bg-black/5"
+        className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between rounded-md px-3 py-2 text-sm transition-colors hover:bg-white/5"
       >
         <span className="font-medium">{group.title}</span>
         <ChevronDown
@@ -85,13 +85,13 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
   const currentTitle = docs.find((doc) => doc.slug === activeDoc)?.title ?? 'Overview'
 
   return (
-    /* 모바일에서는 상단 헤더(h-14) 바로 아래에 드롭다운 트리거를 고정한다. */
-    <div className="bg-background sticky top-14 z-30 -mx-6 px-6 py-2 lg:top-10 lg:mx-0 lg:w-52 lg:shrink-0 lg:self-start lg:px-0 lg:py-0">
+    /* 모바일에서는 상단 헤더(h-16) 바로 아래에 드롭다운 트리거를 고정한다. */
+    <div className="bg-background/90 sticky top-16 z-30 -mx-6 px-6 py-2 backdrop-blur lg:top-24 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:w-52 lg:shrink-0 lg:self-start lg:px-0 lg:py-0">
       <button
         type="button"
         onClick={() => setMobileOpen((v) => !v)}
         aria-expanded={mobileOpen}
-        className="flex w-full items-center justify-between rounded-md border px-3 py-2.5 text-sm transition-colors hover:bg-black/5 lg:hidden"
+        className="flex w-full items-center justify-between rounded-md border px-3 py-2.5 text-sm transition-colors hover:bg-white/5 lg:hidden"
       >
         <span className="min-w-0 truncate">
           <span className="text-muted-foreground">{project.title}</span>
@@ -104,12 +104,12 @@ function ProjectNav({ project, activeDoc }: { project: ProjectEntry; activeDoc?:
         />
       </button>
 
-      <p className="text-muted-foreground hidden px-3 pb-2 text-xs font-medium tracking-wide lg:block">
-        {project.title}
+      <p className="text-muted-foreground hidden px-3 pb-3 font-mono text-xs tracking-wide lg:block">
+        ~/projects/{project.slug}
       </p>
 
       <nav
-        className={`bg-background absolute inset-x-6 top-full max-h-[60vh] overflow-y-auto rounded-md border p-1 shadow-lg lg:static lg:max-h-none lg:overflow-visible lg:rounded-none lg:border-0 lg:p-0 lg:shadow-none ${
+        className={`bg-popover absolute inset-x-6 top-full max-h-[60vh] overflow-y-auto rounded-md border p-1 shadow-lg lg:static lg:max-h-none lg:overflow-visible lg:rounded-none lg:border-0 lg:p-0 lg:shadow-none lg:bg-transparent ${
           mobileOpen ? 'block' : 'hidden lg:block'
         }`}
       >
@@ -169,10 +169,10 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <main className="mx-auto max-w-5xl px-6 py-8 lg:py-10">
+      <main className="mx-auto max-w-6xl px-6 pt-32">
         <h1 className="text-2xl font-bold tracking-tight">프로젝트를 찾을 수 없습니다</h1>
-        <Link to="/projects" className="mt-4 inline-block text-sm text-blue-700">
-          Side Projects로 돌아가기
+        <Link to={{ pathname: '/', hash: '#work' }} className="text-brand mt-4 inline-block text-sm">
+          프로젝트 목록으로 돌아가기
         </Link>
       </main>
     )
@@ -184,16 +184,16 @@ export default function ProjectDetail() {
   const markdownSource = docSlug ? markdownDocs[docKey] : undefined
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-8 lg:py-10">
+    <main className="mx-auto max-w-6xl px-6 pt-28">
       <Link
-        to="/projects"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
+        to={{ pathname: '/', hash: '#work' }}
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
       >
-        <ArrowLeft className="size-4" />
-        Side Projects
+        <ArrowLeft className="size-3.5" />
+        ~/projects
       </Link>
 
-      <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:gap-12">
+      <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:gap-14">
         <ProjectNav project={project} activeDoc={docSlug} />
 
         <div className="min-w-0 flex-1">

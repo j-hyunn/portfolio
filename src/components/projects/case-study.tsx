@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2.5 text-xs font-medium tracking-wider text-blue-600 uppercase">
-      <span className="h-px w-5 bg-blue-400" />
+    <p className="flex items-center gap-2.5 text-xs font-medium tracking-wider text-brand uppercase">
+      <span className="h-px w-5 bg-brand" />
       {children}
     </p>
   )
@@ -36,7 +36,7 @@ export function Arrow({ tone = 'muted' }: { tone?: 'muted' | 'accent' }) {
   return (
     <span
       aria-hidden="true"
-      className={`shrink-0 text-sm ${tone === 'accent' ? 'text-blue-400' : 'text-muted-foreground/50'}`}
+      className={`shrink-0 text-sm ${tone === 'accent' ? 'text-brand' : 'text-muted-foreground/50'}`}
     >
       →
     </span>
