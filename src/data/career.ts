@@ -1,5 +1,6 @@
 import { paprikaProjects } from './paprika-projects'
 import { techupProjects } from './techup-projects'
+import { newlinkProjects } from './newlink-projects'
 
 // 카드를 클릭하면 열리는 중첩 드로어의 상세 본문 한 덩어리
 export type ProjectSection = {
@@ -89,6 +90,7 @@ export const career: CareerEntry[] = [
     period: '2022.01 - 2023.10',
     duration: '1년 10개월',
     description: 'VoC 기반 문제 정의, UI/UX 개선 전략 수립, 디자인 시스템 구축',
+    projects: newlinkProjects,
   },
   {
     type: 'work',
