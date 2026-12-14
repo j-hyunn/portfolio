@@ -57,7 +57,7 @@ export function MetaRows({ rows }: { rows: { label: string; value: ReactNode }[]
 }
 
 export type MvpMetric = { label: string; value?: string; unit?: string; note?: string }
-export type MvpValidation = { interviews?: string; nps?: string; quotes?: string[] }
+export type MvpValidation = { nps?: string; quotes?: string[] }
 
 function Pending() {
   return (
@@ -105,23 +105,18 @@ export function MvpResults({
       </div>
 
       <h3 className="mt-8 font-medium">사용자 검증 · 인터뷰 · NPS</h3>
-      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <MetricTile m={{ label: '사용자 인터뷰', value: validation.interviews, unit: '명' }} />
-        <MetricTile m={{ label: 'NPS', value: validation.nps }} />
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <MetricTile m={{ label: 'NPS', value: validation.nps, unit: '/ 10' }} />
+        {validation.quotes?.map((q) => (
+          <figure
+            key={q}
+            className="border-border flex flex-col justify-center rounded-xl border px-5 py-4"
+          >
+            <p className="text-muted-foreground text-xs">정성 인터뷰</p>
+            <blockquote className="mt-2 text-sm leading-relaxed">“{q}”</blockquote>
+          </figure>
+        ))}
       </div>
-      {validation.quotes && validation.quotes.length > 0 && (
-        <ul className="mt-3 space-y-2">
-          {validation.quotes.map((q) => (
-            <li
-              key={q}
-              className="border-border text-muted-foreground flex gap-2 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-            >
-              <span className="text-brand">“</span>
-              <span>{q}</span>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   )
 }

@@ -5,6 +5,7 @@ import {
   MetaRows,
   MvpResults,
   type MvpMetric,
+  type MvpValidation,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -111,11 +112,24 @@ const metrics = [
 ]
 
 const mvpUsage: MvpMetric[] = [
-  { label: '작성된 이력서의 모의 면접 실행 횟수', note: '제출용 이력서 → AI 면접으로 이어진 횟수' },
-  { label: '방문 대비 모의 면접 리포트 진입 비율', note: '방문 → 평가 리포트 열람' },
+  {
+    label: '작성된 이력서의 모의 면접 실행 횟수',
+    value: '177',
+    unit: '건',
+    note: 'MVP 기간 내 · 사용자당 평균 8.9건',
+  },
+  {
+    label: '방문 대비 모의 면접 리포트 진입 비율',
+    value: '90',
+    unit: '%',
+    note: '18 / 20명',
+  },
 ]
 
-const mvpValidation = {}
+const mvpValidation: MvpValidation = {
+  nps: '8.8',
+  quotes: ['리포트를 통해 부족한 답변에 대한 조언을 통해 연습할 수 있었다.'],
+}
 
 export function ReplaiOverview() {
   return (

@@ -5,6 +5,7 @@ import {
   MetaRows,
   MvpResults,
   type MvpMetric,
+  type MvpValidation,
 } from '@/components/projects/case-study'
 
 function FlowBox({
@@ -176,11 +177,19 @@ const metrics = [
 ]
 
 const mvpUsage: MvpMetric[] = [
-  { label: '재방문율' },
-  { label: 'AI 자기소개서 완주 비율', note: '자기소개서 작성 시작 → 완료' },
+  { label: '재방문율', value: '34', unit: '%', note: '17 / 50명' },
+  {
+    label: 'AI 자기소개서 완주 비율',
+    value: '24',
+    unit: '%',
+    note: '4 / 17명 · 자기소개서 작성 시작 → 완료',
+  },
 ]
 
-const mvpValidation = {}
+const mvpValidation: MvpValidation = {
+  nps: '4.3',
+  quotes: ['이력서나 포트폴리오에 대한 니즈를 충족하지 못했다.'],
+}
 
 export function ResumateOverview() {
   return (
