@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowRight, FileText } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '@/components/common/brand-icons'
+import { LinkedinIcon } from '@/components/common/brand-icons'
 import { Chip, SectionHeader } from '@/components/common/section-header'
 import { careerIntro } from '@/data/career'
 import {
@@ -120,15 +120,6 @@ function Hero() {
               프로젝트 보기
               <ArrowDown className="size-4" />
             </Link>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 flex size-10 items-center justify-center rounded-full border transition-colors"
-            >
-              <GithubIcon className="size-4" />
-            </a>
             <a
               href={profile.links.linkedin}
               target="_blank"
