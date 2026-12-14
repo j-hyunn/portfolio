@@ -16,13 +16,6 @@ export const resumateHarnesses = [
   },
 ]
 
-export const resumateHarnessStats = [
-  { label: '에이전트', value: '12' },
-  { label: 'Supabase 마이그레이션', value: '168' },
-  { label: 'pgTAP 테스트 파일', value: '65' },
-  { label: 'Vitest 테스트 파일', value: '159' },
-]
-
 function HarnessCard({
   harness,
   accent = false,
