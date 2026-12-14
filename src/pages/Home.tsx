@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight, FileText } from 'lucide-react'
+import { ArrowRight, FileText, Mail } from 'lucide-react'
 import { LinkedinIcon } from '@/components/common/brand-icons'
 import { Chip, SectionHeader } from '@/components/common/section-header'
 import { careerIntro } from '@/data/career'
@@ -113,13 +113,13 @@ function Hero() {
           </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              to={{ hash: '#contact' }}
+            <a
+              href={`mailto:${profile.email}`}
               className="bg-foreground text-background hover:bg-foreground/90 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors"
             >
+              <Mail className="size-4" />
               Contact
-              <ArrowDown className="size-4" />
-            </Link>
+            </a>
             <a
               href={profile.links.linkedin}
               target="_blank"
