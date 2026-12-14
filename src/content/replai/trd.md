@@ -24,13 +24,12 @@
 |**AI — TTS**|Gemini 2.5 Flash Preview TTS|`gemini-2.5-flash-preview-tts`, voice `Kore` — 항상 서버 키|
 |**AI — STT**|Gemini 2.5 Flash|`/api/transcribe` — 항상 서버 키|
 |**암호화**|Node.js `crypto` (AES-256-GCM)|사용자 API 키 암호화 저장|
-|**Database**|Supabase|무료 티어, `@supabase/supabase-js ^2.100.1`|
+|**Database**|Supabase|`@supabase/supabase-js ^2.100.1`|
 |**Auth**|Supabase Auth|Google OAuth, `@supabase/ssr ^0.9.0`|
-|**Storage**|Supabase Storage|무료 티어 (1GB), `documents` 버킷|
-|**배포**|Vercel|무료 티어|
+|**Storage**|Supabase Storage|`documents` 버킷|
+|**배포**|Vercel|—|
 |**문서 파싱**|`unpdf`|`^1.6.2` — 서버 사이드, PDF 전용, `serverExternalPackages`로 번들 제외|
-|**테스트**|Vitest|`^4.1.10`, `npm run test` / `npm run test:watch`|
-|**분석**|Google Analytics|`@next/third-parties ^16.2.2`, `gaId="G-NLL8P9G6YE"`|
+|**분석**|Google Analytics|`@next/third-parties ^16.2.2`|
 
 **`next.config.ts`:**
 
@@ -78,22 +77,10 @@
 
 ### 2.2 아키텍처 결정 원칙
 
-- `GOOGLE_API_KEY`는 서버 환경변수에만 저장 — 클라이언트 절대 노출 금지
+- 서버 API 키와 암호화 키 같은 비밀 값은 서버 환경 변수에서만 읽고 클라이언트에 노출하지 않는다
 - 사용자 API 키는 AES-256-GCM으로 암호화 후 DB 저장 — 서버에서만 복호화
 - 모든 AI 호출은 API Route 경유 (API 키 보호 + 인증 검증)
-- TTS / STT / Normalize는 항상 서버 `GOOGLE_API_KEY` 사용 — 사용자 키와 무관
-- 환경변수는 `src/lib/env.ts`에서 중앙 관리
-
-```typescript
-// lib/env.ts
-export const env = {
-  googleApiKey:           process.env.GOOGLE_API_KEY!,            // 서버 전용
-  encryptionKey:          process.env.ENCRYPTION_KEY!,            // 서버 전용 (32바이트 hex)
-  supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY!, // 서버 전용
-  supabaseUrl:            process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  supabaseAnonKey:        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-} as const;
-```
+- TTS / STT / Normalize는 항상 서버 키 사용 — 사용자 키와 무관
 
 ---
 
@@ -285,8 +272,6 @@ sessionService.getSession() → null
 |`/interview/page.tsx`|`maxDuration = 60`|`ensureNormalizedAction` 동기 normalize 보장|
 |`/resume/page.tsx`|`maxDuration = 60`|업로드 + 백그라운드 `after()` 콜백 lifecycle 보장|
 
-> **확인 필요:** 두 API Route의 `maxDuration = 300`은 문서 전반이 전제해온 "Vercel 무료 티어 60초"와 어긋난다. 현재 배포 플랜·런타임에서 실제 허용되는 상한을 확인하고, 300이 적용되지 않는다면 `EVAL_BUDGET_MS`(240초)와 이력서 4단계 파이프라인을 재설계해야 한다.
-
 ### 5.4 Server Actions
 
 **`(main)/interview/actions.ts`**
@@ -358,7 +343,7 @@ export async function getUserAiConfig(userId: string): Promise<AiConfig> {
 
 ### 6.3 암호화 (`src/lib/crypto.ts`)
 
-AES-256-GCM. 저장 형식 `ivHex:tagHex:encryptedHex`. 키는 `ENCRYPTION_KEY`(32바이트 hex) 서버 환경변수.
+AES-256-GCM. 암호화 키는 서버 환경 변수에만 두고, 복호화는 서버에서만 한다.
 
 ### 6.4 저장 전 유효성 검사
 
@@ -652,10 +637,6 @@ reportJson 조립 → interview_reports.upsert({ onConflict: "session_id" })
 
 > 리포트 화면은 `status`를 표시하지 않는다.
 
-### 12.5 테스트
-
-Vitest. `npm run test`. 5개 파일 62 케이스 — `evaluation/{parse,postprocess,concurrency}.test.ts`, `utils/{withDeadline,serializeMasterResume}.test.ts`.
-
 ---
 
 ## 13. 데이터베이스
@@ -699,7 +680,7 @@ Supabase Postgres에 9개 테이블을 두고 전부 RLS를 건다. 테이블 �
 |이력서 생성 소요|4단계 **순차** LLM 호출|단계마다 재시도 3회|
 |Server Action 파일 크기|Next.js 기본 4MB 제한|`serverActions.bodySizeLimit: "21mb"` + `proxyClientMaxBodySize`|
 |Vercel 요청 바디 4.5MB|대용량 PDF 업로드 413|Presigned URL로 Vercel 미경유 직접 업로드|
-|Supabase DB 쓰기|무료 티어 API 제한|답변 완료 단위로만 저장|
+|Supabase DB 쓰기|잦은 쓰기|답변 완료 단위로만 저장|
 |업로드 응답 지연|큰 PDF normalize 동기 호출 30~60s|`after()` 분리 → 응답 ~5s|
 
 > **일괄 응답.** 모든 API Route는 스트리밍 없이 `Response.json()`으로 응답한다.
@@ -710,9 +691,9 @@ Supabase Postgres에 9개 테이블을 두고 전부 RLS를 건다. 테이블 �
 
 |항목|처리 방식|
 |---|---|
-|서버 Gemini API 키|`GOOGLE_API_KEY` 서버 환경변수 전용, `lib/env.ts` 중앙 관리|
+|서버 Gemini API 키|서버 환경 변수 전용|
 |사용자 API 키 저장|AES-256-GCM 암호화 후 저장(`api_key_enc`). 평문 저장 금지|
-|암호화 키|`ENCRYPTION_KEY` 서버 환경변수 전용|
+|암호화 키|서버 환경 변수 전용|
 |복호화 위치|서버(`ai-config.ts`)에서만. 클라이언트에 평문 키 전달 금지|
 |클라이언트 AI 직접 호출|금지 — API Route 경유|
 |API Route 인증|모든 요청에서 `getUser()` → 리소스 소유자 검증 (`/api/resume/submitted/[id]`는 403 분기)|
