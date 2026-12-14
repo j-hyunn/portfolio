@@ -400,13 +400,26 @@ function Skills() {
                 <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
                   {group.label}
                 </p>
-                <ul className="mt-4 space-y-2">
-                  {group.items.map((item) => (
-                    <li key={item} className="text-foreground/90 text-sm leading-relaxed">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                {group.layout === 'stacked' ? (
+                  <ul className="mt-4 space-y-4">
+                    {group.items.map((item) => (
+                      <li key={item.name}>
+                        <p className="text-foreground font-medium">{item.name}</p>
+                        <p className="text-muted-foreground mt-1 text-sm">
+                          {[item.period, item.org, item.result].filter(Boolean).join(' · ')}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="mt-4 space-y-2">
+                    {group.items.map((item) => (
+                      <li key={item.name} className="text-foreground/90 text-sm leading-relaxed">
+                        {[item.period, item.name, item.org, item.result].filter(Boolean).join(' | ')}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
