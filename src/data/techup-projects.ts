@@ -4,6 +4,7 @@ import type { CareerProject } from './career'
 export const techupProjects: CareerProject[] = [
   {
     title: 'Playball — 야구 티켓팅 플랫폼',
+    navLabel: 'Playball',
     period: '2026 (구름공방 4팀)',
     role: 'Product Manager',
     goal: '대규모 트래픽에서도 원하는 자리를 쉽고 빠르게',
@@ -89,6 +90,7 @@ export const techupProjects: CareerProject[] = [
   },
   {
     title: '캐치테이블 문화·예술 카테고리 확장',
+    navLabel: '캐치테이블',
     period: '2025.12 (Team Catch Mind)',
     role: 'Product Manager',
     goal: '외식 예약 앱을 넘어 라이프스타일 플랫폼으로',
@@ -159,6 +161,7 @@ export const techupProjects: CareerProject[] = [
   },
   {
     title: '뱅크샐러드 AI 보험 코치',
+    navLabel: '뱅크샐러드',
     period: '2025.10 - 2025.11 (핀테크 1팀)',
     role: 'Product Manager',
     goal: '마이데이터와 AI로 보험 탐색의 심리적 장벽을 낮추다',

@@ -13,6 +13,8 @@ export type ProjectSection = {
 // 커리어 항목을 클릭하면 열리는 드로어에 카드로 나열되는 회사 프로젝트
 export type CareerProject = {
   title: string
+  // 상세 페이지 좌측 목차에 쓰는 짧은 이름. 비우면 title 을 쓴다.
+  navLabel?: string
   period: string
   summary: string
   role?: string
@@ -48,7 +50,7 @@ export const career: CareerEntry[] = [
     type: 'work',
     company: 'Nuvon Labs',
     role: 'Product Manager',
-    domain: 'Wellness · 기획/디자인실',
+    domain: 'Health care · 기획/디자인실',
     startDate: '2026-11',
     endDate: null,
     period: '2026.11 - 재직중',
@@ -84,7 +86,7 @@ export const career: CareerEntry[] = [
     type: 'work',
     company: 'Newlink',
     role: '서비스 기획 · Product Designer',
-    domain: 'B2C Fintech · 서비스개발실',
+    domain: 'Fintech · 서비스개발실',
     startDate: '2022-01',
     endDate: '2023-10',
     period: '2022.01 - 2023.10',
@@ -96,7 +98,7 @@ export const career: CareerEntry[] = [
     type: 'work',
     company: 'Brave People',
     role: 'BX Designer',
-    domain: 'B2C Commerce · 기획전략실',
+    domain: 'Commerce · 기획전략실',
     startDate: '2020-07',
     endDate: '2021-08',
     period: '2020.07 - 2021.08',
