@@ -13,6 +13,8 @@ export type ProjectSection = {
 // 커리어 항목을 클릭하면 열리는 드로어에 카드로 나열되는 회사 프로젝트
 export type CareerProject = {
   title: string
+  // 상세 페이지 좌측 목차에 쓰는 짧은 이름. 비우면 title 을 쓴다.
+  navLabel?: string
   period: string
   summary: string
   role?: string

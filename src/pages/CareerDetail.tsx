@@ -9,7 +9,7 @@ function ProjectArticle({ project, index }: { project: CareerProject; index: num
   return (
     <article
       id={projectAnchor(index)}
-      data-toc={`${String(index + 1).padStart(2, '0')} — ${project.title}`}
+      data-toc={`${String(index + 1).padStart(2, '0')} — ${project.navLabel ?? project.title}`}
       className="border-border bg-card/40 scroll-mt-24 rounded-2xl border p-6 sm:p-8"
     >
       <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
@@ -181,7 +181,7 @@ export default function CareerDetail() {
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span>{project.title}</span>
+                    <span>{project.navLabel ?? project.title}</span>
                   </a>
                 </li>
               )
