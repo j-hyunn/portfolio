@@ -16,7 +16,7 @@ export type ProjectEntry = {
   /** 홈 카드에 노출되는 한 줄 요약 */
   summary: string
   period: string
-  /** 서비스 접속 가능 여부 — 홈 카드에 초록(가능)/빨강(불가) 불빛으로 노출 */
+  /** 서비스 접속 가능 여부 — 홈 카드에 파랑(가능)/회색(만료) 불빛으로 노출 */
   live: boolean
   tags: string[]
   /** 그룹 없이 왼쪽 메뉴에 단독으로 노출되는 산출물 */
