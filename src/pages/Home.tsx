@@ -186,7 +186,9 @@ function Work() {
                 <span className="shrink-0">{project.period}</span>
               </div>
 
-              <h3 className="mt-4 flex items-baseline gap-2 text-xl font-semibold tracking-tight">
+              <LiveStatus live={project.live} />
+
+              <h3 className="mt-3 flex items-baseline gap-2 text-xl font-semibold tracking-tight">
                 {project.title}
                 {project.subtitle && (
                   <span className="text-muted-foreground text-xs font-normal">{project.subtitle}</span>
@@ -219,6 +221,32 @@ function Work() {
         })}
       </div>
     </section>
+  )
+}
+
+function LiveStatus({ live }: { live: boolean }) {
+  return (
+    <span
+      className={`mt-3 inline-flex w-fit items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[11px] ${
+        live
+          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+          : 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+      }`}
+    >
+      <span className="relative flex size-2">
+        <span
+          className={`absolute inline-flex size-full animate-ping rounded-full opacity-60 ${
+            live ? 'bg-emerald-500' : 'bg-rose-500'
+          }`}
+        />
+        <span
+          className={`relative inline-flex size-2 rounded-full ${live ? 'bg-emerald-500' : 'bg-rose-500'} ${
+            live ? 'shadow-[0_0_8px_var(--color-emerald-500)]' : 'shadow-[0_0_8px_var(--color-rose-500)]'
+          }`}
+        />
+      </span>
+      {live ? '접속 가능' : '접속 불가'}
+    </span>
   )
 }
 
