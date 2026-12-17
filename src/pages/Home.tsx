@@ -186,12 +186,15 @@ function Work() {
                 <span className="shrink-0">{project.period}</span>
               </div>
 
-              <h3 className="mt-4 flex items-baseline gap-2 text-xl font-semibold tracking-tight">
-                {project.title}
-                {project.subtitle && (
-                  <span className="text-muted-foreground text-xs font-normal">{project.subtitle}</span>
-                )}
-              </h3>
+              <div className="mt-4 flex items-baseline justify-between gap-3">
+                <h3 className="flex min-w-0 items-baseline gap-2 text-xl font-semibold tracking-tight">
+                  {project.title}
+                  {project.subtitle && (
+                    <span className="text-muted-foreground text-xs font-normal">{project.subtitle}</span>
+                  )}
+                </h3>
+                <LiveStatus live={project.live} />
+              </div>
               <p className="text-muted-foreground mt-2 truncate text-sm">{project.summary}</p>
 
               <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
@@ -219,6 +222,26 @@ function Work() {
         })}
       </div>
     </section>
+  )
+}
+
+function LiveStatus({ live }: { live: boolean }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] ${
+        live ? 'text-brand' : 'text-muted-foreground'
+      }`}
+    >
+      <span className="relative flex size-2">
+        {live && <span className="bg-brand absolute inline-flex size-full animate-ping rounded-full opacity-60" />}
+        <span
+          className={`relative inline-flex size-2 rounded-full ${
+            live ? 'bg-brand shadow-[0_0_8px_var(--brand)]' : 'bg-muted-foreground/60'
+          }`}
+        />
+      </span>
+      {live ? '접속 가능' : '접속 만료'}
+    </span>
   )
 }
 
