@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
+import { HalfbakedOverview } from '@/components/projects/halfbaked-overview'
 import { MarkdownDoc } from '@/components/projects/markdown-doc'
 import { PlayballOverview } from '@/components/projects/playball-overview'
 import { ReplaiDevHarness } from '@/components/projects/replai-dev-harness'
@@ -283,6 +284,7 @@ function ProjectOverview({ project }: { project: ProjectEntry }) {
   if (project.slug === 'replai') return <ReplaiOverview />
   if (project.slug === 'playball') return <PlayballOverview />
   if (project.slug === 'resumate') return <ResumateOverview />
+  if (project.slug === 'halfbaked') return <HalfbakedOverview />
 
   return (
     <div>

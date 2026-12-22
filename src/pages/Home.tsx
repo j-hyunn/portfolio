@@ -12,7 +12,7 @@ import {
   type ValueItem,
 } from '@/data/overview'
 import { profile } from '@/data/profile'
-import { allProjectDocs, projects } from '@/data/projects'
+import { allProjectDocs, projects, type ProjectEntry } from '@/data/projects'
 import { careerDuration, careerSlug, sortedCareer, totalWorkMonths } from '@/lib/career'
 
 /* ───────────────────────── 데이터 파생값 ───────────────────────── */
@@ -193,7 +193,7 @@ function Work() {
                     <span className="text-muted-foreground text-xs font-normal">{project.subtitle}</span>
                   )}
                 </h3>
-                <LiveStatus live={project.live} />
+                <ProductStatus status={project.status} />
               </div>
               <p className="text-muted-foreground mt-2 truncate text-sm">{project.summary}</p>
 
@@ -225,7 +225,14 @@ function Work() {
   )
 }
 
-function LiveStatus({ live }: { live: boolean }) {
+function ProductStatus({ status }: { status: ProjectEntry['status'] }) {
+  if ('label' in status) {
+    return (
+      <span className="text-muted-foreground shrink-0 font-mono text-[11px]">{status.label}</span>
+    )
+  }
+
+  const { live } = status
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] ${
