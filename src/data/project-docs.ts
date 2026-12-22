@@ -10,6 +10,12 @@ const playballModules = import.meta.glob('../content/playball/*.md', {
   eager: true,
 }) as Record<string, string>
 
+const halfbakedModules = import.meta.glob('../content/halfbaked/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
 /**
  * Resumate 기획 문서는 분량이 커서 메인 번들에 싣지 않고, 문서를 열 때 따로 불러온다.
  */
@@ -40,6 +46,12 @@ const wikiTargetToSlug: Record<string, Record<string, string>> = {
     trd: 'trd',
     'ai 기능 명세': 'ai-features',
     '데이터 모델': 'data-model',
+  },
+  halfbaked: {
+    prd: 'prd',
+    '기능 명세': 'features',
+    '결정 로그': 'decisions',
+    '열린 질문': 'questions',
   },
   playball: {
     // 제품 문서
@@ -131,6 +143,7 @@ const sourcesByProject: Record<string, Record<string, DocSource>> = {
   replai: toSlugMap(replaiModules),
   playball: toSlugMap(playballModules),
   resumate: toSlugMap(resumateModules),
+  halfbaked: toSlugMap(halfbakedModules),
 }
 
 /**
