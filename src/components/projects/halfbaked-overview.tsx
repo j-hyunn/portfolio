@@ -25,28 +25,28 @@ const metaRows: { label: string; value: ReactNode }[] = [
 type Turn = { who: 'user' | 'baker'; text: string; options?: string[] }
 
 const dialogue: Turn[] = [
-  { who: 'user', text: '/halfbaked 모임 앱에 대기 신청 기능을 넣고 싶어' },
+  { who: 'user', text: '/halfbaked 회의 내용을 AI로 요약하는 기능을 넣고 싶어' },
   {
     who: 'baker',
-    text: '대기 신청을 정하기 전에 하나만 여쭤볼게요. 최근에 모임 정원이 찼을 때 무슨 일이 있었나요?',
+    text: '요약을 정하기 전에 하나만 여쭤볼게요. 최근에 회의 내용이 정리되지 않아서 문제가 된 적이 있나요?',
   },
   {
     who: 'user',
-    text: '자리 났냐는 메시지가 호스트한테 계속 왔어요. 취소가 생기면 호스트가 일일이 답했고요.',
+    text: '지난주에 배포 공지를 아무도 안 보냈어요. 회의에서 하기로 했는데 서로 상대가 하는 줄 알았어요.',
   },
   {
     who: 'baker',
-    text: '그럼 풀 문제는 호스트가 같은 문의에 손으로 답하는 일이네요. 자리가 나면 첫 버전은 어떻게 할까요?',
+    text: '그럼 풀 문제는 요약이 없는 게 아니라, 담당자 없이 끝난 일이네요. 그런데 AI가 “한번 볼게요” 같은 말을 약속으로 적으면 본인도 모르는 할 일이 생겨요. 할 일을 어떻게 확정할까요?',
     options: [
-      'A. 신청한 사람 모두에게 알리고, 먼저 참여한 사람이 자리를 얻는다 (추천: 가장 단순함)',
-      'B. 한 명씩 순서대로 제안한다. 응답 제한 시간을 정해야 한다',
-      'C. 호스트가 고른다. 손으로 하는 일이 일부 남는다',
+      'A. AI가 후보를 뽑고, 담당자가 수락한 것만 등록한다 (추천: 본인이 모르는 할 일이 생기지 않음)',
+      'B. 회의 주최자가 한 번에 확인한다. 빠르지만 주최자의 기억이 틀리면 그대로 등록된다',
+      'C. AI 없이 회의 끝에 함께 적는다. 확실하지만 매번 시간을 따로 써야 한다',
     ],
   },
   { who: 'user', text: 'A' },
   {
     who: 'baker',
-    text: '모두에게 알리면 순번은 필요 없어요. 순번을 보여 주면 먼저 신청한 사람이 자리를 받는다고 오해할 수 있고요. 이름도 ‘대기 신청’ 대신 ‘빈자리 알림’으로 바꿀까요?',
+    text: '배포 공지처럼 아무도 맡겠다고 하지 않은 일은요? AI가 맡을 사람을 짐작하는 대신 “담당자 없음”으로 보여 줄까요?',
   },
   { who: 'user', text: '좋아요' },
 ]
@@ -112,19 +112,43 @@ const principles = [
 ]
 
 const aiChecks = [
-  { q: '적합성', d: 'AI가 꼭 필요한가, 규칙이나 검색으로 충분한가' },
-  { q: '구성', d: '어떤 데이터와 권한, 사람의 확인에 기대는가' },
-  { q: '실패', d: '어떻게 틀리고, 무엇이 가장 해로운가' },
-  { q: '경험', d: '틀렸을 때 사용자는 무엇을 보고 어떻게 고치는가' },
-  { q: '근거', d: '결과가 좋은지 무엇으로 판단하는가' },
-  { q: '운영', d: '출시 뒤 누가 품질을 지켜보는가' },
+  {
+    q: '적합성',
+    d: 'AI가 꼭 필요한가',
+    a: '약속은 매번 다른 말로 나와 AI로 찾는다. 마감 알림은 날짜만 있으면 되니 쓰지 않는다.',
+  },
+  {
+    q: '구성',
+    d: '무엇에 기대는가',
+    a: '말한 사람이 구분된 회의 기록, 참석자의 동의, 후보를 확인하는 담당자.',
+  },
+  {
+    q: '실패',
+    d: '어떻게 틀리고, 무엇이 가장 해로운가',
+    a: '가볍게 한 말을 약속으로 적는다. 본인이 모르는 할 일이 생긴다.',
+  },
+  {
+    q: '경험',
+    d: '틀렸을 때 무엇을 보고 어떻게 고치는가',
+    a: '근거가 된 발언을 함께 보고, 수락하거나 고치거나 거절한다.',
+  },
+  {
+    q: '근거',
+    d: '결과가 좋은지 어떻게 아는가',
+    a: '지난 회의에서 참석자가 직접 고른 할 일과 비교해, 빠뜨린 것과 잘못 넣은 것을 센다.',
+  },
+  {
+    q: '운영',
+    d: '출시 뒤 누가 품질을 지켜보는가',
+    a: '아직 정하지 않았다. 점검할 사람과 주기를 열린 질문으로 남긴다.',
+  },
 ]
 
 const samples = [
   { slug: 'prd', title: 'PRD', body: '문제, 해결 방향, 성공 지표' },
   { slug: 'features', title: '기능 명세', body: '요구사항 1개와 기능 2개' },
-  { slug: 'decisions', title: '결정 로그', body: '결정 9건과 버린 선택지' },
-  { slug: 'questions', title: '열린 질문', body: '정하지 않은 6건과 추천' },
+  { slug: 'decisions', title: '결정 로그', body: '결정 13건과 버린 선택지' },
+  { slug: 'questions', title: '열린 질문', body: '정하지 않은 4건과 추천' },
 ]
 
 function CopyCommand({ command }: { command: string }) {
@@ -208,8 +232,8 @@ export function HalfbakedOverview() {
       <Section
         id="dialogue"
         eyebrow="01 — 대화 예시"
-        title="‘대기 신청’이 ‘빈자리 알림’이 되기까지"
-        lead="기능을 말하면 그 뒤의 문제부터 묻는다. 답에 따라 만들 것의 이름과 범위가 달라진다."
+        title="‘회의 요약’이 ‘할 일 확인’이 되기까지"
+        lead="기능을 말하면 그 뒤의 문제부터 묻는다. AI가 틀렸을 때 생길 일까지 짚고 나면, 만들 것이 달라진다."
       >
         <div className="border-border mt-6 rounded-xl border p-5">
           <ol className="space-y-4">
@@ -309,13 +333,21 @@ export function HalfbakedOverview() {
         <h3 className="mt-8 font-medium">AI 기능을 기획할 때는 여섯 가지를 더 확인한다</h3>
         <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
           AI 기능은 같은 입력에도 결과가 달라지고, 일부는 틀린다. 그래서 틀렸을 때의 경험까지
-          기획에 넣는다. AI가 없는 기능이면 건너뛴다.
+          기획에 넣는다. 아래는 위 대화의 ‘할 일 확인’을 점검한 결과다.
         </p>
-        <dl className="mt-3 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+        <dl className="border-border mt-3 rounded-xl border px-5">
           {aiChecks.map((c) => (
-            <div key={c.q} className="bg-secondary rounded-xl p-4">
-              <dt className="text-sm font-medium">{c.q}</dt>
-              <dd className="text-muted-foreground mt-1 text-xs leading-relaxed">{c.d}</dd>
+            <div
+              key={c.q}
+              className="border-border grid gap-x-6 gap-y-1.5 border-t py-4 first:border-t-0 sm:grid-cols-[190px_1fr]"
+            >
+              <dt>
+                <span className="block text-sm font-medium">{c.q}</span>
+                <span className="text-muted-foreground mt-0.5 block text-xs leading-relaxed">
+                  {c.d}
+                </span>
+              </dt>
+              <dd className="text-sm leading-relaxed">{c.a}</dd>
             </div>
           ))}
         </dl>
@@ -332,16 +364,16 @@ export function HalfbakedOverview() {
         <div className="border-border mt-3 rounded-xl border p-5">
           <p className="font-medium">
             <span className="text-brand mr-2 font-mono text-sm">D-002</span>
-            자리가 나면 신청한 사람 모두에게 알린다
+            담당자가 수락한 것만 할 일로 등록한다
           </p>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed">
             {[
-              { k: '이유', v: '호스트의 응대를 없애는 가장 단순한 방법이다' },
+              { k: '이유', v: 'AI가 가볍게 한 말을 약속으로 적으면, 본인이 모르는 할 일이 생긴다' },
               {
                 k: '버린 선택지',
-                v: '한 명씩 순서대로 제안(응답 제한 시간이 필요), 호스트가 고르기(손일이 남음)',
+                v: '주최자가 한 번에 확인하기(주최자의 기억이 틀리면 그대로 등록됨), AI 없이 회의 끝에 함께 적기(매번 시간을 따로 써야 함)',
               },
-              { k: '영향', v: 'REQ-001, FEAT-002' },
+              { k: '영향', v: 'PRD, REQ-001, FEAT-002' },
             ].map((row) => (
               <div key={row.k} className="grid gap-x-4 sm:grid-cols-[92px_1fr]">
                 <dt className="text-muted-foreground">{row.k}</dt>
@@ -356,13 +388,13 @@ export function HalfbakedOverview() {
           <div className="bg-secondary rounded-xl p-4">
             <p className="text-muted-foreground text-xs">검토에서 나온 지적</p>
             <p className="mt-1.5 text-sm leading-relaxed">
-              참여자 세 명이 몇 분 간격으로 취소하면, 신청자 모두가 매번 같은 푸시를 받는다.
+              담당자가 거절한 후보를 모두 “담당자 없음”으로 옮기면, AI가 잘못 뽑은 말이 쌓여 정말로 빠진 일을 가린다.
             </p>
           </div>
           <div className="bg-brand/10 ring-brand/25 rounded-xl p-4 ring-1">
-            <p className="text-brand text-xs">추가된 결정 D-006</p>
+            <p className="text-brand text-xs">추가된 결정 D-007</p>
             <p className="mt-1.5 text-sm leading-relaxed">
-              알림은 자리가 없다가 생길 때 한 번만 보낸다.
+              거절할 때 ‘내 일이 아님’과 ‘정한 일이 아님’을 나누고, 뒤의 것은 목록에서 뺀다.
             </p>
           </div>
         </div>
