@@ -25,28 +25,28 @@ const metaRows: { label: string; value: ReactNode }[] = [
 type Turn = { who: 'user' | 'baker'; text: string; options?: string[] }
 
 const dialogue: Turn[] = [
-  { who: 'user', text: '/halfbaked 쇼핑몰 고객센터에 AI 챗봇을 넣고 싶어' },
+  { who: 'user', text: '/halfbaked 회의 내용을 AI로 요약하는 기능을 넣고 싶어' },
   {
     who: 'baker',
-    text: '챗봇을 정하기 전에 하나만 여쭤볼게요. 요즘 고객센터에서 시간이 가장 많이 드는 일은 무엇인가요?',
+    text: '요약을 정하기 전에 하나만 여쭤볼게요. 최근에 회의 내용이 정리되지 않아서 문제가 된 적이 있나요?',
   },
   {
     who: 'user',
-    text: '교환·환불 문의요. 상담사 둘이 매번 정책 문서를 찾아서 비슷한 답을 다시 써요.',
+    text: '지난주에 배포 공지를 아무도 안 보냈어요. 회의에서 하기로 했는데 서로 상대가 하는 줄 알았어요.',
   },
   {
     who: 'baker',
-    text: '그럼 풀 문제는 정책을 찾고 같은 답을 다시 쓰는 시간이네요. 그런데 AI가 환불 조건을 틀리게 안내하면 고객은 틀린 줄 모르고 따라요. 첫 버전에서 AI의 답을 어떻게 내보낼까요?',
+    text: '그럼 풀 문제는 요약이 없는 게 아니라, 담당자 없이 끝난 일이네요. 그런데 AI가 “한번 볼게요” 같은 말을 약속으로 적으면 본인도 모르는 할 일이 생겨요. 할 일을 어떻게 확정할까요?',
     options: [
-      'A. 상담사가 초안을 확인하고 보낸다 (추천: 틀린 답이 고객에게 바로 가지 않음)',
-      'B. 고객에게 바로 답한다. 빠르지만 틀린 안내를 되돌릴 방법부터 정해야 한다',
-      'C. AI 없이 자주 쓰는 답변을 붙여 넣는다. 확실하지만 문의마다 직접 고쳐야 한다',
+      'A. AI가 후보를 뽑고, 담당자가 수락한 것만 등록한다 (추천: 본인이 모르는 할 일이 생기지 않음)',
+      'B. 회의 주최자가 한 번에 확인한다. 빠르지만 주최자의 기억이 틀리면 그대로 등록된다',
+      'C. AI 없이 회의 끝에 함께 적는다. 확실하지만 매번 시간을 따로 써야 한다',
     ],
   },
   { who: 'user', text: 'A' },
   {
     who: 'baker',
-    text: '그럼 만들 것은 챗봇이 아니라 상담사용 답변 초안이에요. 정책에 없는 문의가 오면 그럴듯하게 지어내는 대신, 초안을 쓰지 않고 “근거를 찾지 못했어요”라고 보여 줄까요?',
+    text: '배포 공지처럼 아무도 맡겠다고 하지 않은 일은요? AI가 맡을 사람을 짐작하는 대신 “담당자 없음”으로 보여 줄까요?',
   },
   { who: 'user', text: '좋아요' },
 ]
@@ -115,27 +115,27 @@ const aiChecks = [
   {
     q: '적합성',
     d: 'AI가 꼭 필요한가',
-    a: '배송 조회는 주문 정보를 그대로 보여 주면 되니 AI를 쓰지 않는다.',
+    a: '약속은 매번 다른 말로 나와 AI로 찾는다. 마감 알림은 날짜만 있으면 되니 쓰지 않는다.',
   },
   {
     q: '구성',
     d: '무엇에 기대는가',
-    a: '교환·환불 정책 문서와, 보내기 전에 확인하는 상담사.',
+    a: '말한 사람이 구분된 회의 기록, 참석자의 동의, 후보를 확인하는 담당자.',
   },
   {
     q: '실패',
     d: '어떻게 틀리고, 무엇이 가장 해로운가',
-    a: '일반 상품 조항으로 세일 상품의 환불을 안내한다. 고객은 틀린 줄 모른다.',
+    a: '가볍게 한 말을 약속으로 적는다. 본인이 모르는 할 일이 생긴다.',
   },
   {
     q: '경험',
     d: '틀렸을 때 무엇을 보고 어떻게 고치는가',
-    a: '근거 조항을 초안 옆에 두고, 근거가 없으면 초안을 쓰지 않는다.',
+    a: '근거가 된 발언을 함께 보고, 수락하거나 고치거나 거절한다.',
   },
   {
     q: '근거',
     d: '결과가 좋은지 어떻게 아는가',
-    a: '실제로 들어왔던 문의로 시험 질문을 만들어 상담사가 채점한다.',
+    a: '지난 회의에서 참석자가 직접 고른 할 일과 비교해, 빠뜨린 것과 잘못 넣은 것을 센다.',
   },
   {
     q: '운영',
@@ -147,8 +147,8 @@ const aiChecks = [
 const samples = [
   { slug: 'prd', title: 'PRD', body: '문제, 해결 방향, 성공 지표' },
   { slug: 'features', title: '기능 명세', body: '요구사항 1개와 기능 2개' },
-  { slug: 'decisions', title: '결정 로그', body: '결정 11건과 버린 선택지' },
-  { slug: 'questions', title: '열린 질문', body: '정하지 않은 6건과 추천' },
+  { slug: 'decisions', title: '결정 로그', body: '결정 13건과 버린 선택지' },
+  { slug: 'questions', title: '열린 질문', body: '정하지 않은 4건과 추천' },
 ]
 
 function CopyCommand({ command }: { command: string }) {
@@ -232,7 +232,7 @@ export function HalfbakedOverview() {
       <Section
         id="dialogue"
         eyebrow="01 — 대화 예시"
-        title="‘AI 챗봇’이 ‘답변 초안’이 되기까지"
+        title="‘회의 요약’이 ‘할 일 확인’이 되기까지"
         lead="기능을 말하면 그 뒤의 문제부터 묻는다. AI가 틀렸을 때 생길 일까지 짚고 나면, 만들 것이 달라진다."
       >
         <div className="border-border mt-6 rounded-xl border p-5">
@@ -333,7 +333,7 @@ export function HalfbakedOverview() {
         <h3 className="mt-8 font-medium">AI 기능을 기획할 때는 여섯 가지를 더 확인한다</h3>
         <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
           AI 기능은 같은 입력에도 결과가 달라지고, 일부는 틀린다. 그래서 틀렸을 때의 경험까지
-          기획에 넣는다. 아래는 위 대화의 ‘답변 초안’을 점검한 결과다.
+          기획에 넣는다. 아래는 위 대화의 ‘할 일 확인’을 점검한 결과다.
         </p>
         <dl className="border-border mt-3 rounded-xl border px-5">
           {aiChecks.map((c) => (
@@ -364,16 +364,16 @@ export function HalfbakedOverview() {
         <div className="border-border mt-3 rounded-xl border p-5">
           <p className="font-medium">
             <span className="text-brand mr-2 font-mono text-sm">D-002</span>
-            AI의 답은 상담사가 먼저 확인한다
+            담당자가 수락한 것만 할 일로 등록한다
           </p>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed">
             {[
-              { k: '이유', v: '환불 조건을 틀리게 안내하면 고객은 틀린 줄 모르고 따른다' },
+              { k: '이유', v: 'AI가 가볍게 한 말을 약속으로 적으면, 본인이 모르는 할 일이 생긴다' },
               {
                 k: '버린 선택지',
-                v: '고객에게 바로 답하기(틀린 안내를 되돌릴 방법이 필요), AI 없이 자주 쓰는 답변 붙여 넣기(문의마다 직접 고쳐야 함)',
+                v: '주최자가 한 번에 확인하기(주최자의 기억이 틀리면 그대로 등록됨), AI 없이 회의 끝에 함께 적기(매번 시간을 따로 써야 함)',
               },
-              { k: '영향', v: 'PRD, REQ-001, FEAT-001, FEAT-002' },
+              { k: '영향', v: 'PRD, REQ-001, FEAT-002' },
             ].map((row) => (
               <div key={row.k} className="grid gap-x-4 sm:grid-cols-[92px_1fr]">
                 <dt className="text-muted-foreground">{row.k}</dt>
@@ -388,13 +388,13 @@ export function HalfbakedOverview() {
           <div className="bg-secondary rounded-xl p-4">
             <p className="text-muted-foreground text-xs">검토에서 나온 지적</p>
             <p className="mt-1.5 text-sm leading-relaxed">
-              AI가 엉뚱한 조항을 골라 초안을 쓰면, 초안과 조항이 서로 맞아 보여 상담사가 알아챌 수 없다.
+              담당자가 거절한 후보를 모두 “담당자 없음”으로 옮기면, AI가 잘못 뽑은 말이 쌓여 정말로 빠진 일을 가린다.
             </p>
           </div>
           <div className="bg-brand/10 ring-brand/25 rounded-xl p-4 ring-1">
             <p className="text-brand text-xs">추가된 결정 D-007</p>
             <p className="mt-1.5 text-sm leading-relaxed">
-              AI가 고르지 않은 조항과 적용 대상도 함께 보여 준다.
+              거절할 때 ‘내 일이 아님’과 ‘정한 일이 아님’을 나누고, 뒤의 것은 목록에서 뺀다.
             </p>
           </div>
         </div>
