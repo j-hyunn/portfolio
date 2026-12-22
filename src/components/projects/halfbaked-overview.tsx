@@ -19,7 +19,7 @@ const metaRows: { label: string; value: ReactNode }[] = [
       </div>
     ),
   },
-  { label: '버전', value: '0.1.0 · 2026.12 첫 공개' },
+  { label: '버전', value: '0.3.0 · 2026.12' },
 ]
 
 type Turn = { who: 'user' | 'baker'; text: string; options?: string[] }
@@ -75,7 +75,20 @@ const agents = [
   {
     name: 'Toothpick',
     role: '검토',
-    body: '작성 의도를 모르는 채 문서만 읽고, 빠진 상황과 모순을 찾는다.',
+    body: '대화를 보지 않은 상태에서 문서만 읽고, 빠진 상황과 모순을 찾는다.',
+  },
+]
+
+const teamwork = [
+  {
+    title: '독립된 일은 동시에 한다',
+    body: '조사, 대안 비교, 서로 다른 기능의 상세 작성은 여러 에이전트가 함께 진행한다. 저장하기 전에 결과끼리 용어와 규칙이 맞는지 대조한다.',
+    note: '더 빠른 대신 토큰을 더 쓴다. 가볍게 쓰려면 Baker만 따로 부른다.',
+  },
+  {
+    title: '검토는 대화를 못 본 쪽이 한다',
+    body: '기획을 함께 쓴 AI는 적히지 않은 의도까지 읽어 버린다. 그래서 Toothpick은 대화 내용을 모르는 별도 에이전트로 실행한다.',
+    note: '별도 에이전트를 못 쓰는 도구에서는 새 대화에 붙여 넣을 검토 요청문을 만들어 준다.',
   },
 ]
 
@@ -275,6 +288,20 @@ export function HalfbakedOverview() {
                 <span className="text-brand text-xs">{agent.role}</span>
               </p>
               <p className="text-muted-foreground text-sm leading-relaxed">{agent.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-8 font-medium">함께 일하는 방식</h3>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {teamwork.map((t) => (
+            <div key={t.title} className="border-border rounded-xl border p-5">
+              <p className="font-medium">{t.title}</p>
+              <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{t.body}</p>
+              <p className="text-muted-foreground mt-2 flex gap-1.5 text-xs leading-relaxed">
+                <span className="text-brand shrink-0">›</span>
+                <span>{t.note}</span>
+              </p>
             </div>
           ))}
         </div>
