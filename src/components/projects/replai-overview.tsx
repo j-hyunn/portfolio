@@ -9,6 +9,7 @@ import {
   type MvpMetric,
   type MvpValidation,
 } from '@/components/projects/case-study'
+import { ProjectLink } from '@/components/projects/project-link'
 
 function FlowBox({
   tone = 'muted',
@@ -173,6 +174,7 @@ export function ReplaiOverview() {
           흐름으로 연결한 서비스.
         </p>
 
+        <ProjectLink slug="replai" />
         <MetaRows rows={metaRows} />
       </section>
 

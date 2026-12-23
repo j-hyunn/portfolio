@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Arrow, CaseSection, MetaRows } from '@/components/projects/case-study'
+import { ProjectLink } from '@/components/projects/project-link'
 
 /**
  * 화면 캡처. `src/assets/playball/`에 파일을 넣으면 자동으로 붙고,
@@ -257,6 +258,7 @@ export function PlayballOverview() {
           좌석 확보 성공률을 높이는 티켓팅 플랫폼.
         </p>
 
+        <ProjectLink slug="playball" />
         <MetaRows rows={metaRows} />
       </section>
 

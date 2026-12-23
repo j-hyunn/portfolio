@@ -22,6 +22,8 @@ export type ProjectEntry = {
    */
   status: { live: boolean } | { label: string }
   tags: string[]
+  /** 상세 페이지 상단에 버튼으로 노출되는 외부 링크. 공개된 주소가 있을 때만 넣는다. */
+  link?: { label: string; url: string }
   /** 그룹 없이 왼쪽 메뉴에 단독으로 노출되는 산출물 */
   docs: ProjectDoc[]
   /** 왼쪽 메뉴에서 아코디언으로 묶여 노출되는 산출물 그룹 */
@@ -44,6 +46,7 @@ export const projects: ProjectEntry[] = [
     period: '2026.12',
     status: { label: '설치형 · 오픈소스' },
     tags: ['Agent Skills', 'Claude Code', 'Codex', 'MIT'],
+    link: { label: 'GitHub에서 보기', url: 'https://github.com/j-hyunn/halfbaked' },
     docs: [],
     docGroups: [
       {

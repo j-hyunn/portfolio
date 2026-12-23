@@ -9,6 +9,7 @@ import {
   type MvpMetric,
   type MvpValidation,
 } from '@/components/projects/case-study'
+import { ProjectLink } from '@/components/projects/project-link'
 import { resumateHarnesses } from '@/components/projects/resumate-dev-harness'
 
 function FlowBox({
@@ -224,6 +225,7 @@ export function ResumateOverview() {
           확장이다.
         </p>
 
+        <ProjectLink slug="resumate" />
         <MetaRows rows={metaRows} />
       </section>
 
