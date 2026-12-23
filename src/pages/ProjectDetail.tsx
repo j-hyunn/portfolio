@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronDown } from 'lucide-react'
 import { HalfbakedOverview } from '@/components/projects/halfbaked-overview'
 import { MarkdownDoc } from '@/components/projects/markdown-doc'
 import { PlayballOverview } from '@/components/projects/playball-overview'
+import { ProjectLink } from '@/components/projects/project-link'
 import { ReplaiDevHarness } from '@/components/projects/replai-dev-harness'
 import { ReplaiOverview } from '@/components/projects/replai-overview'
 import { ResumateDevHarness } from '@/components/projects/resumate-dev-harness'
@@ -291,6 +292,7 @@ function ProjectOverview({ project }: { project: ProjectEntry }) {
       <h1 className="text-3xl font-bold tracking-tight">{project.title}</h1>
       <p className="text-muted-foreground mt-2 text-sm">{project.period}</p>
       <p className="text-muted-foreground mt-4 leading-relaxed">{project.description}</p>
+      <ProjectLink slug={project.slug} />
     </div>
   )
 }

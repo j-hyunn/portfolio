@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Arrow, CaseSection as Section, MetaRows } from '@/components/projects/case-study'
+import { ProjectLink } from '@/components/projects/project-link'
 
 const INSTALL_COMMAND = 'npx skills add j-hyunn/halfbaked'
 
@@ -19,7 +20,7 @@ const metaRows: { label: string; value: ReactNode }[] = [
       </div>
     ),
   },
-  { label: '버전', value: '0.3.0 · 2026.12' },
+  { label: '버전', value: '0.3.1 · 2026.12' },
 ]
 
 type Turn = { who: 'user' | 'baker'; text: string; options?: string[] }
@@ -225,6 +226,7 @@ export function HalfbakedOverview() {
           설치해 쓰는 에이전트다.
         </p>
 
+        <ProjectLink slug="halfbaked" />
         <MetaRows rows={metaRows} />
       </section>
 
