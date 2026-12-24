@@ -12,11 +12,11 @@ export function ProjectLink({ slug }: { slug: string }) {
       href={link.url}
       target="_blank"
       rel="noreferrer"
-      className="bg-brand text-brand-ink hover:bg-brand/90 mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors"
+      className="text-muted-foreground hover:bg-foreground/5 hover:text-foreground mt-4 -ml-3 inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors"
     >
       {link.url.startsWith('https://github.com/') && <GithubIcon className="size-4" />}
       {link.label}
-      <ArrowUpRight className="size-4" />
+      <ArrowUpRight className="size-3.5" />
     </a>
   )
 }
