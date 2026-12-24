@@ -34,6 +34,28 @@ function ProjectArticle({ project, index }: { project: CareerProject; index: num
         </ul>
       )}
 
+      {((project.tags && project.tags.length > 0) || (project.links && project.links.length > 0)) && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags?.map((tag) => <Chip key={tag}>{tag}</Chip>)}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {project.links?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-border text-muted-foreground hover:border-brand/40 hover:text-foreground inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors"
+              >
+                {link.label}
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {project.goal && (
         <p className="text-muted-foreground mt-5 text-sm">
           <span className="text-foreground font-mono text-xs tracking-wider uppercase">Goal</span>
@@ -74,28 +96,6 @@ function ProjectArticle({ project, index }: { project: CareerProject; index: num
               </div>
             </section>
           ))}
-        </div>
-      )}
-
-      {((project.tags && project.tags.length > 0) || (project.links && project.links.length > 0)) && (
-        <div className="border-border mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags?.map((tag) => <Chip key={tag}>{tag}</Chip>)}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {project.links?.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-border text-muted-foreground hover:border-brand/40 hover:text-foreground inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors"
-              >
-                {link.label}
-                <ArrowUpRight className="size-3.5" />
-              </a>
-            ))}
-          </div>
         </div>
       )}
     </article>
